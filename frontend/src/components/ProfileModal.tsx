@@ -27,11 +27,7 @@ export default function ProfileModal({
   const [activeSubTab, setActiveSubTab] = useState<'details' | 'history'>('details');
   const [name, setName] = useState(user.name || '');
   const [fatherName, setFatherName] = useState(user.fatherName || '');
-  const [fatherEmail, setFatherEmail] = useState(user.fatherEmail || '');
   const [motherName, setMotherName] = useState(user.motherName || '');
-  const [motherEmail, setMotherEmail] = useState(user.motherEmail || '');
-  const [childName, setChildName] = useState(user.childName || '');
-  const [childMotherTongue, setChildMotherTongue] = useState(user.childMotherTongue || '');
   const [address, setAddress] = useState(user.address || '');
   const [pincode, setPincode] = useState(user.pincode || '');
 
@@ -69,11 +65,7 @@ export default function ProfileModal({
     if (isOpen) {
       setName(user.name || '');
       setFatherName(user.fatherName || '');
-      setFatherEmail(user.fatherEmail || '');
       setMotherName(user.motherName || '');
-      setMotherEmail(user.motherEmail || '');
-      setChildName(user.childName || '');
-      setChildMotherTongue(user.childMotherTongue || '');
       setAddress(user.address || '');
       setPincode(user.pincode || '');
       setShowConfirmDelete(false);
@@ -94,11 +86,7 @@ export default function ProfileModal({
         body: JSON.stringify({
           name,
           fatherName,
-          fatherEmail,
           motherName,
-          motherEmail,
-          childName,
-          childMotherTongue,
           address,
           pincode,
         }),
@@ -199,7 +187,7 @@ export default function ProfileModal({
                 
                 {/* Personal name */}
                 <div className="space-y-1 col-span-1 sm:col-span-2">
-                  <label className="text-xs font-semibold text-slate-700">Student/Parent Primary Name</label>
+                  <label className="text-xs font-semibold text-slate-700">Student Name</label>
                   <input
                     type="text"
                     required
@@ -220,16 +208,6 @@ export default function ProfileModal({
                     className="w-full px-3.5 py-1.5 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-red-500/20"
                   />
                 </div>
-                <div className="space-y-1">
-                  <label className="text-xs font-semibold text-slate-700">Father's Email Address</label>
-                  <input
-                    type="email"
-                    value={fatherEmail}
-                    onChange={(e) => setFatherEmail(e.target.value)}
-                    placeholder="father@example.com"
-                    className="w-full px-3.5 py-1.5 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-red-500/20"
-                  />
-                </div>
 
                 {/* Mother details */}
                 <div className="space-y-1">
@@ -239,38 +217,6 @@ export default function ProfileModal({
                     value={motherName}
                     onChange={(e) => setMotherName(e.target.value)}
                     placeholder="Mother's Full Name"
-                    className="w-full px-3.5 py-1.5 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-red-500/20"
-                  />
-                </div>
-                <div className="space-y-1">
-                  <label className="text-xs font-semibold text-slate-700">Mother's Email Address</label>
-                  <input
-                    type="email"
-                    value={motherEmail}
-                    onChange={(e) => setMotherEmail(e.target.value)}
-                    placeholder="mother@example.com"
-                    className="w-full px-3.5 py-1.5 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-red-500/20"
-                  />
-                </div>
-
-                {/* Child details */}
-                <div className="space-y-1">
-                  <label className="text-xs font-semibold text-slate-700">Child's Name / Applicant Name</label>
-                  <input
-                    type="text"
-                    value={childName}
-                    onChange={(e) => setChildName(e.target.value)}
-                    placeholder="Full name of applicant"
-                    className="w-full px-3.5 py-1.5 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-red-500/20"
-                  />
-                </div>
-                <div className="space-y-1">
-                  <label className="text-xs font-semibold text-slate-700">Child's Mother Tongue</label>
-                  <input
-                    type="text"
-                    value={childMotherTongue}
-                    onChange={(e) => setChildMotherTongue(e.target.value)}
-                    placeholder="e.g. Hindi, English, Marathi, Sindhi"
                     className="w-full px-3.5 py-1.5 text-sm border border-slate-200 rounded-lg focus:ring-2 focus:ring-red-500/20"
                   />
                 </div>

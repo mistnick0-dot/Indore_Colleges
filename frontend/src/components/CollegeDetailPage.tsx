@@ -535,28 +535,50 @@ export default function CollegeDetailPage({
                 Reviews of {institute.name}
               </h2>
 
-              <div className="grid gap-5 md:grid-cols-3">
+              <div className="grid gap-5 md:grid-cols-3 items-stretch">
                 {[
                   {
                     title: 'Review by College Authority',
                     thumbnail: '/Review by College Authority.webp',
-                    videoUrl: collegeVideoUrl
+                    videoUrl: collegeVideoUrl,
+                    featured: false
                   },
                   {
-                    title: 'Reviews by Indore College Experts',
+                    title: 'Reviews by Indore College Expert',
                     thumbnail: '/Review-by-indore-college.webp',
-                    videoUrl: expertReviewVideoUrl
+                    videoUrl: expertReviewVideoUrl,
+                    featured: true
                   },
                   {
                     title: 'Review by Actual Students',
-                    thumbnail: '/Review-by-actual-student.webp'
+                    thumbnail: '/Review-by-actual-student.webp',
+                    featured: false
                   }
                 ].map((reviewCard) => {
                   const youtubeEmbedUrl = getYouTubeEmbedUrl(reviewCard.videoUrl);
                   return (
-                  <article
+                  <motion.article
                     key={reviewCard.title}
-                    className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50 shadow-sm"
+                    animate={
+                      reviewCard.featured
+                        ? { y: [0, -5, 0], scale: [1, 1.02, 1] }
+                        : undefined
+                    }
+                    transition={
+                      reviewCard.featured
+                        ? { duration: 2.6, repeat: Infinity, ease: 'easeInOut' }
+                        : undefined
+                    }
+                    whileHover={
+                      reviewCard.featured
+                        ? { y: -7, scale: 1.03 }
+                        : { y: -3 }
+                    }
+                    className={`overflow-hidden rounded-2xl transition-shadow ${
+                      reviewCard.featured
+                        ? 'relative border-2 border-orange-500 bg-gradient-to-b from-orange-50/70 via-white to-orange-50/80 shadow-xl shadow-orange-500/20 ring-4 ring-orange-500/15'
+                        : 'border border-slate-200 bg-slate-50 shadow-sm'
+                    }`}
                   >
                     <div className="relative aspect-video overflow-hidden bg-slate-900">
                       {youtubeEmbedUrl ? (
@@ -594,9 +616,19 @@ export default function CollegeDetailPage({
                       )}
                     </div>
                     <h3 className="px-4 py-4 text-center text-sm font-bold text-slate-900">
-                      {reviewCard.title}
+                      {reviewCard.featured ? (
+                        <motion.span
+                          animate={{ scale: [1, 1.04, 1] }}
+                          transition={{ duration: 2, repeat: Infinity, ease: 'easeInOut' }}
+                          className="inline-block rounded-xl bg-gradient-to-r from-orange-500 to-red-600 px-3.5 py-1.5 font-extrabold text-white shadow-md shadow-orange-500/25 ring-2 ring-orange-200"
+                        >
+                          {reviewCard.title}
+                        </motion.span>
+                      ) : (
+                        reviewCard.title
+                      )}
                     </h3>
-                  </article>
+                  </motion.article>
                   );
                 })}
               </div>

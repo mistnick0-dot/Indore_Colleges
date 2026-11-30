@@ -1,6 +1,7 @@
 import React, { useState, useEffect, useMemo } from 'react';
 import { Link, Navigate, useLocation, useParams, useSearchParams } from 'react-router-dom';
 import { INDORE_INSTITUTES } from '../data/indoreData';
+import Logo from './Logo';
 import { 
   GraduationCap, 
   Building2, 
@@ -125,10 +126,12 @@ export interface PerspectiveItem {
   type: ReviewPerspectiveType;
   title: string;
   cardNumber: number;
+  thumbnail: string;
   icon: React.ElementType;
   iconBgInactive: string;
   iconColorInactive: string;
   iconBgActive: string;
+  accentBadge: string;
 }
 
 export const REVIEW_PERSPECTIVES: PerspectiveItem[] = [
@@ -136,28 +139,34 @@ export const REVIEW_PERSPECTIVES: PerspectiveItem[] = [
     type: 'Review by Indore Colleges',
     title: 'Review by Indore Colleges',
     cardNumber: 1,
+    thumbnail: '/Review-by-indore-college.webp',
     icon: ShieldCheck,
     iconBgInactive: 'bg-orange-50',
     iconColorInactive: 'text-[#F66710]',
     iconBgActive: 'bg-[#F66710] text-white',
+    accentBadge: 'Expert Audit',
   },
   {
     type: 'Review by Actual Students',
     title: 'Review by Actual Students',
     cardNumber: 2,
+    thumbnail: '/Review-by-actual-student.webp',
     icon: Users,
     iconBgInactive: 'bg-blue-50',
     iconColorInactive: 'text-blue-600',
     iconBgActive: 'bg-blue-600 text-white',
+    accentBadge: 'Student Voices',
   },
   {
     type: 'Review by College Authority',
     title: 'Review by College Authority',
     cardNumber: 3,
+    thumbnail: '/Review by College Authority.webp',
     icon: Building2,
     iconBgInactive: 'bg-emerald-50',
     iconColorInactive: 'text-emerald-600',
     iconBgActive: 'bg-emerald-600 text-white',
+    accentBadge: 'Official View',
   },
 ];
 
@@ -457,7 +466,12 @@ export default function ReviewsHierarchyTable() {
             </div>
           </div>
           ) : (
-          <div className="space-y-6">
+          <motion.div
+            initial={{ opacity: 0, y: 12 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35 }}
+            className="space-y-6"
+          >
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200">
               <Link
                 to={basePath}
@@ -466,16 +480,50 @@ export default function ReviewsHierarchyTable() {
                 <ArrowLeft className="w-4 h-4" />
                 <span>Back to Categories</span>
               </Link>
-              <span className="text-xs text-slate-500 font-semibold">{activeCategory}</span>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-orange-50 border border-orange-200/70 text-xs text-[#F66710] font-bold self-start sm:self-auto">
+                {activeCategory}
+              </span>
             </div>
 
             {/* 2. REVIEW PERSPECTIVES */}
-          <div>
-            <h2 className={`text-xl sm:text-2xl font-black uppercase tracking-wider text-slate-900 ${activeCategory === 'Technical College' ? 'mb-2' : 'mb-5'} text-center`}>
+          <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-slate-50 via-white to-orange-50/40 border border-slate-200/70 p-6 sm:p-10 shadow-sm">
+            {/* Ambient animated background orbs */}
+            <motion.div
+              animate={{ scale: [1, 1.15, 1], x: [0, 20, 0], y: [0, -15, 0] }}
+              transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+              className="pointer-events-none absolute -top-16 -right-16 h-64 w-64 rounded-full bg-orange-400/10 blur-3xl"
+            />
+            <motion.div
+              animate={{ scale: [1, 1.2, 1], x: [0, -20, 0], y: [0, 15, 0] }}
+              transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut', delay: 1 }}
+              className="pointer-events-none absolute -bottom-16 -left-16 h-64 w-64 rounded-full bg-blue-400/10 blur-3xl"
+            />
+
+            {/* Top Center Indore Colleges Logo */}
+            <motion.div
+              initial={{ opacity: 0, scale: 0.9, y: -8 }}
+              animate={{ opacity: 1, scale: 1, y: 0 }}
+              transition={{ duration: 0.4, ease: 'easeOut' }}
+              className="relative flex justify-center mb-4"
+            >
+              <Logo size="md" />
+            </motion.div>
+
+            <motion.h2
+              initial={{ opacity: 0, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.35, delay: 0.08 }}
+              className={`relative text-xl sm:text-2xl font-black uppercase tracking-wider text-slate-900 ${activeCategory === 'Technical College' ? 'mb-2' : 'mb-6'} text-center`}
+            >
               REVIEWS
-            </h2>
+            </motion.h2>
             {activeCategory === 'Technical College' && (
-              <p className="mb-5 text-center text-sm text-slate-600">
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.14 }}
+                className="relative mb-6 text-center text-sm text-slate-600"
+              >
                 Compare B.Tech programmes, campus profiles, and admission routes alongside these reviews:{' '}
                 <Link
                   to="/explore/engineering"
@@ -484,39 +532,68 @@ export default function ReviewsHierarchyTable() {
                   Explore Engineering Colleges in Indore
                 </Link>
                 .
-              </p>
+              </motion.p>
             )}
 
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-              {REVIEW_PERSPECTIVES.map((persp) => {
+            <div className="relative grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+              {REVIEW_PERSPECTIVES.map((persp, idx) => {
                 const IconComponent = persp.icon;
                 const perspectivePath = persp.type.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
                 return (
-                  <Link
+                  <motion.div
                     key={persp.type}
-                    to={`${categoryPath}/${perspectivePath}`}
-                    className="w-full bg-white rounded-3xl border border-slate-200 hover:border-[#F66710] hover:shadow-lg p-6 sm:p-8 transition-all duration-200 cursor-pointer text-center flex flex-col items-center justify-center gap-3.5 group min-h-[170px]"
+                    initial={{ opacity: 0, y: 20 }}
+                    animate={{ opacity: 1, y: 0 }}
+                    transition={{ duration: 0.4, delay: 0.1 + idx * 0.1 }}
+                    whileHover={{ y: -6, scale: 1.02 }}
+                    whileTap={{ scale: 0.98 }}
+                    className="h-full"
                   >
-                    {/* At the center top: Icon */}
-                    <div
-                      className={`w-14 h-14 rounded-2xl flex items-center justify-center transition-all duration-200 ${persp.iconBgInactive} ${persp.iconColorInactive} group-hover:bg-[#F66710] group-hover:text-white group-hover:scale-105 shadow-xs`}
+                    <Link
+                      to={`${categoryPath}/${perspectivePath}`}
+                      className="relative h-full w-full bg-white rounded-3xl border border-slate-200/90 hover:border-[#F66710] hover:shadow-xl hover:shadow-orange-500/15 overflow-hidden transition-all duration-300 cursor-pointer text-center flex flex-col group"
                     >
-                      <IconComponent className="w-7 h-7" />
-                    </div>
+                      {/* Thumbnail Image */}
+                      <div className="relative aspect-video w-full overflow-hidden bg-slate-900">
+                        <img
+                          src={persp.thumbnail}
+                          alt={persp.title}
+                          className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-108"
+                        />
+                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-950/15 to-transparent" />
 
-                    {/* In center: Large Heading */}
-                    <div className="flex flex-col items-center">
-                      <h3 className="text-lg sm:text-xl font-bold leading-snug text-slate-900 group-hover:text-[#F66710] transition-colors text-center">
-                        {persp.title}
-                      </h3>
-                    </div>
-                  </Link>
+                        {/* Corner Badge + Icon */}
+                        <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 backdrop-blur-xs px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-800 shadow-sm">
+                          <IconComponent className={`h-3.5 w-3.5 ${persp.iconColorInactive}`} />
+                          <span>{persp.accentBadge}</span>
+                        </div>
+
+                        {/* Center Play Pulse on Hover */}
+                        <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
+                          <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F66710]/90 text-white shadow-lg ring-4 ring-white/25 transition-all duration-300 group-hover:scale-110 group-hover:bg-[#F66710]">
+                            <Play className="h-4 w-4 fill-current ml-0.5" />
+                          </span>
+                        </div>
+                      </div>
+
+                      {/* Card Name Below Thumbnail */}
+                      <div className="flex flex-1 flex-col items-center justify-center gap-2 p-5 sm:p-6">
+                        <h3 className="text-base sm:text-lg font-extrabold leading-snug text-slate-900 group-hover:text-[#F66710] transition-colors text-center">
+                          {persp.title}
+                        </h3>
+                        <span className="inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider text-slate-400 group-hover:text-[#F66710] transition-colors">
+                          <span>Watch Reviews</span>
+                          <ChevronRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover:translate-x-1" />
+                        </span>
+                      </div>
+                    </Link>
+                  </motion.div>
                 );
               })}
             </div>
           </div>
-          </div>
+          </motion.div>
           )}
         </div>
       ) : (
