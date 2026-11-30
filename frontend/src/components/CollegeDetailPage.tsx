@@ -443,32 +443,59 @@ export default function CollegeDetailPage({
                   </h2>
                 </div>
 
-                {/* Salary Package Metrics */}
-                <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-                  <div className="bg-emerald-50 border border-emerald-200/80 rounded-xl p-4 text-center">
-                    <span className="block text-[11px] font-bold uppercase tracking-wider text-emerald-700">
-                      Highest Package
-                    </span>
-                    <span className="block text-xl sm:text-2xl font-black text-emerald-900 mt-1 tabular-nums">
-                      {institute.placements.highest || 'Not Disclosed'}
-                    </span>
-                  </div>
+                {/* Part 1: Packages Info Provided by College */}
+                <div className="space-y-3">
+                  <h3 className="text-sm sm:text-base font-extrabold text-slate-800 flex items-center gap-2">
+                    <span className="inline-block h-2 w-2 rounded-full bg-red-600" />
+                    <span>Packages Info Provided by College</span>
+                  </h3>
 
-                  <div className="bg-rose-50 border border-rose-200/80 rounded-xl p-4 text-center">
-                    <span className="block text-[11px] font-bold uppercase tracking-wider text-rose-700">
-                      Average Package
-                    </span>
-                    <span className="block text-xl sm:text-2xl font-black text-rose-900 mt-1 tabular-nums">
-                      {institute.placements.average || 'Not Disclosed'}
-                    </span>
-                  </div>
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div className="bg-emerald-50 border border-emerald-200/80 rounded-xl p-4 text-center">
+                      <span className="block text-[11px] font-bold uppercase tracking-wider text-emerald-700">
+                        Highest Package
+                      </span>
+                      <span className="block text-xl sm:text-2xl font-black text-emerald-900 mt-1 tabular-nums">
+                        {institute.placements.highest || 'Not Disclosed'}
+                      </span>
+                    </div>
 
-                  <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-4 text-center">
-                    <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
-                      Lowest Package
+                    <div className="bg-rose-50 border border-rose-200/80 rounded-xl p-4 text-center">
+                      <span className="block text-[11px] font-bold uppercase tracking-wider text-rose-700">
+                        Average Package
+                      </span>
+                      <span className="block text-xl sm:text-2xl font-black text-rose-900 mt-1 tabular-nums">
+                        {institute.placements.average || 'Not Disclosed'}
+                      </span>
+                    </div>
+
+                    <div className="bg-slate-50 border border-slate-200/80 rounded-xl p-4 text-center">
+                      <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">
+                        Lowest Package
+                      </span>
+                      <span className="block text-xl sm:text-2xl font-black text-slate-800 mt-1 tabular-nums">
+                        {institute.placements.lowest || 'Not Disclosed'}
+                      </span>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Part 2: Packages Info Provided by Actual Student */}
+                <div className="border-t border-slate-100 pt-6 space-y-3">
+                  <h3 className="text-sm sm:text-base font-extrabold text-slate-800 flex items-center gap-2">
+                    <span className="inline-block h-2 w-2 rounded-full bg-blue-600" />
+                    <span>Packages Info Provided by Actual Student</span>
+                  </h3>
+
+                  <div className="bg-blue-50/70 border border-blue-200/80 rounded-xl p-4 sm:p-5 text-center">
+                    <span className="block text-[11px] font-bold uppercase tracking-wider text-blue-700">
+                      Minimum Package
                     </span>
-                    <span className="block text-xl sm:text-2xl font-black text-slate-800 mt-1 tabular-nums">
-                      {institute.placements.lowest || 'Not Disclosed'}
+                    <span className="block text-xl sm:text-2xl font-black text-blue-950 mt-1 tabular-nums">
+                      {institute.placements.studentReported?.minimum || institute.placements.lowest || 'Not Disclosed'}
+                    </span>
+                    <span className="block text-[11px] font-medium text-blue-700/80 mt-1.5">
+                      Showing minimum real reported package (verified student analysis figures will be updated soon)
                     </span>
                   </div>
                 </div>
