@@ -131,20 +131,18 @@ export interface PerspectiveItem {
   iconBgInactive: string;
   iconColorInactive: string;
   iconBgActive: string;
-  accentBadge: string;
 }
 
 export const REVIEW_PERSPECTIVES: PerspectiveItem[] = [
   {
     type: 'Review by Indore Colleges',
-    title: 'Review by Indore Colleges',
+    title: 'Review by Indore College Team',
     cardNumber: 1,
     thumbnail: '/Review-by-indore-college.webp',
     icon: ShieldCheck,
     iconBgInactive: 'bg-orange-50',
     iconColorInactive: 'text-[#F66710]',
     iconBgActive: 'bg-[#F66710] text-white',
-    accentBadge: 'Expert Audit',
   },
   {
     type: 'Review by Actual Students',
@@ -155,7 +153,6 @@ export const REVIEW_PERSPECTIVES: PerspectiveItem[] = [
     iconBgInactive: 'bg-blue-50',
     iconColorInactive: 'text-blue-600',
     iconBgActive: 'bg-blue-600 text-white',
-    accentBadge: 'Student Voices',
   },
   {
     type: 'Review by College Authority',
@@ -166,7 +163,6 @@ export const REVIEW_PERSPECTIVES: PerspectiveItem[] = [
     iconBgInactive: 'bg-emerald-50',
     iconColorInactive: 'text-emerald-600',
     iconBgActive: 'bg-emerald-600 text-white',
-    accentBadge: 'Official View',
   },
 ];
 
@@ -513,31 +509,13 @@ export default function ReviewsHierarchyTable() {
               initial={{ opacity: 0, y: 8 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.35, delay: 0.08 }}
-              className={`relative text-xl sm:text-2xl font-black uppercase tracking-wider text-slate-900 ${activeCategory === 'Technical College' ? 'mb-2' : 'mb-6'} text-center`}
+              className="relative text-xl sm:text-2xl font-black uppercase tracking-wider text-slate-900 mb-6 text-center"
             >
               REVIEWS
             </motion.h2>
-            {activeCategory === 'Technical College' && (
-              <motion.p
-                initial={{ opacity: 0 }}
-                animate={{ opacity: 1 }}
-                transition={{ delay: 0.14 }}
-                className="relative mb-6 text-center text-sm text-slate-600"
-              >
-                Compare B.Tech programmes, campus profiles, and admission routes alongside these reviews:{' '}
-                <Link
-                  to="/explore/engineering"
-                  className="font-semibold text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
-                >
-                  Explore Engineering Colleges in Indore
-                </Link>
-                .
-              </motion.p>
-            )}
 
             <div className="relative grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
               {REVIEW_PERSPECTIVES.map((persp, idx) => {
-                const IconComponent = persp.icon;
                 const perspectivePath = persp.type.toLowerCase().replace(/[^a-z0-9]+/g, '-');
 
                 return (
@@ -563,12 +541,6 @@ export default function ReviewsHierarchyTable() {
                         />
                         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-slate-950/65 via-slate-950/15 to-transparent" />
 
-                        {/* Corner Badge + Icon */}
-                        <div className="absolute top-3 left-3 inline-flex items-center gap-1.5 rounded-full bg-white/95 backdrop-blur-xs px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-slate-800 shadow-sm">
-                          <IconComponent className={`h-3.5 w-3.5 ${persp.iconColorInactive}`} />
-                          <span>{persp.accentBadge}</span>
-                        </div>
-
                         {/* Center Play Pulse on Hover */}
                         <div className="pointer-events-none absolute inset-0 flex items-center justify-center">
                           <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[#F66710]/90 text-white shadow-lg ring-4 ring-white/25 transition-all duration-300 group-hover:scale-110 group-hover:bg-[#F66710]">
@@ -592,6 +564,24 @@ export default function ReviewsHierarchyTable() {
                 );
               })}
             </div>
+
+            {activeCategory === 'Technical College' && (
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.14 }}
+                className="relative mt-6 text-center text-sm text-slate-600"
+              >
+                Compare B.Tech programmes, campus profiles, and admission routes alongside these reviews:{' '}
+                <Link
+                  to="/explore/engineering"
+                  className="font-semibold text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                >
+                  Explore Engineering Colleges in Indore
+                </Link>
+                .
+              </motion.p>
+            )}
           </div>
           </motion.div>
           )}
