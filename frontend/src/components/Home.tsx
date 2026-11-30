@@ -1378,6 +1378,7 @@ export default function Home({
                     id="more-colleges-form-title"
                     className="mb-8 px-2 text-center text-2xl font-extrabold leading-tight text-[#0F244C] sm:text-3xl lg:text-4xl font-outfit"
                   >
+                    Fill this form to get a call back from Expert{' '}
                     <motion.span
                       animate={{
                         scale: [1, 1.06, 1],
@@ -1388,11 +1389,11 @@ export default function Home({
                         repeat: Infinity,
                         ease: 'easeInOut',
                       }}
-                      className="mr-2.5 inline-flex items-center rounded-xl bg-gradient-to-r from-orange-500 to-red-600 px-3.5 py-1 text-white shadow-md shadow-orange-500/25 ring-2 ring-orange-200 align-middle"
+                      className="ml-2 inline-flex items-center gap-1.5 rounded-xl bg-gradient-to-r from-orange-500 to-red-600 px-3.5 py-1 text-white shadow-md shadow-orange-500/25 ring-2 ring-orange-200 align-middle"
                     >
-                      Confused ??
-                    </motion.span>{' '}
-                    Fill this form to get a call back from Expert
+                      <span>Confused ??</span>
+                      <span aria-hidden="true">😵‍💫</span>
+                    </motion.span>
                   </h2>
 
                   {moreCollegesSubmitted ? (
