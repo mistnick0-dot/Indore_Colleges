@@ -13,6 +13,20 @@ interface UsefulTopicSection {
 
 const USEFUL_TOPICS: UsefulTopicSection[] = [
   {
+    id: 'top-entrance-exams-after-12th',
+    tag: 'Entrance Exams',
+    question: 'Top Entrance Exams After 12th',
+    highlights: [
+      'Engineering (B.Tech / B.E.): JEE Main (used for MP DTE counseling and Indore colleges like SGSITS and IET-DAVV) and JEE Advanced (for IIT Indore).',
+      'University UG Programs (BBA, B.Com, B.Sc & Integrated): CUET UG (accepted by DAVV Indore and central/participating universities nationwide).',
+      'Management After 12th: IPMAT for IIM Indore’s 5-year Integrated Programme in Management, plus NPAT for NMIMS Indore and Symbiosis entrance tracks.',
+      'Law (BA LLB / BBA LLB): CLAT and university-level law entrance tests accepted by Indore law institutes.',
+      'Medical, Design & Architecture: NEET UG for medical and allied health sciences, and UCEED / NATA for Design and Architecture programs.'
+    ],
+    exploreLink: '/explore',
+    exploreLabel: 'Explore Colleges in Indore'
+  },
+  {
     id: 'about-engineering-branch-trends',
     tag: 'Engineering Trends',
     question: 'About Engineering Branch & Trends',
@@ -25,20 +39,6 @@ const USEFUL_TOPICS: UsefulTopicSection[] = [
     ],
     exploreLink: '/explore/engineering',
     exploreLabel: 'Explore Engineering Colleges in Indore'
-  },
-  {
-    id: 'about-mba-branch-trends',
-    tag: 'MBA Trends',
-    question: 'About MBA Branch & Trends',
-    highlights: [
-      'Indore MBA and AICTE-approved PGDM programs prepare graduates for corporate and startup leadership through case studies, live projects, and dual-specialization tracks.',
-      'Business Analytics, FinTech, and Digital Growth are rapidly growing alongside core pillars like Finance, Marketing, HRM, and Operations.',
-      'Public departments at DAVV, autonomous B-schools, and private universities offer varied fee tiers and learning environments.',
-      'Admissions across Indore MBA institutes commonly consider CMAT, CAT, MAT, NMAT, or university entrance scores.',
-      'Compare total fee ROI, specialization curriculum, corporate mentorship, and verified placement reports before applying.'
-    ],
-    exploreLink: '/explore/mba',
-    exploreLabel: 'Explore MBA Colleges in Indore'
   },
   {
     id: 'trending-bba-mba-branches',

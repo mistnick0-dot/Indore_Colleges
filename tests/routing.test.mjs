@@ -282,7 +282,7 @@ test('invalid college, category, locality, and unknown routes have no SEO metada
 test('prerendered locality and editorial pages have unique route-specific SEO metadata', async () => {
   const localityRoutes = getStaticLocalityRoutes();
   const editorialRoutes = getStaticEditorialRoutes();
-  assert.equal(localityRoutes.length, 4);
+  assert.equal(localityRoutes.length, INDORE_LOCALITY_GROUPS.length);
   assert.equal(editorialRoutes.length, 48);
 
   const routeSpecificMetadata = [];
@@ -296,8 +296,9 @@ test('prerendered locality and editorial pages have unique route-specific SEO me
     routeSpecificMetadata.push(metadata);
   }
 
-  assert.equal(new Set(routeSpecificMetadata.map(metadata => metadata.title)).size, 52);
-  assert.equal(new Set(routeSpecificMetadata.map(metadata => metadata.description)).size, 52);
+  const expectedCount = localityRoutes.length + editorialRoutes.length;
+  assert.equal(new Set(routeSpecificMetadata.map(metadata => metadata.title)).size, expectedCount);
+  assert.equal(new Set(routeSpecificMetadata.map(metadata => metadata.description)).size, expectedCount);
 });
 
 test('all generated college and category pages retain their route-specific SEO metadata', async () => {
@@ -507,7 +508,7 @@ test('prerendered locality and editorial navigation uses valid crawlable links',
   const localityLinks = getInternalAnchorHrefs(homepageHtml)
     .filter(href => localityRoutes.includes(href));
 
-  assert.equal(localityRoutes.length, 4);
+  assert.equal(localityRoutes.length, INDORE_LOCALITY_GROUPS.length);
   assert.deepEqual([...localityLinks].sort(), [...localityRoutes].sort());
   assert.equal(localityLinks.length, new Set(localityLinks).size, 'Each locality card must have one unique href');
 
@@ -637,11 +638,11 @@ test('production HTTP server serves all generated routes and returns genuine 404
     assert.equal(parsedUrl.pathname + parsedUrl.search + parsedUrl.hash, parsedUrl.pathname);
     return parsedUrl.pathname;
   });
-  assert.equal(sitemapPaths.length, 133);
+  assert.equal(sitemapPaths.length, 137);
   assert.equal(sitemapPaths.filter(route => route === '/').length, 1);
   assert.equal(sitemapPaths.filter(route => /^\/explore\/[^/]+$/.test(route)).length, 12);
   assert.equal(sitemapPaths.filter(route => route.startsWith('/college/')).length, 62);
-  assert.equal(sitemapPaths.filter(route => route.startsWith('/locality/')).length, 4);
+  assert.equal(sitemapPaths.filter(route => route.startsWith('/locality/')).length, INDORE_LOCALITY_GROUPS.length);
   assert.equal(sitemapPaths.filter(route => /^\/(reviews|blogs)\//.test(route)).length, 48);
   assert.equal(sitemapPaths.filter(route => route === '/reviews').length, 1);
   assert.equal(sitemapPaths.filter(route => ['/explore', '/blogs', '/about', '/careers', '/contact'].includes(route)).length, 5);

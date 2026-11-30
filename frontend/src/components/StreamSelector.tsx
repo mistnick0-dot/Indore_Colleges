@@ -1,5 +1,4 @@
 import { motion } from 'motion/react';
-import { Sparkles } from 'lucide-react';
 
 const streams = [
   {
@@ -89,21 +88,13 @@ export default function StreamSelector({ onSelectStream }: StreamSelectorProps) 
       />
 
       <div className="relative text-center max-w-3xl mx-auto mb-10">
-        <motion.span
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="inline-flex items-center gap-1.5 px-4 py-1.5 bg-red-50 border border-red-100 text-red-600 rounded-full text-xs font-bold uppercase tracking-wider mb-4 shadow-3xs"
-        >
-          <Sparkles className="h-3.5 w-3.5 text-red-500 animate-spin" style={{ animationDuration: '4s' }} />
-          Discover Indore&apos;s Finest
-        </motion.span>
         <motion.h2
           initial={{ opacity: 0, y: 10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: 0.1 }}
           className="text-4xl sm:text-5xl font-black tracking-tight leading-none text-gray-900"
         >
-          Are you looking for?
+          What are you looking for?
         </motion.h2>
       </div>
 
@@ -144,10 +135,6 @@ export default function StreamSelector({ onSelectStream }: StreamSelectorProps) 
           </motion.a>
         ))}
       </div>
-
-      <p className="relative mt-6 text-center text-xs sm:text-sm text-gray-600">
-        Tip: Check course options, yearly fees and campus location before you shortlist.
-      </p>
     </div>
   );
 }

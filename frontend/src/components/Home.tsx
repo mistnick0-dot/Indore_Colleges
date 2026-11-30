@@ -125,32 +125,44 @@ type SearchedCourseTab = (typeof SEARCHED_COURSE_TABS)[number]['id'];
 
 const HOME_FAQS: ReadonlyArray<{ question: string; answer: string; link?: { to: string; label: string } }> = [
   {
-    question: 'How can I find the best colleges in Indore?',
-    answer: 'You can explore colleges on IndoreColleges.in by course, review available college profiles and compare information such as courses, fees, eligibility and placements.'
+    question: 'Which college has the highest package in Indore?',
+    answer: 'Among national institutes, IIT Indore leads with reported highest packages up to INR 1.37 Crore (average INR 23.91 LPA), followed by IIM Indore with up to INR 82.54 LPA (average INR 27.27 LPA). Among regional engineering and private universities, IET-DAVV (up to INR 62.00 LPA), Medi-Caps University (up to INR 48.00 LPA), SVVV (up to INR 47.00 LPA), and SGSITS (up to INR 44.50 LPA) report top campus offers.'
   },
   {
-    question: 'Which are the best engineering colleges in Indore?',
-    answer: 'Explore the engineering colleges listed on IndoreColleges.in and compare their courses, admission requirements, facilities and available placement information.',
+    question: 'What is the difference between government and private colleges?',
+    answer: 'Government colleges (such as IIT Indore, IIM Indore, SGSITS, IET-DAVV, and Holkar Science College) offer lower tuition fees, strong alumni networks, and strictly entrance/merit-based seats. Private colleges and universities (such as Medi-Caps, Acropolis, Symbiosis, NMIMS, and PIMR) generally have higher fees, modern infrastructure, industry-aligned curricula, and dedicated placement cells.'
+  },
+  {
+    question: 'Which is the best engineering college in Indore?',
+    answer: 'IIT Indore is the top-ranked national engineering institute (via JEE Advanced). For admission through JEE Main and MP DTE counseling, SGSITS Indore and IET-DAVV are the leading government/autonomous choices, while Acropolis Institute of Technology & Research, Medi-Caps University, IPS Academy, and SVVV are top private options.',
     link: {
       to: '/explore/engineering',
-      label: 'Explore the Top 10 Engineering Colleges in Indore'
+      label: 'Explore the Top Engineering Colleges in Indore'
     }
   },
   {
-    question: 'How can I compare MBA colleges in Indore?',
-    answer: 'Compare MBA colleges based on specializations, fees, eligibility, admission requirements and available placement records.'
+    question: 'Which is the best MBA college in Indore?',
+    answer: 'IIM Indore is the premier management institute in Indore (via CAT). For strong ROI in the university category, IMS-DAVV and IIPS-DAVV are top picks, while PIMR (Prestige Institute of Management & Research), NMIMS Indore, Jaipuria Institute of Management, and IPS Academy (IBMR) are leading private MBA choices.',
+    link: {
+      to: '/explore/mba',
+      label: 'Explore the Top MBA Colleges in Indore'
+    }
   },
   {
-    question: 'Are there government and private colleges in Indore?',
-    answer: 'Indore has both government and private higher education institutions. Check individual college profiles for verified ownership and admission information.'
+    question: 'What is the JEE Main exam pattern, and how can I prepare for it?',
+    answer: 'JEE Main Paper 1 (B.Tech/B.E.) is a 3-hour computer-based test for 300 marks with 75 questions across Physics, Chemistry, and Mathematics (20 MCQs and 5 numerical questions per subject; +4 for correct and -1 for incorrect). Build strong NCERT fundamentals, solve previous years’ question papers, take regular timed mock tests, and revise weak topics consistently.'
   },
   {
-    question: 'How can I find BBA and BCA colleges in Indore?',
-    answer: 'Use the course discovery options on IndoreColleges.in to explore BBA and BCA colleges and review their available course and admission information.'
+    question: 'How can I prepare for CUET and get admission to a good college?',
+    answer: 'CUET UG evaluates Language, Class 12 NCERT-based Domain Subjects, and a General Test depending on the course and university (including DAVV Indore programs). Focus on thorough NCERT revision for domain papers, daily reading comprehension and vocabulary, quantitative/logical reasoning practice, and timed mock tests before university counseling.'
   },
   {
-    question: 'What should I check before selecting a college?',
-    answer: 'Review accreditation, course recognition, fees, eligibility, infrastructure, faculty information, location and verified placement records before making a decision.'
+    question: 'What scholarships are available for students in colleges across Indore?',
+    answer: 'Students in Indore can apply for Madhya Pradesh government schemes like Mukhyamantri Medhavi Vidyarthi Yojana (MMVY), Post-Matric Scholarships (SC/ST/OBC), and Gaon Ki Beti / Pratibha Kiran via the MP Scholarship Portal, central schemes on the National Scholarship Portal (NSP), plus merit and entrance-based fee waivers offered by individual colleges.'
+  },
+  {
+    question: 'What are the eligibility criteria for B.Tech and MBA admission in Indore?',
+    answer: 'For B.Tech, candidates typically need 10+2 with Physics, Chemistry, and Mathematics (at least 45% aggregate, 40% for reserved categories) plus a valid JEE Main score for MP DTE counseling (or JEE Advanced for IIT Indore). For MBA, candidates need a bachelor’s degree with at least 50% marks (45% for reserved categories) and a valid CAT, CMAT, MAT, XAT, or NMAT score depending on the institute.'
   }
 ];
 
@@ -1366,6 +1378,20 @@ export default function Home({
                     id="more-colleges-form-title"
                     className="mb-8 px-2 text-center text-2xl font-extrabold leading-tight text-[#0F244C] sm:text-3xl lg:text-4xl font-outfit"
                   >
+                    <motion.span
+                      animate={{
+                        scale: [1, 1.06, 1],
+                        rotate: [0, -1.5, 1.5, 0],
+                      }}
+                      transition={{
+                        duration: 2.2,
+                        repeat: Infinity,
+                        ease: 'easeInOut',
+                      }}
+                      className="mr-2.5 inline-flex items-center rounded-xl bg-gradient-to-r from-orange-500 to-red-600 px-3.5 py-1 text-white shadow-md shadow-orange-500/25 ring-2 ring-orange-200 align-middle"
+                    >
+                      Confused ??
+                    </motion.span>{' '}
                     Fill this form to get a call back from Expert
                   </h2>
 
@@ -1473,140 +1499,6 @@ export default function Home({
       <section className="py-10 sm:py-12 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <StreamSelector onSelectStream={stream => setSelectedStream?.(stream)} />
-        </div>
-      </section>
-
-      {/* 4. REVIEWS & TRUST TESTIMONIALS SECTION */}
-      <section id="home-reviews" className="py-12 sm:py-16 bg-slate-50 border-y border-gray-100">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          
-          {/* Section Header */}
-          <div className="flex flex-col items-center text-center mb-10">
-            <div className="flex flex-col items-center">
-              <div className="inline-flex items-center space-x-2 text-xs font-bold text-red-600 uppercase tracking-wider mb-2">
-                <Users className="h-4 w-4" />
-                <span>Verified Indore Testimonials</span>
-              </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#0F244C] font-outfit mt-1">
-                Student &amp; Parent Reviews
-              </h2>
-            </div>
-          </div>
-
-          {/* Interactive Filter Pills: All, Students, Parents */}
-          <div className="flex items-center justify-between flex-wrap gap-4 pb-6 border-b border-gray-200/60 mb-8">
-            <div className="flex items-center gap-2">
-              <button
-                onClick={() => setReviewFilter('all')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
-                  reviewFilter === 'all'
-                    ? 'bg-[#0F244C] text-white shadow-sm'
-                    : 'bg-white text-gray-600 border border-gray-200 hover:border-gray-300'
-                }`}
-              >
-                All Reviews ({REVIEWS.length})
-              </button>
-              <button
-                onClick={() => setReviewFilter('students')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 cursor-pointer ${
-                  reviewFilter === 'students'
-                    ? 'bg-[#0F244C] text-white shadow-sm'
-                    : 'bg-white text-gray-600 border border-gray-200 hover:border-gray-300'
-                }`}
-              >
-                <GraduationCap className="h-3.5 w-3.5" />
-                <span>Student Reviews ({REVIEWS.filter(r => r.type === 'student').length})</span>
-              </button>
-              <button
-                onClick={() => setReviewFilter('parents')}
-                className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 cursor-pointer ${
-                  reviewFilter === 'parents'
-                    ? 'bg-[#0F244C] text-white shadow-sm'
-                    : 'bg-white text-gray-600 border border-gray-200 hover:border-gray-300'
-                }`}
-              >
-                <Users className="h-3.5 w-3.5" />
-                <span>Parent Testimonials ({REVIEWS.filter(r => r.type === 'parent').length})</span>
-              </button>
-            </div>
-
-            <span className="text-xs text-gray-400 font-medium hidden sm:inline-block">
-              Showing {REVIEWS.filter(r => reviewFilter === 'all' ? true : r.type === (reviewFilter === 'students' ? 'student' : 'parent')).length} Verified Experiences
-            </span>
-          </div>
-
-          {/* Reviews Grid (Responsive 3 Columns) */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {REVIEWS
-              .filter(rev => reviewFilter === 'all' ? true : rev.type === (reviewFilter === 'students' ? 'student' : 'parent'))
-              .map((rev, idx) => (
-                <motion.div
-                  key={idx}
-                  initial={{ opacity: 0, y: 15 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.25, delay: idx * 0.04 }}
-                  whileHover={{ y: -3 }}
-                  className="bg-white rounded-2xl border border-gray-200/80 p-6 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between"
-                >
-                  <div>
-                    {/* Reviewer Header */}
-                    <div className="flex items-start justify-between gap-3 mb-3.5">
-                      <div className="flex items-center space-x-3">
-                        <div className={`h-11 w-11 rounded-xl ${rev.avatarBg} font-bold text-xs flex items-center justify-center shadow-xs shrink-0`}>
-                          {rev.avatar}
-                        </div>
-                        <div>
-                          <div className="flex items-center space-x-1.5">
-                            <h4 className="text-xs sm:text-sm font-bold text-[#0F244C]">{rev.name}</h4>
-                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" title="Verified Review" />
-                          </div>
-                          <div className="flex items-center space-x-2 mt-0.5">
-                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${
-                              rev.type === 'parent' 
-                                ? 'bg-amber-50 text-amber-700 border border-amber-200/60' 
-                                : 'bg-blue-50 text-blue-700 border border-blue-200/60'
-                            }`}>
-                              {rev.role}
-                            </span>
-                            <span className="text-[10px] text-gray-400 font-medium">{rev.date}</span>
-                          </div>
-                        </div>
-                      </div>
-
-                      {/* Star Rating */}
-                      <div className="flex items-center space-x-0.5 shrink-0 bg-amber-50/60 px-2 py-1 rounded-lg border border-amber-100">
-                        {[...Array(rev.rating)].map((_, i) => (
-                          <Star key={i} className="h-3 w-3 fill-amber-400 text-amber-400" />
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* College & Course Tag */}
-                    <div className="bg-slate-50 rounded-xl px-3 py-2 border border-slate-100 mb-3.5 flex items-center justify-between text-[11px]">
-                      <span className="font-bold text-[#0F244C] truncate">{rev.college}</span>
-                      <span className="text-gray-500 font-medium truncate ml-2">{rev.course}</span>
-                    </div>
-
-                    {/* Comment Body */}
-                    <p className="text-xs text-gray-600 leading-relaxed font-normal">
-                      &ldquo;{rev.comment}&rdquo;
-                    </p>
-                  </div>
-
-                  {/* Card Footer: Location & Tag */}
-                  <div className="mt-4 pt-3.5 border-t border-gray-100 flex items-center justify-between text-[10px]">
-                    <span className="text-gray-400 font-medium flex items-center">
-                      <Compass className="h-3 w-3 mr-1 text-gray-400" />
-                      {rev.location}
-                    </span>
-                    <span className="font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/50">
-                      {rev.tag}
-                    </span>
-                  </div>
-                </motion.div>
-              ))}
-          </div>
-
         </div>
       </section>
 
@@ -1786,6 +1678,140 @@ export default function Home({
         </div>
       </section>
 
+      {/* 4. REVIEWS & TRUST TESTIMONIALS SECTION */}
+      <section id="home-reviews" className="py-12 sm:py-16 bg-slate-50 border-y border-gray-100">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          
+          {/* Section Header */}
+          <div className="flex flex-col items-center text-center mb-10">
+            <div className="flex flex-col items-center">
+              <div className="inline-flex items-center space-x-2 text-xs font-bold text-red-600 uppercase tracking-wider mb-2">
+                <Users className="h-4 w-4" />
+                <span>Verified Indore Testimonials</span>
+              </div>
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-extrabold tracking-tight text-[#0F244C] font-outfit mt-1">
+                Student &amp; Parent Reviews
+              </h2>
+            </div>
+          </div>
+
+          {/* Interactive Filter Pills: All, Students, Parents */}
+          <div className="flex items-center justify-between flex-wrap gap-4 pb-6 border-b border-gray-200/60 mb-8">
+            <div className="flex items-center gap-2">
+              <button
+                onClick={() => setReviewFilter('all')}
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition cursor-pointer ${
+                  reviewFilter === 'all'
+                    ? 'bg-[#0F244C] text-white shadow-sm'
+                    : 'bg-white text-gray-600 border border-gray-200 hover:border-gray-300'
+                }`}
+              >
+                All Reviews ({REVIEWS.length})
+              </button>
+              <button
+                onClick={() => setReviewFilter('students')}
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 cursor-pointer ${
+                  reviewFilter === 'students'
+                    ? 'bg-[#0F244C] text-white shadow-sm'
+                    : 'bg-white text-gray-600 border border-gray-200 hover:border-gray-300'
+                }`}
+              >
+                <GraduationCap className="h-3.5 w-3.5" />
+                <span>Student Reviews ({REVIEWS.filter(r => r.type === 'student').length})</span>
+              </button>
+              <button
+                onClick={() => setReviewFilter('parents')}
+                className={`px-4 py-2 rounded-xl text-xs font-bold transition flex items-center space-x-1.5 cursor-pointer ${
+                  reviewFilter === 'parents'
+                    ? 'bg-[#0F244C] text-white shadow-sm'
+                    : 'bg-white text-gray-600 border border-gray-200 hover:border-gray-300'
+                }`}
+              >
+                <Users className="h-3.5 w-3.5" />
+                <span>Parent Testimonials ({REVIEWS.filter(r => r.type === 'parent').length})</span>
+              </button>
+            </div>
+
+            <span className="text-xs text-gray-400 font-medium hidden sm:inline-block">
+              Showing {REVIEWS.filter(r => reviewFilter === 'all' ? true : r.type === (reviewFilter === 'students' ? 'student' : 'parent')).length} Verified Experiences
+            </span>
+          </div>
+
+          {/* Reviews Grid (Responsive 3 Columns) */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {REVIEWS
+              .filter(rev => reviewFilter === 'all' ? true : rev.type === (reviewFilter === 'students' ? 'student' : 'parent'))
+              .map((rev, idx) => (
+                <motion.div
+                  key={idx}
+                  initial={{ opacity: 0, y: 15 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.25, delay: idx * 0.04 }}
+                  whileHover={{ y: -3 }}
+                  className="bg-white rounded-2xl border border-gray-200/80 p-6 shadow-xs hover:shadow-md transition-all duration-200 flex flex-col justify-between"
+                >
+                  <div>
+                    {/* Reviewer Header */}
+                    <div className="flex items-start justify-between gap-3 mb-3.5">
+                      <div className="flex items-center space-x-3">
+                        <div className={`h-11 w-11 rounded-xl ${rev.avatarBg} font-bold text-xs flex items-center justify-center shadow-xs shrink-0`}>
+                          {rev.avatar}
+                        </div>
+                        <div>
+                          <div className="flex items-center space-x-1.5">
+                            <h4 className="text-xs sm:text-sm font-bold text-[#0F244C]">{rev.name}</h4>
+                            <CheckCircle2 className="h-3.5 w-3.5 text-emerald-600 shrink-0" title="Verified Review" />
+                          </div>
+                          <div className="flex items-center space-x-2 mt-0.5">
+                            <span className={`text-[10px] font-bold px-2 py-0.5 rounded-md ${
+                              rev.type === 'parent' 
+                                ? 'bg-amber-50 text-amber-700 border border-amber-200/60' 
+                                : 'bg-blue-50 text-blue-700 border border-blue-200/60'
+                            }`}>
+                              {rev.role}
+                            </span>
+                            <span className="text-[10px] text-gray-400 font-medium">{rev.date}</span>
+                          </div>
+                        </div>
+                      </div>
+
+                      {/* Star Rating */}
+                      <div className="flex items-center space-x-0.5 shrink-0 bg-amber-50/60 px-2 py-1 rounded-lg border border-amber-100">
+                        {[...Array(rev.rating)].map((_, i) => (
+                          <Star key={i} className="h-3 w-3 fill-amber-400 text-amber-400" />
+                        ))}
+                      </div>
+                    </div>
+
+                    {/* College & Course Tag */}
+                    <div className="bg-slate-50 rounded-xl px-3 py-2 border border-slate-100 mb-3.5 flex items-center justify-between text-[11px]">
+                      <span className="font-bold text-[#0F244C] truncate">{rev.college}</span>
+                      <span className="text-gray-500 font-medium truncate ml-2">{rev.course}</span>
+                    </div>
+
+                    {/* Comment Body */}
+                    <p className="text-xs text-gray-600 leading-relaxed font-normal">
+                      &ldquo;{rev.comment}&rdquo;
+                    </p>
+                  </div>
+
+                  {/* Card Footer: Location & Tag */}
+                  <div className="mt-4 pt-3.5 border-t border-gray-100 flex items-center justify-between text-[10px]">
+                    <span className="text-gray-400 font-medium flex items-center">
+                      <Compass className="h-3 w-3 mr-1 text-gray-400" />
+                      {rev.location}
+                    </span>
+                    <span className="font-semibold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200/50">
+                      {rev.tag}
+                    </span>
+                  </div>
+                </motion.div>
+              ))}
+          </div>
+
+        </div>
+      </section>
+
       <section className="py-10 sm:py-12 bg-slate-50 border-y border-gray-100" aria-labelledby="homepage-faq-heading">
         <div className="mx-auto max-w-4xl px-4 sm:px-6 lg:px-8">
           <h2 id="homepage-faq-heading" className="mb-6 text-center text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F244C] font-outfit">
@@ -1806,9 +1832,14 @@ export default function Home({
                       aria-expanded={isExpanded}
                       aria-controls={answerId}
                       onClick={() => setOpenFaqIndex(isExpanded ? null : index)}
-                      className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left text-sm sm:text-base font-bold text-[#0F244C] transition hover:text-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-600 focus-visible:outline-offset-[-2px]"
+                      className="flex w-full items-center justify-between gap-4 px-4 py-4 text-left text-sm sm:text-base font-bold text-[#0F244C] transition hover:text-red-600 focus-visible:outline focus-visible:outline-2 focus-visible:outline-red-600 focus-visible:outline-offset-[-2px] cursor-pointer"
                     >
-                      <span>{faq.question}</span>
+                      <span className="flex items-center gap-3">
+                        <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-red-50 border border-red-100 text-xs font-black text-red-600 font-mono">
+                          {String(index + 1).padStart(2, '0')}
+                        </span>
+                        <span>{faq.question}</span>
+                      </span>
                       <ChevronRight className={`h-5 w-5 shrink-0 text-gray-500 transition-transform ${isExpanded ? 'rotate-90' : ''}`} aria-hidden="true" />
                     </button>
                   </h3>
@@ -1817,7 +1848,7 @@ export default function Home({
                     role="region"
                     aria-labelledby={questionId}
                     hidden={!isExpanded}
-                    className="px-4 pb-4 text-sm leading-6 text-gray-600"
+                    className="px-4 pb-4 pl-14 text-sm leading-6 text-gray-600"
                   >
                     {faq.answer}
                     {faq.link && (

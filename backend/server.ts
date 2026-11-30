@@ -657,6 +657,48 @@ function isSmtpConfigured(): boolean {
   return true;
 }
 
+const EMAIL_LOGO_CID = 'indorecolleges-logo';
+const EMAIL_PUBLIC_SITE_URL = (process.env.SITE_URL || process.env.PUBLIC_SITE_URL || 'https://indorecolleges.in').replace(/\/+$/, '');
+
+function resolveEmailLogoPath(): string | null {
+  const candidates = [
+    path.resolve(process.cwd(), 'frontend', 'public', 'logo.png'),
+    path.resolve(process.cwd(), 'dist', 'logo.png'),
+    path.resolve(process.cwd(), 'public', 'logo.png'),
+  ];
+  return candidates.find(candidate => fs.existsSync(candidate)) || null;
+}
+
+function getEmailLogoHeaderHtml(src: string): string {
+  return `
+    <div style="text-align: center; margin: 0 auto 20px auto;">
+      <div style="display: inline-block; background-color: #ffffff; padding: 8px 14px; border-radius: 12px;">
+        <img src="${src}" alt="Indore Colleges" width="140" style="display: block; margin: 0 auto; max-width: 140px; width: 140px; height: auto; border: 0; outline: none;" />
+      </div>
+    </div>
+  `;
+}
+
+function getNodemailerEmailLogoContext() {
+  const logoPath = resolveEmailLogoPath();
+  if (logoPath) {
+    return {
+      headerHtml: getEmailLogoHeaderHtml(`cid:${EMAIL_LOGO_CID}`),
+      attachments: [
+        {
+          filename: 'logo.png',
+          path: logoPath,
+          cid: EMAIL_LOGO_CID,
+        },
+      ],
+    };
+  }
+  return {
+    headerHtml: getEmailLogoHeaderHtml(`${EMAIL_PUBLIC_SITE_URL}/logo.png`),
+    attachments: [],
+  };
+}
+
 async function sendVerificationEmail(email: string, otp: string): Promise<{ success: boolean; error?: string }> {
   const apiKey = process.env.BREVO_API_KEY;
   const senderEmail = process.env.BREVO_SENDER_EMAIL;
@@ -666,6 +708,8 @@ async function sendVerificationEmail(email: string, otp: string): Promise<{ succ
     console.error('[Email] OTP delivery is not configured.');
     return { success: false, error: 'Unable to send the verification email. Please try again later.' };
   }
+
+  const logoHeaderHtml = getEmailLogoHeaderHtml(`${EMAIL_PUBLIC_SITE_URL}/logo.png`);
 
   try {
     const response = await fetch('https://api.brevo.com/v3/smtp/email', {
@@ -681,6 +725,7 @@ async function sendVerificationEmail(email: string, otp: string): Promise<{ succ
         subject: `[Indore Colleges] ${otp} is your verification code`,
         htmlContent: `
           <div style="font-family: Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 20px; border: 1px solid #e5e7eb; border-radius: 12px; background-color: #ffffff;">
+            ${logoHeaderHtml}
             <h2 style="color: #2563eb; font-size: 24px; margin-bottom: 20px; font-weight: bold; text-align: center;">Indore Colleges</h2>
             <p style="font-size: 16px; color: #374151; line-height: 1.5;">Hello,</p>
             <p style="font-size: 16px; color: #374151; line-height: 1.5;">Please use the following One-Time Password (OTP) to complete your login or registration on Indore Colleges:</p>
@@ -735,14 +780,17 @@ async function sendFormNotifications(
   };
 
   const detailsHtml = formatDetailsHtml(formDataDetails);
+  const { headerHtml: logoHeaderHtml, attachments: logoAttachments } = getNodemailerEmailLogoContext();
 
   // 1. Email to User (Confirmation)
   const userMailOptions = {
     from: `"EduPath Indore" <${sender}>`,
     to: userEmail,
     subject: `[EduPath] We've received your ${formType}!`,
+    attachments: logoAttachments,
     html: `
       <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 0 auto; padding: 30px; border: 1px solid #e5e7eb; border-radius: 16px; background-color: #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+        ${logoHeaderHtml}
         <div style="text-align: center; margin-bottom: 25px;">
           <h2 style="color: #dc2626; font-size: 26px; margin: 0; font-weight: 800; letter-spacing: -0.5px;">EduPath Indore</h2>
           <p style="color: #6b7280; font-size: 13px; margin: 5px 0 0 0; text-transform: uppercase; letter-spacing: 1px;">Official Admissions Advisory Desk</p>
@@ -774,8 +822,10 @@ async function sendFormNotifications(
     from: `"EduPath Lead Alerts" <${sender}>`,
     to: adminEmail,
     subject: `🚨 [NEW LEAD] ${formType} from ${userName}`,
+    attachments: logoAttachments,
     html: `
       <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 0 auto; padding: 30px; border: 1px solid #e5e7eb; border-radius: 16px; background-color: #f9fafb;">
+        ${logoHeaderHtml}
         <div style="background-color: #111827; padding: 20px; border-radius: 12px; text-align: center; margin-bottom: 25px;">
           <h2 style="color: #ffffff; font-size: 20px; margin: 0; font-weight: bold; letter-spacing: 0.5px;">New Admission Query Alert</h2>
           <span style="display: inline-block; background-color: #dc2626; color: #ffffff; font-size: 11px; font-weight: bold; padding: 3px 10px; border-radius: 99px; margin-top: 10px; text-transform: uppercase;">${formType}</span>
@@ -850,12 +900,16 @@ async function sendCollegeAcceptanceEmail(email: string, collegeName: string): P
       auth: { user, pass }
     });
 
+    const { headerHtml: logoHeaderHtml, attachments: logoAttachments } = getNodemailerEmailLogoContext();
+
     const mailOptions = {
       from: `"Indore Colleges Portal" <${sender}>`,
       to: email,
       subject: `🎉 Congratulations! Your College "${collegeName}" has been Approved!`,
+      attachments: logoAttachments,
       html: `
         <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 0 auto; padding: 30px; border: 1px solid #e5e7eb; border-radius: 16px; background-color: #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+          ${logoHeaderHtml}
           <div style="text-align: center; margin-bottom: 25px;">
             <h2 style="color: #2563eb; font-size: 26px; margin: 0; font-weight: 800; letter-spacing: -0.5px;">Indore Colleges Partner Portal</h2>
             <p style="color: #6b7280; font-size: 13px; margin: 5px 0 0 0; text-transform: uppercase; letter-spacing: 1px;">Partner Relations desk</p>
@@ -907,13 +961,16 @@ async function sendCollegeUpdateApprovedEmail(email: string, collegeName: string
     });
 
     const fieldsList = updatedFields.length > 0 ? updatedFields.map(f => `<li>${f}</li>`).join('') : '<li>Academic details and campus information</li>';
+    const { headerHtml: logoHeaderHtml, attachments: logoAttachments } = getNodemailerEmailLogoContext();
 
     const mailOptions = {
       from: `"Indore Colleges Portal" <${sender}>`,
       to: email,
       subject: `✅ Approved & Published: College Info Update for "${collegeName}"`,
+      attachments: logoAttachments,
       html: `
         <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 0 auto; padding: 30px; border: 1px solid #e5e7eb; border-radius: 16px; background-color: #ffffff;">
+          ${logoHeaderHtml}
           <h2 style="color: #16a34a; font-size: 24px; margin: 0; font-weight: 800;">College Update Approved & Published!</h2>
           <p style="font-size: 15px; color: #374151; line-height: 1.6; margin-top: 15px;">Dear Administrator for <strong>${collegeName}</strong>,</p>
           <p style="font-size: 15px; color: #374151; line-height: 1.6;">Your recent college information update request has been reviewed, approved by the Indore Colleges administrative board, and successfully published to the live directory!</p>

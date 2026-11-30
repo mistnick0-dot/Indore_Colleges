@@ -169,13 +169,13 @@ export default function Footer({
             </h4>
             <ul className="space-y-3 text-[12px] text-gray-300">
               <li>
-                <Link to="/useful-information#about-engineering-branch-trends" className="hover:text-red-400 hover:underline transition text-left block leading-snug">
-                  About Engineering Branch &amp; Trends
+                <Link to="/useful-information#top-entrance-exams-after-12th" className="hover:text-red-400 hover:underline transition text-left block leading-snug">
+                  Top Entrance Exams After 12th
                 </Link>
               </li>
               <li>
-                <Link to="/useful-information#about-mba-branch-trends" className="hover:text-red-400 hover:underline transition text-left block leading-snug">
-                  About MBA Branch &amp; Trends
+                <Link to="/useful-information#about-engineering-branch-trends" className="hover:text-red-400 hover:underline transition text-left block leading-snug">
+                  About Engineering Branch &amp; Trends
                 </Link>
               </li>
               <li>

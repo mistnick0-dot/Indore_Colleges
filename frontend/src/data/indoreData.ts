@@ -7519,19 +7519,115 @@ export const INDORE_INSTITUTES: Institute[] = [
 export const INDORE_LOCALITY_GROUPS = [
   {
     name: 'Sanwer / Ujjain Road',
-    collegeIds: ['svvv-indore', 'lncts-indore', 'lnct-bhopal-indore', 'oriental-university', 'malwa-group-of-institutes', 'rishiraj-institute', 'saims', 'sri-aurobindo-institute-of-technology']
+    collegeIds: [
+      'svvv-indore',
+      'lncts-indore',
+      'oriental-university',
+      'prestige-university',
+      'malwa-group-of-institutes',
+      'rishiraj-institute',
+      'saims',
+      'sri-aurobindo-institute-of-technology',
+      'sri-aurobindo-institute-of-pharmacy',
+      'modern-institute-of-pharmaceutical-sciences'
+    ]
   },
   {
     name: 'Bypass Road',
-    collegeIds: ['acropolis', 'mit-indore', 'apj-kalam-univ', 'gsb-indore', 'skitm-indore', 'sage-university', 'astral-institute', 'medi-caps-university']
+    collegeIds: [
+      'acropolis',
+      'acropolis-institute-of-pharmacy',
+      'mit-indore',
+      'apj-kalam-univ',
+      'lnct-bhopal-indore',
+      'gsb-indore',
+      'radiant-institute',
+      'skitm-indore',
+      'patel-college',
+      'sage-university',
+      'astral-institute',
+      'index-medical'
+    ]
   },
   {
     name: 'Khandwa Road',
-    collegeIds: ['iet-davv', 'davv', 'chameli-devi', 'swami-vivekanand-college-engineering', 'indore-management-institute', 'ims-davv', 'vindhya-institute-indore']
+    collegeIds: [
+      'iit-indore',
+      'iet-davv',
+      'davv',
+      'ims-davv',
+      'iips-davv',
+      'chameli-devi',
+      'bm-college',
+      'swami-vivekanand-college-engineering',
+      'indore-management-institute',
+      'vindhya-institute-indore',
+      'shubhdeep-ayurved',
+      'mrsc-indore',
+      'arihant-college'
+    ]
   },
   {
     name: 'Indore City',
-    collegeIds: ['piemr-indore', 'gujarati-professional', 'softvision-college', 'kk-vigyan-college', 'jain-diwakar-college', 'sica-college-indore']
+    collegeIds: [
+      'sgsits',
+      'vaishnav-polytechnic',
+      'svim-indore',
+      'govt-music-college',
+      'christian-eminent',
+      'softvision-college',
+      'jain-diwakar-college',
+      'scmkvm-indore',
+      'st-paul-institute-indore'
+    ]
+  },
+  {
+    name: 'AB Road',
+    collegeIds: [
+      'ips-engineering',
+      'ips-ibmr',
+      'gacc-indore',
+      'holkar-science',
+      'mgm-medical',
+      'alexia-college',
+      'smriti-college-of-pharmacy',
+      'jaipuria-indore'
+    ]
+  },
+  {
+    name: 'Rau and Pitampur',
+    collegeIds: [
+      'iim-indore',
+      'medi-caps-university',
+      'iist-indore',
+      'iil-indore',
+      'indore-institute-of-pharmacy'
+    ]
+  },
+  {
+    name: 'Vijay Nagar',
+    collegeIds: [
+      'piemr-indore',
+      'pimr',
+      'gsimr',
+      'kk-vigyan-college',
+      'renaissance-college',
+      'cindrebay-design',
+      'madrid-software',
+      'pioneer-institute',
+      'gujarati-professional',
+      'sica-college-indore'
+    ]
+  },
+  {
+    name: 'Super Corridor',
+    collegeIds: [
+      'symbiosis-university',
+      'nmims-indore',
+      'nmims-stme',
+      'nmims-law',
+      'indore-mahavidyalaya'
+    ]
   }
 ];
 

@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 import Logo from './Logo';
 import { 
   X, 
@@ -40,9 +41,9 @@ interface OptionItem {
 export default function VirtualAdvisorModal({ 
   isOpen, 
   onClose, 
-  institutes, 
   onApplyFilters 
 }: VirtualAdvisorModalProps) {
+  const navigate = useNavigate();
   
   // Progress Step: 1 = Type, 2 = Grade/Stream, 3 = Fees, 4 = Board, 5 = Details
   const [step, setStep] = useState(1);
@@ -65,7 +66,33 @@ export default function VirtualAdvisorModal({
   // Submission
   const [submitting, setSubmitting] = useState(false);
   const [success, setSuccess] = useState(false);
-  const [recommended, setRecommended] = useState<Institute[]>([]);
+
+  const getTopCollegesStreamSlug = (stream: string, grade: string): string => {
+    const normalizedGrade = grade.trim().toLowerCase();
+    if (normalizedGrade === 'bba') return 'bba';
+    if (normalizedGrade === 'mba' || normalizedGrade === 'pgdm' || normalizedGrade === 'executive mba') return 'mba';
+    if (normalizedGrade === 'bca') return 'bca';
+    if (normalizedGrade === 'mca') return 'mca';
+    if (normalizedGrade === 'b.pharm') return 'pharmacy';
+    if (normalizedGrade === 'b.sc nursing') return 'paramedical';
+    if (normalizedGrade === 'b.com') return 'bcom';
+    if (normalizedGrade === 'b.sc' || normalizedGrade === 'm.sc' || normalizedGrade === 'b.a') return 'bsc';
+
+    const normalizedStream = stream.trim().toLowerCase();
+    if (normalizedStream === 'engineering') return 'engineering';
+    if (normalizedStream === 'management') return 'mba';
+    if (normalizedStream === 'medical') return 'medical';
+    if (normalizedStream === 'design') return 'design';
+    if (normalizedStream === 'law') return 'law';
+    return 'bsc';
+  };
+
+  const handleGoToTopColleges = () => {
+    const streamSlug = getTopCollegesStreamSlug(selectedStream, selectedGrade);
+    onClose();
+    navigate(`/explore/${streamSlug}`);
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  };
 
   // Advisor Step 1 Option configuration
   const options: OptionItem[] = [
@@ -158,38 +185,11 @@ export default function VirtualAdvisorModal({
       });
 
       if (response.ok) {
-        // 2. Perform intelligence recommendation engine matching
-        const mappedType: 'school' | 'college' = 'college';
-        
-        // Find suitable institutes matching type & category / board
-        let matches = institutes.filter(inst => {
-          if (inst.type !== mappedType) return false;
-          return true;
-        });
-
-        // For colleges, prioritize the matching category stream first
-        if (mappedType === 'college') {
-          const streamMatches = matches.filter(inst => inst.category.toLowerCase() === selectedStream.toLowerCase());
-          if (streamMatches.length > 0) {
-            matches = streamMatches;
-          }
-        }
-
-        // Filter by location
-        const locationMatches = matches.filter(i => i.location.toLowerCase() === location.toLowerCase());
-        if (locationMatches.length > 0) {
-          matches = locationMatches;
-        }
-
-        // Limit to 3 top-rated choices
-        const sortedMatches = matches.sort((a, b) => b.rating - a.rating).slice(0, 3);
-        setRecommended(sortedMatches);
-
         setSuccess(true);
 
-        // 3. Apply the dynamic search & filter settings on the parent component
+        // Apply the dynamic search & filter settings on the parent component
         onApplyFilters({
-          type: mappedType,
+          type: 'college',
           category: instType === 'college' ? selectedStream : 'All',
           board: affiliationPreference,
           location: location,
@@ -362,7 +362,7 @@ export default function VirtualAdvisorModal({
                     else if (selectedStream === 'Medical') degrees = ['MBBS', 'BDS', 'B.Sc Nursing', 'B.Pharm'];
                     else if (selectedStream === 'Design') degrees = ['B.Des', 'M.Des', 'BFA (Arts)', 'Animation'];
                     else if (selectedStream === 'Law') degrees = ['LL.B', 'LL.M', 'BA LL.B', 'BBA LL.B'];
-                    else degrees = ['B.Sc', 'B.A', 'B.Com', 'MCA', 'M.Sc'];
+                    else degrees = ['B.Sc', 'B.A', 'B.Com', 'BCA', 'MCA', 'M.Sc'];
                     
                     return degrees.map(degree => (
                       <button
@@ -525,36 +525,27 @@ export default function VirtualAdvisorModal({
               >
                 
                 {success ? (
-                  <div className="text-center py-4">
-                    <div className="h-12 w-12 bg-emerald-50 rounded-full flex items-center justify-center text-emerald-600 mx-auto mb-3 animate-bounce">
-                      <Check className="h-6 w-6 stroke-[3]" />
-                    </div>
-                    <h3 className="text-base font-extrabold text-gray-950">Preferences Registered Successfully!</h3>
-                    <p className="text-xs text-gray-500 mt-1.5 leading-relaxed">
-                      We have custom-filtered the main dashboard list to match your exact options. Check out your suggested results in Indore:
-                    </p>
-
-                    {recommended.length > 0 && (
-                      <div className="mt-3 space-y-2 text-left max-w-sm mx-auto">
-                        {recommended.map(rec => (
-                          <div key={rec.id} className="p-2.5 bg-gray-50 rounded-xl border border-gray-100 flex items-center justify-between">
-                            <div>
-                              <p className="font-extrabold text-gray-900 truncate text-[11px]">{rec.name}</p>
-                              <p className="text-[10px] text-gray-400">{rec.location} &bull; Rating {rec.rating}</p>
-                            </div>
-                            <span className="text-[9px] font-black bg-emerald-100 text-emerald-800 px-2 py-0.5 rounded">
-                              MATCH
-                            </span>
-                          </div>
-                        ))}
-                      </div>
-                    )}
-
-                    <button 
-                      onClick={onClose}
-                      className="mt-5 w-full bg-red-600 hover:bg-red-500 text-white text-xs font-bold py-2.5 rounded-xl transition"
+                  <div className="text-center py-6 space-y-5">
+                    <motion.p
+                      initial={{ opacity: 0, y: 8, scale: 0.96 }}
+                      animate={{ opacity: 1, y: 0, scale: [1, 1.03, 1] }}
+                      transition={{
+                        opacity: { duration: 0.35 },
+                        y: { duration: 0.35 },
+                        scale: { duration: 2.2, repeat: Infinity, ease: 'easeInOut' }
+                      }}
+                      className="text-base sm:text-lg font-extrabold text-[#0F244C] leading-snug"
                     >
-                      Show matching results in Dashboard
+                      Please wait for a callback from Expert of indore college team
+                    </motion.p>
+
+                    <button
+                      type="button"
+                      onClick={handleGoToTopColleges}
+                      className="w-full bg-red-600 hover:bg-red-500 text-white text-xs sm:text-sm font-bold py-3 rounded-xl transition cursor-pointer shadow-md shadow-red-600/20 flex items-center justify-center gap-2"
+                    >
+                      <span>Click here for top colleges</span>
+                      <ArrowRight className="h-4 w-4" />
                     </button>
                   </div>
                 ) : (
