@@ -1270,7 +1270,7 @@ export const INDORE_INSTITUTES: Institute[] = [
       }
     ]
   },
-{
+  {
     id: 'sage-university',
     name: 'SAGE University',
     type: 'college',
@@ -3706,92 +3706,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     ]
   },
   {
-    id: 'vaishnav-polytechnic',
-    name: 'Shri Vaishnav Polytechnic College',
-    type: 'college',
-    category: 'Engineering',
-    boardOrAffiliation: 'State Board',
-    location: 'MOG Lines',
-    feePerAnnum: 19000,
-    rating: 4.1,
-    totalReviews: 76,
-    image: '/vaishnav-polytechnic.jpg',
-    description: 'Shri Vaishnav Polytechnic College (SVPC Indore), established in 1962 on a 17-acre campus at M.O.G. Lines, Indore, is a government-aided technical polytechnic managed by Shri Vaishnav Sahayak Kapda Market Technical Education (SVSKMTE) Society. Approved by AICTE and affiliated with RGPV Bhopal and DTE Madhya Pradesh, it offers full-time, part-time (PTDC), and lateral-entry engineering diploma programs.',
-    facilities: [
-      'Workshop Tool Rooms',
-      'Machinery Labs',
-      'Seminar Hall',
-      'Rich Library (Technical)',
-      'Sports Fields',
-      'Canteen',
-      'Hostel Accommodations'
-    ],
-    establishedYear: 1962,
-    coordinates: { lat: 22.7067, lng: 75.8396 },
-    address: 'M.O.G. Lines, Indore - 452002, Madhya Pradesh, India',
-    nearestAirport: 'Devi Ahilya Bai Holkar Airport (approx 6 km)',
-    approval: 'Government-Aided Institution, Approved by AICTE, Affiliated to RGPV Bhopal & Directorate of Technical Education (DTE), Madhya Pradesh',
-    selectionCriteria: 'Entrance-based and merit-based admission via MP PPT / Class 10th qualifying merit and MP DTE centralized online counseling (or ITI/10+2 lateral entry norms).',
-    updates: [
-      'Official contact channels on svpindore.org list prinsvpoly.ind@mp.gov.in, svpindore@rediffmail.com, and 0731-4988185 at M.O.G. Lines, Indore - 452002.',
-      'Published 2026 fee listings indicate ~₹57,000 total 3-year fees (~₹19,000/year) for full-time 3-year Diploma tracks and ~₹38,000 total for 2-year lateral-entry tracks (with ~₹27,512–₹28,562/year also reported in student fee breakdowns).'
-    ],
-    coursesList: [
-      {
-        name: 'Diploma in Engineering (Polytechnic)',
-        duration: '3 Years',
-        fees: '₹19,000/year (₹57,000 3-Yr Listed Total; varies)',
-        specializations: [
-          'Computer Science & Engineering',
-          'Mechanical Engineering',
-          'Civil Engineering',
-          'Electrical Engineering',
-          'Electronics Engineering',
-          'Opto Electronics',
-          'Automobile Engineering',
-          'Production Engineering',
-          'Textile Technology',
-          'Ophthalmic Technology'
-        ]
-      },
-      {
-        name: 'Part Time Diploma (PTDC)',
-        duration: '4 Years',
-        fees: 'Varies',
-        specializations: ['Civil Engineering', 'Mechanical Engineering', 'Electrical Engineering']
-      }
-    ],
-    placements: {
-      highest: 'INR 5.50 LPA',
-      average: 'INR 2.80 LPA',
-      lowest: 'INR 1.80 LPA',
-      recruiters: [
-        'L&T',
-        'Force Motors',
-        'Tata Motors',
-        'John Deere',
-        'BHEL',
-        'Pratibha Syntex',
-        'Mahindra',
-        'Reliance Energy',
-        'Oppo',
-        'Ericsson'
-      ]
-    },
-    scholarships: [
-      {
-        name: 'AICTE Pragati Scholarship for Girls',
-        criteria: 'Girl child admitted to 1st year diploma, family income < 8L',
-        benefits: 'INR 50,000 per annum scholarship'
-      },
-      {
-        name: 'State Welfare Scholarship',
-        criteria: 'SC/ST/OBC category low-income students',
-        benefits: 'Complete state tuition waiving'
-      }
-    ]
-  },
-  {
     id: 'ips-ibmr',
     name: 'IPS Academy Institute of Business Management',
     type: 'college',
@@ -3801,7 +3715,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 138000,
     rating: 4.2,
     totalReviews: 124,
-    image: '/ips-ibmr.jpg',
+    image: '/college-images/IPS-IBMR/IPS-IBMR.jpg',
+    campusPhoto: '/college-images/IPS-IBMR/IPS-IBMR.jpg',
     description: 'IPS Academy Institute of Business Management & Research (IBMR), established in 1994 at IPS Academy Knowledge Village on A.B. Road, Rajendra Nagar, Indore, is a UGC autonomous business school affiliated with Devi Ahilya Vishwavidyalaya (DAVV) and accredited with NAAC A++ Grade. It offers MBA, BBA, B.A. (Economics), and Ph.D. programs.',
     facilities: [
       'Group Discussion Rooms',
@@ -3812,6 +3727,15 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Central Library',
       'Indoor/Outdoor Sports Arenas'
     ],
+    facilityImages: {
+      'Group Discussion Rooms': '/college-images/IPS-IBMR/Group Discussion Rooms.jpg',
+      'Corporate cells': '/college-images/IPS-IBMR/Corporate cells.webp',
+      'Swimming Pool (Olympic size)': '/college-images/IPS-IBMR/Swimming Pool.jpg',
+      'Bloomberg Terminal Lab': '/college-images/IPS-IBMR/Bloomberg Terminal Lab.jpg',
+      'A/C Lecture Halls': '/college-images/IPS-IBMR/AC Lecture Halls.webp',
+      'Central Library': '/college-images/IPS-IBMR/Central Library.webp',
+      'Indoor/Outdoor Sports Arenas': '/college-images/IPS-IBMR/Outdoor Sports Arenas.webp'
+    },
     establishedYear: 1994,
     coordinates: { lat: 22.6738, lng: 75.8282 },
     address: 'IPS Academy Knowledge Village, Rajendra Nagar, A.B. Road, Indore - 452012, Madhya Pradesh, India',
@@ -3894,18 +3818,19 @@ export const INDORE_INSTITUTES: Institute[] = [
     googleRating: 4.3,
     indoreRating: 4.8,
     totalReviews: 319,
-    image: '/ims-davv.jpg',
+    image: '/college-images/IMS-DAVV/IMS-DAVV.webp',
+    campusPhoto: '/college-images/IMS-DAVV/IMS-DAVV.webp',
     description: 'The Institute of Management Studies (IMS DAVV), established in 1969 on the Takshashila Campus along Khandwa Road, Indore, is a university teaching department of Devi Ahilya Vishwavidyalaya (DAVV). It offers 2-year full-time MBA programs, 5-year integrated MBA (BBA+MBA) programs, Executive MBA, and Doctoral (Ph.D.) studies in management.',
     facilities: [
       'IMS Hall',
       'Computer Hub',
-      'Placement Auditorium',
-      'Takshashila Campus Wi-Fi',
-      'Central Library & e-Resources',
-      'Hostels (Boys & Girls)',
-      'Sports Playgrounds',
-      'Medical Center'
+      'Placement Auditorium'
     ],
+    facilityImages: {
+      'IMS Hall': '/college-images/IMS-DAVV/IMS Hall.webp',
+      'Computer Hub': '/college-images/IMS-DAVV/Computer Hub.webp',
+      'Placement Auditorium': '/college-images/IMS-DAVV/Placement Auditorium.webp'
+    },
     establishedYear: 1969,
     coordinates: { lat: 22.7129, lng: 75.8729 },
     address: 'Khandwa Road, Takshashila Campus, Indore - 452017, Madhya Pradesh, India',
@@ -3993,7 +3918,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 60000,
     rating: 4,
     totalReviews: 142,
-    image: '/bg2.jpeg',
+    image: '/college-images/SVIM/SVIM.jpeg',
+    campusPhoto: '/college-images/SVIM/SVIM.jpeg',
     description: 'Shri Vaishnav Institute of Management & Science (SVIMS / SVIM Indore), established in 1987 on a 7-acre campus at Scheme No. 71, Gumasta Nagar, Indore, is a UGC autonomous institute accredited with NAAC Grade A and approved by AICTE. Affiliated with DAVV Indore and RGPV Bhopal (for MCA), it offers MBA, MCA, BBA, BCA, B.Sc., M.Sc. (Computer Science), and Doctoral (Ph.D.) programs in management.',
     facilities: [
       'Wi-Fi Campus',
@@ -4005,6 +3931,16 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Auditorium',
       'Cafeteria'
     ],
+    facilityImages: {
+      'Wi-Fi Campus': '/college-images/SVIM/Campus.jpeg',
+      'Central Library': '/college-images/SVIM/Library.jpeg',
+      'Computer Labs': '/college-images/SVIM/Computer Labs.jpeg',
+      'Science & Biotech Labs': '/college-images/SVIM/Science & Biotech Labs.jpeg',
+      'Boys & Girls Hostels': '/college-images/SVIM/Boys & Girls Hostels.png',
+      'Sports Playground': "/college-images/SVIM/Sports Playground'.jpeg",
+      'Auditorium': '/college-images/SVIM/Auditorium.jpeg',
+      'Cafeteria': '/college-images/SVIM/Cafeteria.jpeg'
+    },
     establishedYear: 1987,
     coordinates: { lat: 22.7035, lng: 75.834 },
     address: 'Scheme No. 71, Gumasta Nagar, Indore - 452009, Madhya Pradesh, India',
@@ -4103,7 +4039,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 73500,
     rating: 4,
     totalReviews: 45,
-    image: '/bg2.jpeg',
+    image: '/college-images/GSIMR/GSIMR.webp',
+    campusPhoto: '/college-images/GSIMR/GSIMR.webp',
     description: 'Govindram Seksaria Institute of Management and Research (GSIMR Indore), established in 1997 by the Shri Govindram Seksaria Technological Society, is located on MR-10, Scheme No. 54, Vijay Nagar (near Marriott Hotel), Indore. Approved by AICTE and affiliated with Devi Ahilya Vishwavidyalaya (DAVV), it offers a 2-year full-time dual-specialization MBA program.',
     facilities: [
       'Wi-Fi Campus',
@@ -4113,6 +4050,14 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Cafeteria',
       'Sports Facilities'
     ],
+    facilityImages: {
+      'Wi-Fi Campus': '/college-images/GSIMR/Campus.jpeg',
+      'Central Library': '/college-images/GSIMR/Central Library.webp',
+      'Computer Labs': '/college-images/GSIMR/Computer Labs.webp',
+      'Auditorium': '/college-images/GSIMR/Auditorium.webp',
+      'Cafeteria': '/college-images/GSIMR/Cafeteria.webp',
+      'Sports Facilities': '/college-images/GSIMR/Sports Facilities.jpg'
+    },
     establishedYear: 1997,
     coordinates: { lat: 22.753, lng: 75.887 },
     address: 'MR-10, Scheme No. 54, Vijay Nagar, Near Marriott Hotel, Indore - 452010, Madhya Pradesh, India',
@@ -4175,7 +4120,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 68200,
     rating: 4.3,
     totalReviews: 148,
-    image: '/davv.jpg',
+    image: '/college-images/IIPS-DAVV/IIPS - DAVV.jpg',
+    campusPhoto: '/college-images/IIPS-DAVV/IIPS - DAVV.jpg',
     description: 'The International Institute of Professional Studies (IIPS), established in 1992 on the Takshashila Campus along Khandwa Road, Indore, is a premier university teaching department of Devi Ahilya Vishwavidyalaya (DAVV). It offers 5-year integrated programs (MBA Management Science, MCA, M.Tech CS/IT), B.Com. (Hons.), 2-year MBA programs, and Doctoral (Ph.D.) programs.',
     facilities: [
       'Takshashila Campus Wi-Fi',
@@ -4186,6 +4132,15 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Sports Complex',
       'Cafeteria'
     ],
+    facilityImages: {
+      'Takshashila Campus Wi-Fi': '/college-images/IIPS-DAVV/Takshashila Campus Wi-Fi.webp',
+      'Departmental Library (25,000+ books & e-journals)': '/college-images/IIPS-DAVV/Departmental Library.jpeg',
+      'Computer & IT Laboratories': '/college-images/IIPS-DAVV/Computer & IT Laboratories.jpeg',
+      'Auditorium & Seminar Halls': '/college-images/IIPS-DAVV/Auditorium & Seminar Halls.webp',
+      'Hostels (Boys & Girls)': '/college-images/IIPS-DAVV/Hostels.webp',
+      'Sports Complex': '/college-images/IIPS-DAVV/Sports Complex.webp',
+      'Cafeteria': '/college-images/IIPS-DAVV/Cafeteria.webp'
+    },
     establishedYear: 1992,
     coordinates: { lat: 22.7129, lng: 75.8729 },
     address: 'Takshashila Campus, Khandwa Road, Indore - 452001, Madhya Pradesh, India',
@@ -4266,7 +4221,7 @@ export const INDORE_INSTITUTES: Institute[] = [
       }
     ]
   },
-{
+ {
     id: 'jaipuria-indore',
     name: 'Jaipuria Institute of Management',
     type: 'college',
@@ -4278,7 +4233,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     googleRating: 4.5,
     indoreRating: 4.7,
     totalReviews: 415,
-    image: '/jaipuria-indore.jpg',
+    image: '/college-images/JIM/Jaipuria Institute of Management.jpeg',
+    campusPhoto: '/college-images/JIM/Jaipuria Institute of Management.jpeg',
     description: 'Jaipuria Institute of Management Indore, established in 2010 along the Indore–Dewas Highway at Dakachya (near Shipra Naka), is a standalone AICTE-approved, AIU-recognized (MBA-equivalent) and NBA-accredited business school offering a 2-year full-time PGDM program and a doctoral-level Fellow Programme in Management (FPM).',
     facilities: [
       'A/C Boardrooms',
@@ -4288,9 +4244,16 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Bloomberg Lab',
       'Central Library (e-journals)',
       'Modern Gymnasium',
-      'A/C Hostels (Boys & Girls)',
-      'Amphitheatre'
     ],
+    facilityImages: {
+      'A/C Boardrooms': '/college-images/JIM/Boardrooms.png',
+      'Central Wi-Fi Hub': '/college-images/JIM/Central Wi-Fi Hub.png',
+      'Tennis Court': '/college-images/JIM/Tennis Court.jpeg',
+      'Hitech Study Pods': '/college-images/JIM/Hitech Study Pods.avif',
+      'Bloomberg Lab': '/college-images/JIM/Bloomberg LaB.webp',
+      'Central Library (e-journals)': '/college-images/JIM/Central Library.webp',
+      'Modern Gymnasium': '/college-images/JIM/Modern Gymnasium.webp'
+    },
     establishedYear: 2010,
     coordinates: { lat: 22.812, lng: 75.945 },
     address: 'Indore-Dewas Highway, Near Shipra Naka, Dakachya, Indore - 453771, Madhya Pradesh, India',
@@ -4458,7 +4421,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 1350000,
     rating: 4.4,
     totalReviews: 92,
-    image: '/index-medical.jpg',
+    image: '/college-images/INDEX/Index Medical College Hospital & Research Institute.png',
+    campusPhoto: '/college-images/INDEX/Index Medical College Hospital & Research Institute.png',
     description: 'Index Medical College Hospital & Research Centre (Index MCHRC Indore), established in 2007 under the Mayank Welfare Society at Index City, Near Khudel, Nemawar Road (NH-59A), Indore, is a private medical college and teaching hospital affiliated with Malwanchal University and recognized by NMC. It offers MBBS, MD, MS, and Super Specialty (DM/M.Ch.) programs.',
     facilities: [
       'Super Specialty Hospital (1,000+ beds)',
@@ -4467,9 +4431,15 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Medical Library',
       'Modern Pathology Labs',
       'ICUs & Operation Theatres',
-      'Sports Fields',
-      'Canteen'
     ],
+    facilityImages: {
+      'Super Specialty Hospital (1,000+ beds)': '/college-images/INDEX/Super Specialty Hospital.png',
+      'Clinical Classrooms': '/college-images/INDEX/Clinical Classrooms.webp',
+      'Doctor Hostels': '/college-images/INDEX/Doctor Hostels.webp',
+      'Medical Library': '/college-images/INDEX/Medical Library.webp',
+      'Modern Pathology Labs': '/college-images/INDEX/Modern Pathology Labs.webp',
+      'ICUs & Operation Theatres': '/college-images/INDEX/ICUs & Operation Theatres.jpg'
+    },
     establishedYear: 2007,
     coordinates: { lat: 22.768, lng: 75.939 },
     address: 'Index City, Near Khudel, Nemawar Road, NH-59A, Indore - 452016, Madhya Pradesh, India',
