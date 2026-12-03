@@ -3488,7 +3488,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     googleRating: 4,
     indoreRating: 4,
     totalReviews: 503,
-    image: '/patel-college.jpg',
+    image: '/college-images/PCST/PCST.avif',
+    campusPhoto: '/college-images/PCST/PCST.avif',
     description: 'Patel College of Science and Technology (PCST Indore), established in 2005 under the Patel Group of Institutions, is located in the Ralamandal / Bypass Road area of Indore. It offers undergraduate, postgraduate, and diploma programs across engineering, management, and computer applications.',
     facilities: [
       'Physics & Chemistry Laboratories',
@@ -3499,6 +3500,15 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Sports Fields',
       'Bus Services'
     ],
+    facilityImages: {
+      'Physics & Chemistry Laboratories': '/college-images/PCST/Physics & Chemistry Laboratories.jpg',
+      'Seminar Hall': '/college-images/PCST/Seminar Hall.jpg',
+      'Canteen': '/college-images/PCST/Canteen.webp',
+      'Hostel Accommodations': '/college-images/PCST/Hostel Accommodations.webp',
+      'Computer Hub': '/college-images/PCST/Computer Hub.webp',
+      'Sports Fields': '/college-images/PCST/Sports Fields.webp',
+      'Bus Services': '/college-images/PCST/Bus Services.jpg'
+    },
     establishedYear: 2005,
     coordinates: { lat: 22.659, lng: 75.903 },
     address: 'Ralamandal, Bypass Road, Indore - 452020, Madhya Pradesh, India',
@@ -4550,7 +4560,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 104000,
     rating: 4.8,
     totalReviews: 114,
-    image: '/mgm-medical.jpg',
+    image: '/college-images/MGM/MGM.webp',
+    campusPhoto: '/college-images/MGM/MGM.webp',
     description: 'Mahatma Gandhi Memorial Medical College (MGMMC Indore), established in 1948 on A.B. Road in Indore, is a premier government medical college in Madhya Pradesh affiliated with MPMSU Jabalpur and recognized by NMC. Associated with Maharaja Yeshwantrao Hospital (MYH), it offers MBBS (250 seats), MD, MS, and Super Specialty (DM/M.Ch.) programs.',
     facilities: [
       'MY Hospital Block',
@@ -4559,9 +4570,15 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Hostels (Boys & Girls)',
       'e-Library',
       'Advanced Trauma Centers',
-      'Auditorium',
-      'Sports Grounds'
-    ],
+      ],
+    facilityImages: {
+      'MY Hospital Block': '/college-images/MGM/MY Hospital Block.webp',
+      'Surgical Amphitheatres': '/college-images/MGM/Surgical Amphitheatres.webp',
+      'Digital Research desks': '/college-images/MGM/Digital Research desks.jpeg',
+      'Hostels (Boys & Girls)': '/college-images/MGM/Hostels.jpeg',
+      'e-Library': '/college-images/MGM/e-Library.png',
+      'Advanced Trauma Centers': '/college-images/MGM/Trauma Centers.avif'
+    },
     establishedYear: 1948,
     coordinates: { lat: 22.709, lng: 75.882 },
     address: 'A.B. Road, Near MY Hospital, Residency Area, Indore - 452001, Madhya Pradesh, India',
@@ -4663,18 +4680,17 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 247200,
     rating: 4.3,
     totalReviews: 31,
-    image: '/shubhdeep-ayurved.jpg',
+    image: '/college-images/SAMCH/download.webp',
+    campusPhoto: '/college-images/SAMCH/download.webp',
     description: 'Shubhdeep Ayurved Medical College & Hospital (SAMCH Indore), established around 2000 on Khandwa Road at Village Datoda (near Chokhi Dhani, Tehsil Mhow, Indore), is a private Ayurvedic medical college and hospital approved by NCISM and affiliated with MPMSU Jabalpur. It offers undergraduate BAMS and postgraduate M.D. (Ayurveda) programs across five clinical and foundational specialties.',
     facilities: [
       'Ayurvedic OPD Clinic',
       'Herbal Gardens (200+ species)',
-      'Panchkarma Rooms',
-      'Hostels',
-      'Central Library (Ayurvedic classics)',
-      'Yoga Hall',
-      'Canteen',
-      'Bus Transport Network'
     ],
+    facilityImages: {
+      'Ayurvedic OPD Clinic': '/college-images/SAMCH/Ayurvedic OPD Clinic.webp',
+      'Herbal Gardens (200+ species)': '/college-images/SAMCH/Panchkarma Rooms.webp'
+    },
     establishedYear: 2000,
     coordinates: { lat: 22.6345, lng: 75.8795 },
     address: 'Village Datoda, Near Chokhi Dhani, Khandwa Road, Tehsil Mhow, Indore - 452020, Madhya Pradesh, India',
@@ -4741,7 +4757,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 1250000,
     rating: 4.5,
     totalReviews: 89,
-    image: '/saims.jpg',
+    image: '/college-images/SAIMS/Sri Aurobindo Institute of Medical Sciences.webp',
+    campusPhoto: '/college-images/SAIMS/Sri Aurobindo Institute of Medical Sciences.webp',
     description: 'Sri Aurobindo Institute of Medical Sciences (SAIMS Indore / Sri Aurobindo Medical College & Postgraduate Institute), established in 2003 along the Indore–Ujjain State Highway (Bhawrasla / Near MR-10 Crossing, Sanwer Road), is a private medical college and teaching hospital recognized by NMC and affiliated with Sri Aurobindo University (SAU). It offers MBBS, BDS, MD, MS, and Super Specialty (DM/M.Ch.) programs.',
     facilities: [
       'Super-Specialty Hospital (1200+ beds)',
@@ -4751,8 +4768,16 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Sports Complex',
       'Separate Hostels',
       'Trauma Center',
-      'Swimming Pool'
     ],
+    facilityImages: {
+      'Super-Specialty Hospital (1200+ beds)': '/college-images/SAIMS/Super-Specialty Hospital.webp',
+      'Advanced Skill Labs': '/college-images/SAIMS/Advanced Skill Labs.webp',
+      'Digital Library & e-Resources': '/college-images/SAIMS/Digital Library & e-Resources.webp',
+      'Gymnasium': '/college-images/SAIMS/Gymnasium.webp',
+      'Sports Complex': '/college-images/SAIMS/Sports Complex.webp',
+      'Separate Hostels': '/college-images/SAIMS/Separate Hostels.webp',
+      'Trauma Center': '/college-images/SAIMS/Trauma Center.webp'
+    },
     establishedYear: 2003,
     coordinates: { lat: 22.797, lng: 75.845 },
     address: 'Indore–Ujjain State Highway, Bhawrasla / Near MR-10 Crossing, Sanwer Road, Indore - 453555, Madhya Pradesh, India',
@@ -4875,6 +4900,15 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Creative Library',
       'A/C Classrooms'
     ],
+    facilityImages: {
+      'Studio Mockups': '/college-images/CSD/Studio Mockups.jpg',
+      'Fabrics Lab': '/college-images/CSD/Fabrics Lab.webp',
+      'Visual Screen Rooms': '/college-images/CSD/Visual Screen Rooms.jpg',
+      'CAD & 3D Printing Labs': '/college-images/CSD/CAD & 3D Printing Labs.webp',
+      'Exhibition Hall': '/college-images/CSD/Exhibition Hall.webp',
+      'Creative Library': '/college-images/CSD/Creative Library.webp',
+      'A/C Classrooms': '/college-images/CSD/Classrooms.webp'
+    },
     establishedYear: 2006,
     coordinates: { lat: 22.754, lng: 75.893 },
     address: '201, 2nd Floor, 340-F, AD, A.B. Road, Scheme No. 74C, Vijay Nagar, Indore, Madhya Pradesh - 452010, India',
@@ -4935,168 +4969,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     ]
   },
   {
-    id: 'madrid-software',
-    name: 'Madrid Software Training',
-    type: 'college',
-    category: 'Software Training',
-    boardOrAffiliation: 'Affiliated / Certified',
-    location: 'Vijay Nagar',
-    feePerAnnum: 95000,
-    rating: 4.6,
-    totalReviews: 81,
-    image: '/madrid-software.jpg',
-    description: 'Madrid Software Training is an IT and analytics training institute (primarily based in Saket, New Delhi, with online training; no verified physical campus in Indore could be confirmed in official public sources). Confirm physical campus presence, local Indore contact channels, current course fees, and placement terms directly before listing or enrolling.',
-    facilities: [
-      'Online & Classroom Training (Delhi HQ)',
-      'Project-Based Labs',
-      'Resume & Interview Support'
-    ],
-    establishedYear: 2011,
-    coordinates: { lat: 22.7548, lng: 75.895 },
-    address: 'Indore physical campus unconfirmed (Saket, New Delhi HQ listed in public directories)',
-    nearestAirport: 'Devi Ahilya Bai Holkar Airport (approx 12 km)',
-    approval: 'Private IT Training Institute (verify local Indore registration & course accreditation directly)',
-    selectionCriteria: 'Application and counseling/assessment as applicable per training batch.',
-    updates: [
-      'No verified physical campus or Indore address/phone at Plot No. 12, Vijay Nagar, Near C21 Mall, AB Road, Indore could be confirmed in current public search results; Madrid Software Training is listed in Saket, New Delhi with online/classroom training modes.',
-      'Confirm whether an active Indore branch exists, along with current batch fees and placement support terms, before publishing on indorecolleges.in.'
-    ],
-    coursesList: [
-      {
-        name: 'Full-stack Software Engineering [MERN Stack]',
-        duration: '1 Year',
-        fees: '₹95,000 (1st Year Benchmark; confirm current fees)'
-      },
-      {
-        name: 'Data Science & Machine Learning (with Generative AI)',
-        duration: '6 Months',
-        fees: '₹65,000 (1st Year Benchmark; confirm current fees)'
-      },
-      {
-        name: 'Data Analytics & Business Analytics (Power BI / SQL)',
-        duration: '6 Months',
-        fees: 'Varies'
-      },
-      {
-        name: 'Artificial Intelligence & Agentic AI Program',
-        duration: '6 Months',
-        fees: 'Varies'
-      },
-      {
-        name: 'AWS Cloud Architecture & DevOps Certification',
-        duration: '3 Months',
-        fees: '₹35,000 (1st Year Benchmark; confirm current fees)'
-      },
-      {
-        name: 'UI/UX & Graphic Design Course',
-        duration: '4 Months',
-        fees: 'Varies'
-      }
-    ],
-    placements: {
-      highest: 'INR 15.00 LPA',
-      average: 'INR 5.20 LPA',
-      lowest: 'INR 3.50 LPA',
-      recruiters: [
-        'TCS',
-        'Cognizant',
-        'Capgemini',
-        'Wipro',
-        'Xoriant',
-        'Persistent',
-        'Systango',
-        'Impetus Technologies'
-      ]
-    },
-    scholarships: [
-      {
-        name: 'Tech Excellence Merit Scholarship',
-        criteria: 'Aptitude score > 90% in admission entrance test',
-        benefits: 'INR 12,000 Tuition Fee waiver'
-      },
-      {
-        name: 'Early Registration Incentive',
-        criteria: 'First 20 applicants per tech batch',
-        benefits: 'INR 5,000 fee waiver'
-      }
-    ]
-  },
-  {
-    id: 'govt-music-college',
-    name: 'Government Music College Indore',
-    type: 'college',
-    category: 'Music',
-    boardOrAffiliation: 'State Board',
-    location: 'Subhash Marg',
-    feePerAnnum: 12000,
-    rating: 4.5,
-    totalReviews: 44,
-    image: '/govt-music-college.jpg',
-    description: 'Government Music College Indore (also listed as Lata Mangeshkar Govt. Music College; AISHE C-29489), located on Netaji Subhash Marg (Chimanbagh / opposite Board Office) in Indore, is a state government music and performing arts college affiliated with Raja Mansingh Tomar Music and Arts University, Gwalior. It offers undergraduate, postgraduate, and diploma programs in classical vocal, instrumental music, and classical dance.',
-    facilities: [
-      'Riyaz Rooms & Auditoriums',
-      'Classical Instruments Vault',
-      'Performance Stage',
-      'Acoustics Classrooms',
-      'Music Library',
-      'Canteen'
-    ],
-    establishedYear: 1935,
-    coordinates: { lat: 22.7176, lng: 75.8668 },
-    address: 'Netaji Subhash Marg, Opposite Board Office, Chimanbagh, Indore, Madhya Pradesh - 452007, India',
-    nearestAirport: 'Devi Ahilya Bai Holkar Airport (approx 8 km)',
-    approval: 'MP Government / Culture Department Institution, Affiliated with Raja Mansingh Tomar Music and Arts University, Gwalior (AISHE C-29489)',
-    selectionCriteria: 'Audition / aptitude assessment and university/state admission guidelines as applicable per course.',
-    updates: [
-      'AISHE & directory records (AISHE C-29489; also referenced as Lata Mangeshkar Govt. Music College) place the campus on Netaji Subhash Marg (opposite Board Office, Chimanbagh, Indore - 452007) with phone 0731-2534064 / 9425318548 and email principalmusicindore@gmail.com.',
-      'Published fee figures vary by course, university rules, and session; confirm exact current session tuition, audition dates, and diploma/degree fee schedules directly with the college.'
-    ],
-    coursesList: [
-      {
-        name: 'Bachelor of Music / Performing Arts [B.Mus. / B.P.A.]',
-        duration: '3 Years',
-        fees: '₹12,000 (1st Year Benchmark; confirm current fees)',
-        specializations: ['Vocal', 'Sitar', 'Tabla', 'Violin', 'Harmonium', 'Kathak Dance']
-      },
-      {
-        name: 'Master of Music / Performing Arts [M.Mus. / M.P.A.]',
-        duration: '2 Years',
-        fees: '₹15,000 (1st Year Benchmark; confirm current fees)',
-        specializations: ['Vocal', 'Sitar', 'Tabla', 'Violin', 'Kathak Dance']
-      },
-      {
-        name: 'Diploma in Classical Music & Dance',
-        duration: '2 Years',
-        fees: '₹8,000 (1st Year Benchmark; confirm current fees)',
-        specializations: ['Kathak', 'Vocal', 'Instrumental']
-      }
-    ],
-    placements: {
-      highest: 'INR 6.00 LPA',
-      average: 'INR 2.40 LPA',
-      lowest: 'INR 1.50 LPA',
-      recruiters: [
-        'All India Radio',
-        'Doordarshan',
-        'State Cultural Centers',
-        'Schools & Music Academies',
-        'Indore Cultural & Stage Ensembles'
-      ]
-    },
-    scholarships: [
-      {
-        name: 'State Cultural Merit Scholarship',
-        criteria: 'Meritorious classical performance / qualifying norms',
-        benefits: 'Fee waiver / financial support as per state scheme rules'
-      },
-      {
-        name: 'Post Matric Welfare Scholarship',
-        criteria: 'SC/ST/OBC category low-income students',
-        benefits: 'Government-sponsored academic waivers'
-      }
-    ]
-  },
-  {
     id: 'mit-indore',
     name: 'Malwa Institute of Technology (MIT)',
     type: 'college',
@@ -5106,7 +4978,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 72000,
     rating: 3.9,
     totalReviews: 125,
-    image: '/mit-indore.jpg',
+    image: '/college-images/MIT/Malwa Institute of Technology.avif',
+    campusPhoto: '/college-images/MIT/Malwa Institute of Technology.avif',
     description: 'Malwa Institute of Technology (MIT Indore), established in 2004 at Gram Nipaniya along the Indore–Dewas Bypass Road, is a private engineering and management institute approved by AICTE and affiliated with RGPV Bhopal and DAVV Indore. It offers 4-year B.Tech programs across CSE, IT, AI/ML, EC, EX, ME, Automobile, and Civil Engineering alongside postgraduate MBA and M.Tech options.',
     facilities: [
       'AI/ML, Robotics & IoT Labs',
@@ -5116,6 +4989,14 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Cafeteria',
       'Wi-Fi Campus'
     ],
+    facilityImages: {
+      'AI/ML, Robotics & IoT Labs': '/college-images/MIT/Robotics & IoT Labs.webp',
+      'Central Library': '/college-images/MIT/Central Library.jpeg',
+      'Computer Labs': '/college-images/MIT/Computer Labs.jpeg',
+      'Sports Facility': '/college-images/MIT/Sports Facility.jpeg',
+      'Cafeteria': '/college-images/MIT/Cafeteria.webp',
+      'Wi-Fi Campus': '/college-images/MIT/Wi-Fi Campus.jpeg'
+    },
     establishedYear: 2004,
     coordinates: { lat: 22.755, lng: 75.895 },
     address: 'Indore-Dewas Bypass Road, Gram Nipaniya, Indore - 452016, Madhya Pradesh, India',
@@ -5190,7 +5071,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     googleRating: 4.6,
     indoreRating: 4.8,
     totalReviews: 1200,
-    image: '/softvision-college.jpg',
+    image: '/college-images/SV/Softvision College.jpg',
+    campusPhoto: '/college-images/SV/Softvision College.jpg',
     description: 'Softvision College Indore, managed by the Softvision Educational Society along Ring Road near World Cup Square / Pipliyahana in Indore, is a private higher education college affiliated with Devi Ahilya Vishwavidyalaya (DAVV). It offers undergraduate and postgraduate programs across commerce, management, computer applications, sciences/biosciences, arts, and PGDCA.',
     facilities: [
       'Biotechnology & Science Labs',
@@ -5201,6 +5083,15 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Bus Transport Network',
       'Sports Facilities'
     ],
+    facilityImages: {
+      'Biotechnology & Science Labs': '/college-images/SV/Biotechnology & Science Labs.webp',
+      'Computer Labs': '/college-images/SV/Computer Labs.webp',
+      'Library': '/college-images/SV/Library.webp',
+      'Auditorium & Seminar Hall': '/college-images/SV/Auditorium & Seminar Hall.webp',
+      'Cafeteria': '/college-images/SV/Cafeteria.webp',
+      'Bus Transport Network': '/college-images/SV/Bus Transport Network.webp',
+      'Sports Facilities': '/college-images/SV/Sports Facilities.webp'
+    },
     establishedYear: 2001,
     coordinates: { lat: 22.7196, lng: 75.892 },
     address: 'Near Essentia Luxury Hotel, Ring Road, World Cup Square, Pipliyahana, Indore, Madhya Pradesh - 452001, India',
