@@ -5190,7 +5190,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     googleRating: 4.5,
     indoreRating: 4.6,
     totalReviews: 402,
-    image: '/alexia-college.jpg',
+    image: '/college-images/ACPS/Alexia College Of Professional Studies.webp',
+    campusPhoto: '/college-images/ACPS/Alexia College Of Professional Studies.webp',
     description: 'Alexia College of Professional Studies, located at Prabhat Kiran Parisar, 25, Press Complex, A.B. Road, Indore, is a private college affiliated with Devi Ahilya Vishwavidyalaya (DAVV). It offers undergraduate, postgraduate, and diploma programs across commerce, business administration, computer applications, and social work.',
     facilities: [
       'Spacious Classrooms',
@@ -5200,6 +5201,14 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Wi-Fi Campus',
       'Cafeteria'
     ],
+    facilityImages: {
+      'Spacious Classrooms': '/college-images/ACPS/Spacious Classrooms.webp',
+      'Reading Library': '/college-images/ACPS/Reading Library.webp',
+      'Computer Center': '/college-images/ACPS/Computer Center.webp',
+      'Seminar Hall': '/college-images/ACPS/Seminar Hall.webp',
+      'Wi-Fi Campus': '/college-images/ACPS/Campus.webp',
+      'Cafeteria': '/college-images/ACPS/Cafeteria.jpg'
+    },
     establishedYear: 1999,
     coordinates: { lat: 22.721, lng: 75.875 },
     address: 'Prabhat Kiran Parisar, 25, Press Complex, A.B. Road, Indore - 452001, Madhya Pradesh, India',
@@ -5279,7 +5288,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     googleRating: 4.1,
     indoreRating: 4.7,
     totalReviews: 1400,
-    image: '/gacc-indore.jpg',
+    image: '/college-images/GACC/GACC.webp',
+    campusPhoto: '/college-images/GACC/GACC.webp',
     description: 'Shri Atal Bihari Vajpayee Government Arts and Commerce College (SABV GACC Indore), located on A.B. Road near Bhawarkua Square in Indore, is a government college affiliated with Devi Ahilya Vishwavidyalaya (DAVV) and approved by UGC. It offers undergraduate, postgraduate, and diploma programs across arts, commerce, management, social work, journalism, and computer applications.',
     facilities: [
       'Central Library',
@@ -5287,8 +5297,14 @@ export const INDORE_INSTITUTES: Institute[] = [
       'NSS & NCC Wings',
       'Seminar & Lecture Halls',
       'Computer Lab',
-      'Canteen'
     ],
+    facilityImages: {
+      'Central Library': '/college-images/GACC/Central Library.webp',
+      'Sports Grounds': '/college-images/GACC/Sports Grounds.jpg',
+      'NSS & NCC Wings': '/college-images/GACC/NSS & NCC Wings.webp',
+      'Seminar & Lecture Halls': '/college-images/GACC/Seminar & Lecture Halls.webp',
+      'Computer Lab': '/college-images/GACC/Computer Lab.jpg'
+    },
     establishedYear: 1960,
     coordinates: { lat: 22.6934, lng: 75.8652 },
     address: 'A.B. Road, Near Bhawarkua Square, Indore, Madhya Pradesh - 452017, India',
@@ -5396,7 +5412,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     googleRating: 3.8,
     indoreRating: 4.1,
     totalReviews: 512,
-    image: '/radiant-institute.jpg',
+    image: '/college-images/RIMS/Radiant Institute of Management & Science.avif',
+    campusPhoto: '/college-images/RIMS/Radiant Institute of Management & Science.avif',
     description: 'Radiant Institute of Management and Science (RIMS Indore), established in 2009 and affiliated with Devi Ahilya Vishwavidyalaya (DAVV), offers undergraduate and postgraduate courses across management, commerce, computer applications, arts, and social work. Note that third-party directories list both a Bypass Road / Nipania (near Phoenix Citadel Mall) location and an earlier Sector-A, Bakhtawar Ram Nagar address; confirm exact current campus location and admissions directly with the institute.',
     facilities: [
       'Smart Classrooms',
@@ -5406,6 +5423,14 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Sports Arena',
       'Cafeteria'
     ],
+    facilityImages: {
+      'Smart Classrooms': '/college-images/RIMS/Smart Classrooms.webp',
+      'Air-conditioned Auditorium': '/college-images/RIMS/Air-conditioned Auditorium.webp',
+      'Digital Library': '/college-images/RIMS/Digital Library.jpeg',
+      'Computer Center': '/college-images/RIMS/Computer Center.webp',
+      'Sports Arena': '/college-images/RIMS/Sports Arena.webp',
+      'Cafeteria': '/college-images/RIMS/Cafeteria.webp'
+    },
     establishedYear: 2009,
     coordinates: { lat: 22.755, lng: 75.895 },
     address: 'Near Phoenix Citadel Mall, Indore–Dewas Bypass Road, Nipania, Indore - 452016, Madhya Pradesh, India (earlier listed at Sector-A, Bakhtawar Ram Nagar)',
@@ -5497,7 +5522,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     googleRating: 4.4,
     indoreRating: 4.4,
     totalReviews: 370,
-    image: '/pioneer-institute.jpg',
+    image: '/college-images/PIPS/Pioneer Institute of Professional Studies.png',
+    campusPhoto: '/college-images/PIPS/Pioneer Institute of Professional Studies.png',
     description: 'Pioneer Institute of Professional Studies (PIPS Indore), established in 1996 at Sector-R, Mahalaxmi Nagar near Bombay Hospital on the Ring Road / A.B. Road corridor in Indore, is a private institute affiliated with Devi Ahilya Vishwavidyalaya (DAVV) and approved by AICTE for applicable programs. It offers undergraduate, postgraduate, diploma, and doctoral programs across management, commerce, computer applications, sciences, and agribusiness.',
     facilities: [
       'High-Tech Computer Labs',
@@ -5508,6 +5534,15 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Sports Ground',
       'Placement Cell'
     ],
+    facilityImages: {
+      'High-Tech Computer Labs': '/college-images/PIPS/High-Tech Computer Labs.png',
+      'Central Management Library': '/college-images/PIPS/Central Management Library.webp',
+      'Air-Conditioned Seminar Halls': '/college-images/PIPS/Air-Conditioned Seminar Halls.png',
+      'Auditorium': '/college-images/PIPS/Auditorium.webp',
+      'Wi-Fi Campus': '/college-images/PIPS/Wi-Fi Campus.jpeg',
+      'Sports Ground': '/college-images/PIPS/Sports Ground.jpeg',
+      'Placement Cell': '/college-images/PIPS/Placement Cell.jpg'
+    },
     establishedYear: 1996,
     coordinates: { lat: 22.758, lng: 75.895 },
     address: 'Sector-R, Near Bombay Hospital, Ring Road, Mahalaxmi Nagar, Indore - 452010, Madhya Pradesh, India',
@@ -5603,7 +5638,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     googleRating: 4.3,
     indoreRating: 4.2,
     totalReviews: 379,
-    image: '/christian-eminent.jpg',
+    image: '/college-images/CEC/Christian Eminent College.webp',
+    campusPhoto: '/college-images/CEC/Christian Eminent College.webp',
     description: 'Christian Eminent College (also listed as Christian Eminent Academy of Management, Professional Education & Research), established in 1996 at F-7, Ravi Shankar Shukla Nagar, HIG Main Road, Indore, is a private college affiliated with Devi Ahilya Vishwavidyalaya (DAVV). It offers undergraduate, postgraduate, and diploma programs across management, commerce, computer applications, sciences, and vocational/law-related courses.',
     facilities: [
       'Computer Labs',
@@ -5614,6 +5650,15 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Canteen',
       'Sports & Activity Areas'
     ],
+    facilityImages: {
+      'Computer Labs': '/college-images/CEC/Computer Labs.jpg',
+      'Science & Biotech Labs': '/college-images/CEC/Science & Biotech Labs.jpg',
+      'Central Library': '/college-images/CEC/Central Library.webp',
+      'Seminar & Lecture Halls': "/college-images/CEC/'Seminar & Lecture Halls.webp",
+      'Wi-Fi Campus': '/college-images/CEC/Wi-Fi Campus.webp',
+      'Canteen': '/college-images/CEC/Canteen.webp',
+      'Sports & Activity Areas': '/college-images/CEC/Sports & Activity Areas.jpg'
+    },
     establishedYear: 1996,
     coordinates: { lat: 22.735, lng: 75.882 },
     address: 'F-7, Ravi Shankar Shukla Nagar, HIG Main Road, Indore - 452011, Madhya Pradesh, India',
@@ -5713,7 +5758,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     googleRating: 4.2,
     indoreRating: 4.9,
     totalReviews: 2200,
-    image: '/holkar-science.jpg',
+    image: '/college-images/GHSC/Government Holkar Science College.jpg',
+    campusPhoto: '/college-images/GHSC/Government Holkar Science College.jpg',
     description: 'Government Model Autonomous Holkar Science College (HSC Indore), established in 1891 on A.B. Road near Bhawarkua Square in Indore, is a government autonomous science college affiliated with Devi Ahilya Vishwavidyalaya (DAVV) and accredited by NAAC. It offers undergraduate, postgraduate, and diploma/research programs across pure and applied sciences, computer applications, and data/analytical disciplines.',
     facilities: [
       'State-of-the-Art BCA Computing Labs',
@@ -5724,6 +5770,15 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Large Sports Grounds',
       'Canteen'
     ],
+    facilityImages: {
+      'State-of-the-Art BCA Computing Labs': '/college-images/GHSC/State-of-the-Art BCA Computing Labs.webp',
+      'Central Heritage Library': '/college-images/GHSC/Central Heritage Library.webp',
+      'Research Innovation Hub': '/college-images/GHSC/Research Innovation Hub.webp',
+      'Astronomical Observatory': '/college-images/GHSC/Astronomical Observatory.webp',
+      'NCC & NSS Wings': '/college-images/GHSC/NCC & NSS Wings.webp',
+      'Large Sports Grounds': '/college-images/GHSC/Large Sports Grounds.webp',
+      'Canteen': '/college-images/GHSC/Canteen.webp'
+    },
     establishedYear: 1891,
     coordinates: { lat: 22.6945, lng: 75.864 },
     address: 'A.B. Road, Near Bhawarkua Square, Indore, Madhya Pradesh - 452001, India',
@@ -5839,17 +5894,21 @@ export const INDORE_INSTITUTES: Institute[] = [
     googleRating: 3.9,
     indoreRating: 4.1,
     totalReviews: 244,
-    image: '/gujarati-professional.jpg',
+    image: '/college-images/SRGPGPI/Shri RGP Gujarati Professional Institute.webp',
+    campusPhoto: '/college-images/SRGPGPI/Shri RGP Gujarati Professional Institute.webp',
     description: 'Shri R.G.P. Gujarati Professional Institute (SRGPGPI Indore), established in 2001 under Shri Gujarati Samaj in Scheme No. 54 near Bombay Hospital along A.B. Road in Indore, is approved by AICTE and affiliated with Devi Ahilya Vishwavidyalaya (DAVV) and RGPV Bhopal (for applicable programs). It offers undergraduate and postgraduate programs across computer applications, management, and commerce.',
     facilities: [
-      'Advanced Computing Labs',
-      'Central Management Library',
-      'Air-Conditioned Seminar Hall',
-      'Auditorium',
+      'Academic Infrastructure',
+      'Library',
+      'Sports',
       'Spacious Classrooms',
-      'Cafeteria',
-      'Indoor Games'
     ],
+    facilityImages: {
+      'Academic Infrastructure': '/college-images/SRGPGPI/Academic Infrastructure.webp',
+      'Library': '/college-images/SRGPGPI/Library.webp',
+      'Sports': '/college-images/SRGPGPI/Sports.webp',
+      'Spacious Classrooms': '/college-images/SRGPGPI/Spacious Classrooms.webp'
+    },
     establishedYear: 2001,
     coordinates: { lat: 22.759, lng: 75.894 },
     address: 'Scheme No. 54, Near Bombay Hospital, A.B. Road, Indore - 452010, Madhya Pradesh, India',
@@ -5915,7 +5974,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     googleRating: 4.5,
     indoreRating: 4.9,
     totalReviews: 1250,
-    image: '/iil-indore.jpg',
+    image: '/college-images/IIL/Indore Institute of Law.jpg',
+    campusPhoto: '/college-images/IIL/Indore Institute of Law.jpg',
     description: 'Indore Institute of Law (IIL Indore), established in 2003 at Gendalal Bam Parisar opposite IIM Indore on Rau–Pithampur Road, is a private law college approved by the Bar Council of India (BCI) and affiliated with Devi Ahilya Vishwavidyalaya (DAVV). It offers 5-year integrated B.A. LL.B. (Hons.) and B.B.A. LL.B. (Hons.) programs (including Global & Transnational Studies), 3-year LL.B. (Hons.), and postgraduate LL.M. programs.',
     facilities: [
       'Grand Moot Court Hall',
@@ -5926,6 +5986,15 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Hostel (Boys & Girls)',
       'Sports Complex'
     ],
+    facilityImages: {
+      'Grand Moot Court Hall': '/college-images/IIL/Grand Moot Court Hall.webp',
+      'Mock Parliament': '/college-images/IIL/Mock Parliament.avif',
+      'Air-Conditioned Law Library': '/college-images/IIL/Air-Conditioned Law Library.jpg',
+      'Manupatra & Legal Databases': '/college-images/IIL/Manupatra & Legal Databases.webp',
+      'Auditorium': '/college-images/IIL/Auditorium.jpg',
+      'Hostel (Boys & Girls)': '/college-images/IIL/Hostel.webp',
+      'Sports Complex': '/college-images/IIL/Sports Complex.avif'
+    },
     establishedYear: 2003,
     coordinates: { lat: 22.645, lng: 75.825 },
     address: 'Gendalal Bam Parisar, Opp. IIM Indore, Rau–Pithampur Road, Indore, Madhya Pradesh, India',
@@ -5990,15 +6059,17 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 58000,
     rating: 2.9,
     totalReviews: 9,
-    image: '/rishiraj-institute.jpg',
+    image: '/college-images/RRIT/Rishi Raj Institute of Technology.webp',
+    campusPhoto: '/college-images/RRIT/Rishi Raj Institute of Technology.webp',
     description: 'Rishi Raj Institute of Technology (RIT Indore), established in 2002 along Sanwer Road (Bhavrasla / behind SAIMS Hospital area) in Indore, is a private technical institute offering undergraduate and postgraduate programs in engineering and management. Confirm current active status, affiliations (RGPV / DAVV), and session admission details directly with the institute.',
     facilities: [
-      'Engineering Laboratories',
-      'Central Library',
-      'Playground',
-      'Seminar & Lecture Halls',
-      'Computer Labs'
+     'Auditorium',
+     'Seminar Hall'
     ],
+    facilityImages: {
+      'Auditorium': '/college-images/RRIT/Auditorium.avif',
+      'Seminar Hall': '/college-images/RRIT/Seminar Hall.avif'
+    },
     establishedYear: 2002,
     coordinates: { lat: 22.79, lng: 75.84 },
     address: 'Bhavrasla, Behind SAIMS Hospital, Sanwer Road, Indore - 453331, Madhya Pradesh, India',
@@ -6061,7 +6132,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 135500,
     rating: 4.2,
     totalReviews: 15,
-    image: '/gsb-indore.jpg',
+    image: '/college-images/GSBC/Graduate School of Business College.webp',
+    campusPhoto: '/college-images/GSBC/Graduate School of Business College.webp',
     description: 'Graduate School of Business (GSB College Indore), located along the Nipania Bypass (before Omaxe-1 Township, next to Sheraton Hotel, opposite Gurudwara) in Indore, is a private college affiliated with Devi Ahilya Vishwavidyalaya (DAVV). It offers undergraduate and postgraduate programs across management, commerce, computer applications, arts, fashion design, and law.',
     facilities: [
       'Computer Labs',
@@ -6070,6 +6142,13 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Bus Transport Network',
       'Cafeteria'
     ],
+    facilityImages: {
+      'Computer Labs': '/college-images/GSBC/Computer Labs.webp',
+      'Seminar & Lecture Halls': '/college-images/GSBC/Seminar & Lecture Halls.avif',
+      'Library': '/college-images/GSBC/Library.jpg',
+      'Bus Transport Network': '/college-images/GSBC/Bus Transport Network.avif',
+      'Cafeteria': '/college-images/GSBC/Cafeteria.avif'
+    },
     establishedYear: 2010,
     coordinates: { lat: 22.755, lng: 75.895 },
     address: 'Nipania Bypass, Before Omaxe-1 Township, Next to Sheraton Hotel, Opposite Gurudwara, Indore, Madhya Pradesh - 452001, India',
@@ -6255,7 +6334,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 45600,
     rating: 3.3,
     totalReviews: 11,
-    image: '/astral-institute.jpg',
+    image: '/college-images/Astral ITR/Astral Institute of Technology and Research.avif',
+    campusPhoto: '/college-images/Astral ITR/Astral Institute of Technology and Research.avif',
     description: 'Astral Institute of Technology and Research (AITR Indore), established in 2006 under Vijayvargiya Public Educational Society along Kailod Kartal Bypass Road in Indore, is a private technical and management institute approved by AICTE and DTE and affiliated with RGPV Bhopal. It offers undergraduate, postgraduate, and diploma programs across engineering, management, and computer applications.',
     facilities: [
       'Computer Labs',
@@ -6266,6 +6346,15 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Sports Facilities',
       'Cafeteria & Hostels'
     ],
+    facilityImages: {
+      'Computer Labs': '/college-images/Astral ITR/Computer Labs.webp',
+      'Engineering Laboratories': '/college-images/Astral ITR/Engineering Laboratories.jpg',
+      'Central Library': '/college-images/Astral ITR/Central Library.webp',
+      'Seminar & Lecture Halls': '/college-images/Astral ITR/Seminar & Lecture Halls.webp',
+      'Wi-Fi Campus': '/college-images/Astral ITR/Wi-Fi Campus.webp',
+      'Sports Facilities': '/college-images/Astral ITR/Sports Facilities.webp',
+      'Cafeteria & Hostels': '/college-images/Astral ITR/Cafeteria & Hostels.webp'
+    },
     establishedYear: 2006,
     coordinates: { lat: 22.75, lng: 75.89 },
     address: 'Kailod Kartal Bypass Road, Indore - 452020, Madhya Pradesh, India',
@@ -6345,18 +6434,25 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 57000,
     rating: 3.5,
     totalReviews: 44,
-    image: '/swami-vivekanand-college-engineering.jpg',
+    image: '/college-images/SVCE/Swami Vivekanand College of Engineering.avif',
+    campusPhoto: '/college-images/SVCE/Swami Vivekanand College of Engineering.avif',
     description: 'Swami Vivekanand College of Engineering (SVCE Indore), established in 2004 at Vivekanand Knowledge City along Khandwa Road (near Toll Naka) in Indore, is part of the Swami Vivekanand Group of Institutions (SVGI). Approved by AICTE and affiliated with RGPV Bhopal (and DAVV for applicable programs), it offers undergraduate, postgraduate, and diploma programs across engineering and management.',
     facilities: [
       'Computer Labs',
-      'Engineering Laboratories',
       'Central Library',
       'Seminar & Lecture Halls',
       'Auditorium',
       'Wi-Fi Campus',
       'Bus Transport Network',
-      'Medical Facilities'
     ],
+    facilityImages: {
+      'Computer Labs': '/college-images/SVCE/Computer Labs.jpg',
+      'Central Library': '/college-images/SVCE/Central Library.jpg',
+      'Seminar & Lecture Halls': '/college-images/SVCE/Seminar & Lecture Halls.avif',
+      'Auditorium': '/college-images/SVCE/Auditorium.avif',
+      'Wi-Fi Campus': '/college-images/SVCE/Campus.webp',
+      'Bus Transport Network': '/college-images/SVCE/Bus Transport Network.jpg'
+    },
     establishedYear: 2004,
     coordinates: { lat: 22.6345, lng: 75.8795 },
     address: 'Vivekanand Knowledge City, Khandwa Road, Near Toll Naka, Indore - 452020, Madhya Pradesh, India',
@@ -6432,7 +6528,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 80000,
     rating: 3.9,
     totalReviews: 4,
-    image: '/indore-management-institute.jpg',
+    image: '/college-images/IMIRC/Indore Management Institute and Research Centre.png',
+    campusPhoto: '/college-images/IMIRC/Indore Management Institute and Research Centre.png',
     description: 'Indore Management Institute and Research Centre (IMI Indore), established in 2008 along Khandwa Road (Datoda, opposite Chokhi Dhani) in Indore, is a private management, commerce, law, and pharmacy institute affiliated with Devi Ahilya Vishwavidyalaya (DAVV) and approved by AICTE / UGC for applicable programs.',
     facilities: [
       'Library',
@@ -6442,6 +6539,14 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Girls Hostel & Mess',
       'Sports & Activity Areas'
     ],
+    facilityImages: {
+      'Library': '/college-images/IMIRC/Library.jpeg',
+      'Computer Lab': '/college-images/IMIRC/Computer Lab.webp',
+      'Seminar & Lecture Halls': '/college-images/IMIRC/Seminar & Lecture Halls.jpg',
+      'Wi-Fi Campus': '/college-images/IMIRC/Campus.webp',
+      'Girls Hostel & Mess': '/college-images/IMIRC/Girls Hostel & Mess.jpg',
+      'Sports & Activity Areas': '/college-images/IMIRC/Sports & Activity Areas.webp'
+    },
     establishedYear: 2008,
     coordinates: { lat: 22.6345, lng: 75.8795 },
     address: 'Khandwa Road (Datoda), Opp. Chokhi Dhani, Indore - 452020, Madhya Pradesh, India',
@@ -6525,17 +6630,21 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 24000,
     rating: 3.4,
     totalReviews: 25,
-    image: '/vindhya-institute-indore.jpg',
+    image: '/college-images/VITS/Vindhya Institute of Technology & Science.jpg',
+    campusPhoto: '/college-images/VITS/Vindhya Institute of Technology & Science.jpg',
     description: 'Vindhya Institute of Technology & Science (VITS Indore), located at Gram Umrikheda along Khandwa Road in Indore, is an engineering and management institute listed as AICTE-approved and affiliated with Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV / RGTU), Bhopal. It offers undergraduate, postgraduate, and diploma programs across engineering and management.',
     facilities: [
-      'Engineering Laboratories',
       'Computer Labs',
       'Central Library',
       'Seminar & Lecture Halls',
       'Wi-Fi Campus',
-      'Sports Facilities',
-      'Cafeteria'
     ],
+    facilityImages: {
+      'Computer Labs': '/college-images/VITS/Computer Labs.webp',
+      'Central Library': '/college-images/VITS/Central Library.jpg',
+      'Seminar & Lecture Halls': '/college-images/VITS/Seminar & Lecture Halls.jpg',
+      'Wi-Fi Campus': '/college-images/VITS/Campus.jpg'
+    },
     establishedYear: 2002,
     coordinates: { lat: 22.6345, lng: 75.8795 },
     address: 'Gram Umrikheda, Khandwa Road, Indore, Madhya Pradesh, India',
@@ -6607,16 +6716,21 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 20000,
     rating: 3.7,
     totalReviews: 3,
-    image: '/kk-vigyan-college.jpg',
+    image: '/college-images/KK-VIGYAN/K.K. Vigyan Avan Vyavasaik Adhyayan Mahavidyalaya.jpg',
+    campusPhoto: '/college-images/KK-VIGYAN/K.K. Vigyan Avan Vyavasaik Adhyayan Mahavidyalaya.jpg',
     description: 'K.K. Vigyan Avan Vyavasaik Adhyayan Mahavidyalaya (K.K. College Indore), located at Plot No. 37, Sector-E, Scheme No. 54, Vijay Nagar (opposite Marriott Hotel & Apollo Hospital) in Indore, is a private college affiliated with Devi Ahilya Vishwavidyalaya (DAVV) and recognized by the Department of Higher Education, Madhya Pradesh. It offers undergraduate and postgraduate programs across commerce, business administration, computer applications, sciences, and management.',
     facilities: [
       'Computer Labs',
       'Science Laboratories',
-      'Central Library',
       'Seminar & Lecture Halls',
       'Wi-Fi Campus',
-      'Sports Facilities'
     ],
+    facilityImages: {
+      'Computer Labs': '/college-images/KK-VIGYAN/Computer Labs.webp',
+      'Science Laboratories': '/college-images/KK-VIGYAN/Science Laboratories.webp',
+      'Seminar & Lecture Halls': '/college-images/KK-VIGYAN/Seminar & Lecture Halls.webp',
+      'Wi-Fi Campus': '/college-images/KK-VIGYAN/Campus.webp'
+    },
     establishedYear: 2008,
     coordinates: { lat: 22.753, lng: 75.887 },
     address: 'Plot No. 37, Sector-E, Scheme No. 54, Vijay Nagar, Opp. Marriott Hotel & Apollo Hospital, Indore - 452010, Madhya Pradesh, India',
@@ -6685,7 +6799,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 23000,
     rating: 4,
     totalReviews: 3,
-    image: '/jain-diwakar-college.jpg',
+    image: '/college-images/SICA/Shri Jain Diwakar College.webp',
+    campusPhoto: '/college-images/SICA/Shri Jain Diwakar College.webp',
     description: 'Shri Jain Diwakar College (SJDC / Shri Jain Diwakar Mahavidyalaya Indore), established in 2007, is a private college affiliated with Devi Ahilya Vishwavidyalaya (DAVV) and NCTE-approved for teacher education programs. Directory listings place its campus/office at Scheme No. 55-C, Plot No. 665, New Palasia (near Janjeerwala Square / Laxmi Memorial Hospital) as well as Sahu Khedi Main Road in Indore; confirm exact active campus address and session details directly with the college.',
     facilities: [
       'Laboratories',
@@ -6694,6 +6809,13 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Classrooms',
       'Placement Support'
     ],
+    facilityImages: {
+      'Laboratories': '/college-images/SICA/Laboratories.webp',
+      'Language Laboratory': '/college-images/SICA/Language Laboratory.webp',
+      'E-Library': '/college-images/SICA/E-Library.webp',
+      'Classrooms': '/college-images/SICA/Classrooms.webp',
+      'Placement Support': '/college-images/SICA/Placement Support.webp'
+    },
     establishedYear: 2007,
     coordinates: { lat: 22.728, lng: 75.884 },
     address: 'Scheme No. 55-C, Plot No. 665, New Palasia, Near Janjeerwala Square, Indore - 452001, Madhya Pradesh, India (also listed at Sahu Khedi Main Road, Indore)',
@@ -6790,7 +6912,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 45510,
     rating: 4,
     totalReviews: 12,
-    image: '/sica-college-indore.jpg',
+    image: '/college-images/SICA/SICA.jpg',
+    campusPhoto: '/college-images/SICA/SICA.jpg',
     description: 'SICA College Indore, established in July 2013 under the SICA Educational Trust along Nipania Main Road (near ISKCON Temple and ahead of Advanced Academy School), is a private coeducational college affiliated with Devi Ahilya Vishwavidyalaya (DAVV) and approved by the Department of Higher Education, Madhya Pradesh. It offers undergraduate programs across commerce, management, computer applications, sciences, arts, and journalism & mass communication.',
     facilities: [
       'Computer Labs',
@@ -6800,6 +6923,14 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Wi-Fi Campus',
       'Sports & Cultural Spaces'
     ],
+    facilityImages: {
+      'Computer Labs': '/college-images/SJDC/Computer Labs.jpeg',
+      'Science Laboratories': '/college-images/SJDC/Science Laboratories.jpeg',
+      'Central Library': '/college-images/SJDC/Central Library.webp',
+      'Seminar & Lecture Halls': "/college-images/SJDC/Seminar & Lecture Halls'.jpeg",
+      'Wi-Fi Campus': '/college-images/SJDC/Campus.webp',
+      'Sports & Cultural Spaces': '/college-images/SJDC/Sports & Cultural Spaces.webp'
+    },
     establishedYear: 2013,
     coordinates: { lat: 22.755, lng: 75.895 },
     address: 'Nipania Main Road, Near ISKCON Temple & Ahead of Advanced Academy School, Indore - 452010, Madhya Pradesh, India',
@@ -7019,7 +7150,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     rating: 4.2,
     googleRating: 4.2,
     totalReviews: 285,
-    image: '',
+    image: '/college-images/SAIT/SAIT.jpg',
+    campusPhoto: '/college-images/SAIT/SAIT.jpg',
     description: 'Sri Aurobindo Institute of Pharmacy (SAIP), established in 2009 at the SAIMS Campus along Indore-Ujjain Highway near MR-10 Crossing, is affiliated with RGPV Bhopal, approved by AICTE and PCI, and accredited by NAAC.',
     facilities: [
       'Attached Super-Specialty Hospital',
@@ -7031,6 +7163,16 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Cafeteria & Wi-Fi Campus',
       'Training & Placement Cell'
     ],
+    facilityImages: {
+      'Attached Super-Specialty Hospital': '/college-images/SAIT/SAIT.jpg',
+      'Pharmaceutical Laboratories': '/college-images/SAIT/SAIT-Engineering & Computing Labs.webp',
+      'Library': '/college-images/SAIT/SAIT-Central Library.webp',
+      'Innovation Centre for Drug Discovery': '/college-images/SAIT/SAIT-Engineering & Computing Labs.webp',
+      'Hostels': '/college-images/SAIT/SAIT.jpg',
+      'Transport': '/college-images/SAIT/SAIT-Cafeteria & Bus Network.webp',
+      'Cafeteria & Wi-Fi Campus': '/college-images/SAIT/SAIT-Wi-Fi Campus.webp',
+      'Training & Placement Cell': '/college-images/SAIT/SAIT-Seminar & Lecture Halls.webp'
+    },
     establishedYear: 2009,
     coordinates: { lat: 22.775, lng: 75.845 },
     selectionCriteria: 'DTE Madhya Pradesh counseling / qualifying exam merit',
@@ -7061,7 +7203,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     rating: 4.5,
     googleRating: 4.5,
     totalReviews: 368,
-    image: '',
+    image: '/college-images/AITR/AITR.webp',
+    campusPhoto: '/college-images/AITR/AITR.webp',
     description: 'Acropolis Institute of Pharmaceutical Education and Research (AIPER), established in 2008 under the Acropolis Group on Indore-Dewas Bypass Road at Manglia Square, is affiliated with RGPV Bhopal and approved by PCI and AICTE.',
     facilities: [
       'Departmental Laboratories',
@@ -7072,6 +7215,15 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Hostels & Transport',
       'Sports & Gym'
     ],
+    facilityImages: {
+      'Departmental Laboratories': '/college-images/AITR/AITR-Smart Classrooms.webp',
+      'Central Library': '/college-images/AITR/AITR-Library.webp',
+      'Smart Classrooms': '/college-images/AITR/AITR-Smart Classrooms.webp',
+      'Computer Lab & Internet': '/college-images/AITR/AITR-Seminar Halls.webp',
+      'Industry-Institute Partnership Cell': '/college-images/AITR/AITR-Auditorium.webp',
+      'Hostels & Transport': "/college-images/AITR/AITR-Bus Services'.webp",
+      'Sports & Gym': '/college-images/AITR/AITR-Sports Fields.webp'
+    },
     establishedYear: 2008,
     coordinates: { lat: 22.7915, lng: 75.908 },
     selectionCriteria: 'DTE / AFRC MP counseling norms and qualifying exam merit',
@@ -7105,7 +7257,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 0,
     rating: 0,
     totalReviews: 0,
-    image: '',
+    image: '/malwa_institute_campus.jpg',
+    campusPhoto: '/malwa_institute_campus.jpg',
     description: 'Modern Institute of Pharmaceutical Sciences (MIPS), established in 2007 at Gram Alwasa on Sanwer Road, Indore, operates under the Modern Group of Institutions, affiliated with RGPV Bhopal and approved by PCI and AICTE.',
     facilities: [
       'Pharmaceutical Laboratories',
@@ -7117,6 +7270,16 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Medical & Transport Facilities',
       'Training & Placement Cell'
     ],
+    facilityImages: {
+      'Pharmaceutical Laboratories': '/college-images/MGI/mgi-laboratories.webp',
+      'Central Library': '/college-images/MGI/mgi-library.webp',
+      'Pharma Incubation Center': '/college-images/MGI/mgi-Modern Classrooms.webp',
+      'Auditorium & Seminar Halls': '/college-images/MGI/mgi-Auditorium.webp',
+      'Computer Labs': '/college-images/MGI/mgi-Computer Labs.webp',
+      'Cafeteria': '/college-images/MGI/mgi-Cafeteria.webp',
+      'Medical & Transport Facilities': '/malwa_institute_campus.jpg',
+      'Training & Placement Cell': '/college-images/MGI/mgi-Auditorium.webp'
+    },
     establishedYear: 2007,
     coordinates: { lat: 22.775, lng: 75.845 },
     selectionCriteria: 'DTE / AFRC Madhya Pradesh counseling and merit norms',
