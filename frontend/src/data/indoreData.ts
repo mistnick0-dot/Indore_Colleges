@@ -3035,8 +3035,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     indoreRating: 4.7,
     totalReviews: 377,
     image: '/college-images/IET-DAVV/IET-DAVV.webp',
-    videoUrl: '/IET%20DAVV.mp4',
-    backgroundVideoUrl: '/IET%20DAVV.mp4',
+    expertReviewVideoUrl: 'https://youtu.be/3Yb6VNX_mOU',
     description: 'The Institute of Engineering and Technology (IET DAVV), established in 1996 on the Takshashila Campus along Khandwa Road, is the engineering teaching institute of Devi Ahilya Vishwavidyalaya (DAVV), Indore. It offers undergraduate, postgraduate, and doctoral programs across engineering, technology, applied mathematics, management, and design.',
     facilities: [
       'IET Central Library',
