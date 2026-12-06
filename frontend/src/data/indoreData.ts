@@ -7058,17 +7058,25 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 70000,
     rating: 0,
     totalReviews: 0,
-    image: '',
+    image: '/college-images/IIP/Indore Institute of Pharmacy.webp',
+    campusPhoto: '/college-images/IIP/Indore Institute of Pharmacy.webp',
     description: 'Indore Institute of Pharmacy (IIP), established in 2004 on Rau-Pithampur Road opposite IIM Indore, is affiliated with RGPV Bhopal, approved by AICTE and PCI, and accredited with NAAC Grade A. It offers D.Pharm, B.Pharm, M.Pharm, and Pharm.D programs.',
     facilities: [
       'Advanced Laboratories',
       'Central Library & E-Library',
       'Computer Lab',
       'Hostels',
-      'Transport',
       'Cafeteria & Sports',
       'Training & Placement Cell'
     ],
+    facilityImages: {
+      'Advanced Laboratories': '/college-images/IIP/Advanced Laboratories.webp',
+      'Central Library & E-Library': '/college-images/IIP/Central Library & E-Library.jpg',
+      'Computer Lab': '/college-images/IIP/Computer Lab.webp',
+      'Hostels': '/college-images/IIP/Hostels.webp',
+      'Cafeteria & Sports': '/college-images/IIP/Cafeteria & Sports.jpeg',
+      'Training & Placement Cell': '/college-images/IIP/Training & Placement Cell.jpeg'
+    },
     establishedYear: 2004,
     coordinates: { lat: 22.618, lng: 75.795 },
     approval: 'AICTE & PCI Approved; Affiliated to RGPV, Bhopal; NAAC Grade A',
@@ -7105,7 +7113,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     rating: 4.6,
     googleRating: 4.6,
     totalReviews: 269,
-    image: '',
+    image: '/college-images/SCPE/Smriti College of Pharmaceutical Education.webp',
+    campusPhoto: '/college-images/SCPE/Smriti College of Pharmaceutical Education.webp',
     description: 'Smriti College of Pharmaceutical Education (SCPE), established in 1999 under B. R. Nahata Smriti Sansthan at MR-11, Dewas Naka, Indore, is affiliated with RGPV Bhopal and approved by PCI and AICTE, with NBA-accredited undergraduate pharmacy programs.',
     facilities: [
       'Sophisticated Laboratories',
@@ -7117,6 +7126,16 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Sports & Recreation',
       'Cafeteria'
     ],
+    facilityImages: {
+      'Sophisticated Laboratories': '/college-images/SCPE/Sophisticated Laboratories.webp',
+      'Library': '/college-images/SCPE/Library.jpg',
+      'Computer & IT Center': '/college-images/SCPE/Computer & IT Center.avif',
+      'Auditorium & Seminar Halls': '/college-images/SCPE/Auditorium & Seminar Halls.webp',
+      'Training & Placement Cell': '/college-images/SCPE/Training & Placement Cell.webp',
+      'Medical Facilities': '/college-images/SCPE/Medical Facilities.webp',
+      'Sports & Recreation': '/college-images/SCPE/Sports & Recreation.webp',
+      'Cafeteria': '/college-images/SCPE/Cafeteria.webp'
+    },
     establishedYear: 1999,
     coordinates: { lat: 22.7196, lng: 75.8577 },
     selectionCriteria: 'DTE Madhya Pradesh counseling and qualifying exam merit',
@@ -7319,7 +7338,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 0,
     rating: 0,
     totalReviews: 0,
-    image: '',
+    image: '/college-images/SCMKVM/Shri Cloth Market Kanya Vanijya Mahavidyalaya.webp',
+    campusPhoto: '/college-images/SCMKVM/Shri Cloth Market Kanya Vanijya Mahavidyalaya.webp',
     description: "Shri Cloth Market Kanya Vanijya Mahavidyalaya (SCMKVM), established in 1983 near Bada Ganpati in Indore, is a women's institution affiliated with Devi Ahilya Vishwavidyalaya (DAVV), recognized by UGC, and accredited with NAAC Grade A.",
     facilities: [
       'Classrooms & Academic Halls',
@@ -7329,6 +7349,14 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Cultural Event Spaces',
       'Career & Placement Support Cell'
     ],
+    facilityImages: {
+      'Classrooms & Academic Halls': '/college-images/SCMKVM/Classrooms & Academic Halls.webp',
+      'Computer & IT Laboratories': '/college-images/SCMKVM/Computer & IT Laboratories.png',
+      'Library': '/college-images/SCMKVM/Library.webp',
+      'Sports Infrastructure': '/college-images/SCMKVM/Sports Infrastructure.webp',
+      'Cultural Event Spaces': '/college-images/SCMKVM/Cultural Event Spaces.jpeg',
+      'Career & Placement Support Cell': '/college-images/SCMKVM/Career & Placement Support Cell.jpeg'
+    },
     establishedYear: 1983,
     coordinates: { lat: 22.7196, lng: 75.8577 },
     selectionCriteria: 'Merit-based / Madhya Pradesh Higher Education counseling norms',
@@ -7359,7 +7387,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 41000,
     rating: 0,
     totalReviews: 0,
-    image: '',
+    image: '/college-images/SPIPS/St. Paul Institute of Professional Studies.jpg',
+    campusPhoto: '/college-images/SPIPS/St. Paul Institute of Professional Studies.jpg',
     description: 'St. Paul Institute of Professional Studies (SPIPS), established in 2010 at Lalaram Nagar, Indore, is an autonomous Christian minority institution affiliated with Devi Ahilya Vishwavidyalaya (DAVV) and accredited with NAAC Grade A.',
     facilities: [
       'Air-Conditioned Computer & Science Labs',
@@ -7369,6 +7398,14 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Wi-Fi Campus',
       'Cafeteria'
     ],
+    facilityImages: {
+      'Air-Conditioned Computer & Science Labs': '/college-images/SPIPS/Air-Conditioned Computer & Science Labs.png',
+      'Library': '/college-images/SPIPS/Library.png',
+      'Auditorium & Seminar Halls': '/college-images/SPIPS/Auditorium & Seminar Halls.png',
+      'Sports Playgrounds': '/college-images/SPIPS/Sports Playgrounds.jpg',
+      'Wi-Fi Campus': '/college-images/SPIPS/Wi-Fi Campus.webp',
+      'Cafeteria': '/college-images/SPIPS/Cafeteria.png'
+    },
     establishedYear: 2010,
     coordinates: { lat: 22.7196, lng: 75.8577 },
     selectionCriteria: 'Merit-based / Madhya Pradesh Higher Education counseling norms',
@@ -7416,16 +7453,23 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 45600,
     rating: 0,
     totalReviews: 0,
-    image: '',
+    image: '/college-images/MRSCPS/Maharaja Ranjit Singh College of Professional Sciences.webp',
+    campusPhoto: '/college-images/MRSCPS/Maharaja Ranjit Singh College of Professional Sciences.webp',
     description: 'Maharaja Ranjit Singh College of Professional Sciences (MRSC), established in 1994 on Khandwa Road near IET-DAVV, Indore, is accredited with NAAC Grade B++, approved by AICTE, recognized under UGC 2(f) & 12(B), and affiliated with DAVV Indore and RGPV Bhopal.',
     facilities: [
       'Library (30,000+ books)',
       'Computer Labs',
       'Science & Biotechnology Labs',
-      'On-Campus Hostel',
       'Auditorium & Seminar Halls',
       'Sports & Recreation'
     ],
+    facilityImages: {
+      'Library (30,000+ books)': '/college-images/MRSCPS/Library.jpg',
+      'Computer Labs': '/college-images/MRSCPS/Computer Labs.jpeg',
+      'Science & Biotechnology Labs': '/college-images/MRSCPS/Science & Biotechnology Labs.webp',
+      'Auditorium & Seminar Halls': '/college-images/MRSCPS/Auditorium & Seminar Halls.jpg',
+      'Sports & Recreation': '/college-images/MRSCPS/Sports & Recreation.jpg'
+    },
     establishedYear: 1994,
     coordinates: { lat: 22.681, lng: 75.879 },
     selectionCriteria: 'MP DTE counseling (MBA/MCA) and qualifying exam merit',
@@ -7464,7 +7508,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 40000,
     rating: 0,
     totalReviews: 0,
-    image: '',
+    image: '/college-images/Indore Mahavidyalaya/Indore Mahavidyalaya.webp',
+    campusPhoto: '/college-images/Indore Mahavidyalaya/Indore Mahavidyalaya.webp',
     description: 'Indore Mahavidyalaya, established in 1996 at Jambudi Hapsi opposite Pitra Parvat near Indore Airport, offers undergraduate, postgraduate, and diploma programs across computer applications, management, commerce, pharmacy, and law.',
     facilities: [
       'Smart Classrooms',
@@ -7472,10 +7517,18 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Pharmaceutical Labs',
       'Computer & IT Labs',
       'Wi-Fi Campus',
-      'Moot Court Hall',
       'Placement & Internship Cell',
       'Cafeteria & Transport'
     ],
+    facilityImages: {
+      'Smart Classrooms': '/college-images/Indore Mahavidyalaya/Smart Classrooms.webp',
+      'Library': '/college-images/Indore Mahavidyalaya/Library.webp',
+      'Pharmaceutical Labs': '/college-images/Indore Mahavidyalaya/Pharmaceutical Labs.webp',
+      'Computer & IT Labs': '/college-images/Indore Mahavidyalaya/Computer & IT Labs.webp',
+      'Wi-Fi Campus': '/college-images/Indore Mahavidyalaya/Wi-Fi Campus.webp',
+      'Placement & Internship Cell': '/college-images/Indore Mahavidyalaya/Placement & Internship Cell.webp',
+      'Cafeteria & Transport': '/college-images/Indore Mahavidyalaya/Cafeteria & Transport.webp'
+    },
     establishedYear: 1996,
     coordinates: { lat: 22.721, lng: 75.801 },
     selectionCriteria: 'MP Counselling and qualifying exam merit',
@@ -7509,7 +7562,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     feePerAnnum: 35000,
     rating: 0,
     totalReviews: 0,
-    image: '',
+    image: '/college-images/Arihant College/Arihant College.webp',
+    campusPhoto: '/college-images/Arihant College/Arihant College.webp',
     description: 'Arihant College, established in 2006 on Khandwa Road, Indore, is affiliated with Devi Ahilya Vishwavidyalaya (DAVV), accredited with NAAC Grade B, and approved by AICTE and NCTE.',
     facilities: [
       'Computer Labs',
@@ -7518,6 +7572,13 @@ export const INDORE_INSTITUTES: Institute[] = [
       'Incubation & Placement Cell',
       'Smart Classrooms & Seminar Halls'
     ],
+    facilityImages: {
+      'Computer Labs': '/college-images/Arihant College/Computer Labs.webp',
+      'Library': '/college-images/Arihant College/Library.webp',
+      'Sports & Indoor Games': '/college-images/Arihant College/Sports & Indoor Games.webp',
+      'Incubation & Placement Cell': '/college-images/Arihant College/Incubation & Placement Cell.jpg',
+      'Smart Classrooms & Seminar Halls': '/college-images/Arihant College/Smart Classrooms & Seminar Halls.webp'
+    },
     establishedYear: 2006,
     coordinates: { lat: 22.68, lng: 75.88 },
     selectionCriteria: 'Merit-based / MP Higher Education and DTE counseling norms',
