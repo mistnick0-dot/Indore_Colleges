@@ -24,7 +24,7 @@ import UsefulInformationPage from './components/UsefulInformationPage';
 import CollegePartnerRegistration from './components/CollegePartnerRegistration';
 import AdminPortal from './components/AdminPortal';
 import { Institute, UserProfile } from './types';
-import { Search, MapPin, Award, PhoneCall, Check, X, ChevronRight, ChevronLeft, Sparkles } from 'lucide-react';
+import { Search, MapPin, Award, PhoneCall, Check, X, ChevronRight, ChevronLeft, Sparkles, Plus, Minus } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
 import { INDORE_INSTITUTES, INDORE_LOCALITY_GROUPS } from './data/indoreData';
 import { preserveRepositoryInstituteImages } from './utils/instituteImages';
@@ -687,6 +687,7 @@ function ExploreRoute({
 }: any) {
   const { streamParam, localitySlug } = useParams<{ streamParam?: string; localitySlug?: string }>();
   const selectedStream = streamParam || null;
+
   const selectedLocality = localitySlug
     ? INDORE_LOCALITY_GROUPS.find(group =>
       group.name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') === localitySlug
@@ -872,54 +873,46 @@ function ExploreRoute({
                   </nav>
                 )}
 
-                <div className="bg-white p-6 rounded-2xl border border-gray-200/60 shadow-xs space-y-4">
-                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
-                    <div className="flex items-center space-x-4">
-                      <button
-                        id="btn-back-to-streams"
-                        onClick={() => setSelectedStream(null)}
-                        className="p-2.5 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-xl text-gray-700 transition flex items-center justify-center cursor-pointer"
-                        title="Back to Streams"
-                      >
-                        <ChevronLeft className="h-5 w-5 stroke-[2.5]" />
-                      </button>
-                      <div>
-                        <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-widest text-red-600 bg-red-50 px-2 py-0.5 rounded-md">
-                          <Sparkles className="h-3 w-3 animate-pulse text-amber-500" />
-                          Stream Spotlight
-                        </span>
-                        <h1 className="text-xl sm:text-2xl font-black text-gray-900 mt-1 flex items-center gap-2">
-                          {selectedStream === 'engineering'
-                            ? 'Best Engineering & B.Tech Colleges in Indore'
-                            : `Top 10 ${STREAM_DISPLAY_NAMES[selectedStream] || selectedStream} Colleges in Indore`}
-                        </h1>
-                      </div>
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-2xl border border-gray-200/60 shadow-xs">
+                  <div className="flex items-center space-x-4">
+                    <button
+                      id="btn-back-to-streams"
+                      onClick={() => setSelectedStream(null)}
+                      className="p-2.5 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-xl text-gray-700 transition flex items-center justify-center cursor-pointer"
+                      title="Back to Streams"
+                    >
+                      <ChevronLeft className="h-5 w-5 stroke-[2.5]" />
+                    </button>
+                    <div>
+                      <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-widest text-red-600 bg-red-50 px-2 py-0.5 rounded-md">
+                        <Sparkles className="h-3 w-3 animate-pulse text-amber-500" />
+                        Stream Spotlight
+                      </span>
+                      <h1 className="text-xl sm:text-2xl font-black text-gray-900 mt-1 flex items-center gap-2">
+                        {selectedStream === 'engineering'
+                          ? 'Best Engineering & B.Tech Colleges in Indore'
+                          : `Top 10 ${STREAM_DISPLAY_NAMES[selectedStream] || selectedStream} Colleges in Indore`}
+                      </h1>
                     </div>
-                    {selectedStream === 'engineering' ? (
-                      <Link
-                        id="link-all-streams"
-                        to="/explore"
-                        className="text-xs font-extrabold text-red-600 hover:text-red-500 transition flex items-center gap-1.5 bg-red-50/50 hover:bg-red-50 px-3.5 py-2 rounded-xl self-start sm:self-auto"
-                      >
-                        Explore Other Streams
-                        <ChevronRight className="h-4 w-4" />
-                      </Link>
-                    ) : (
-                      <button
-                        id="link-all-streams"
-                        onClick={() => setSelectedStream(null)}
-                        className="text-xs font-extrabold text-red-600 hover:text-red-500 transition flex items-center gap-1.5 cursor-pointer bg-red-50/50 hover:bg-red-50 px-3.5 py-2 rounded-xl"
-                      >
-                        Explore Other Streams
-                        <ChevronRight className="h-4 w-4" />
-                      </button>
-                    )}
                   </div>
-
-                  {selectedStream === 'engineering' && (
-                    <p className="text-xs sm:text-sm leading-relaxed text-gray-600 border-t border-gray-100 pt-4">
-                      Explore our featured directory of 10 Engineering and B.Tech colleges in Indore, spanning AICTE-approved institutes affiliated with Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV) and recognized private universities across Rau, Bypass Road, Sanwer Road, Super Corridor, Khandwa Road, Limbodi, Ralamandal, and Vijay Nagar. Whether you are evaluating options for the best B.Tech college in Indore or comparing private engineering campuses side by side, each college profile details annual B.Tech fees, computer science and core engineering specializations, university affiliations, NAAC or NBA accreditations, and admission pathways including JEE Main, MP DTE counselling, Class 12 PCM merit, and university entrance tracks, alongside reported placement packages to support informed shortlisting.
-                    </p>
+                  {selectedStream === 'engineering' ? (
+                    <Link
+                      id="link-all-streams"
+                      to="/explore"
+                      className="text-xs font-extrabold text-red-600 hover:text-red-500 transition flex items-center gap-1.5 bg-red-50/50 hover:bg-red-50 px-3.5 py-2 rounded-xl self-start sm:self-auto"
+                    >
+                      Explore Other Streams
+                      <ChevronRight className="h-4 w-4" />
+                    </Link>
+                  ) : (
+                    <button
+                      id="link-all-streams"
+                      onClick={() => setSelectedStream(null)}
+                      className="text-xs font-extrabold text-red-600 hover:text-red-500 transition flex items-center gap-1.5 cursor-pointer bg-red-50/50 hover:bg-red-50 px-3.5 py-2 rounded-xl"
+                    >
+                      Explore Other Streams
+                      <ChevronRight className="h-4 w-4" />
+                    </button>
                   )}
                 </div>
 
@@ -999,101 +992,174 @@ function ExploreRoute({
 
                 {selectedStream === 'engineering' && (
                   <section
+                    id="engineering-information-guide"
                     aria-labelledby="engineering-guide-heading"
-                    className="max-w-4xl mx-auto w-full rounded-2xl border border-gray-200/70 bg-white p-5 sm:p-6 shadow-xs space-y-5"
+                    className="max-w-4xl mx-auto w-full rounded-2xl border border-gray-200/70 bg-white p-5 sm:p-6 shadow-xs space-y-4"
                   >
                     <h2
                       id="engineering-guide-heading"
                       className="text-base sm:text-lg font-extrabold text-gray-900"
                     >
-                      About Engineering &amp; B.Tech Colleges in Indore
+                      Engineering Colleges in Indore – Information Guide
                     </h2>
 
-                    <div className="space-y-4 text-xs sm:text-sm leading-relaxed text-gray-600">
-                      <div className="space-y-1.5">
-                        <h3 className="text-sm sm:text-base font-bold text-gray-900">
-                          Campus Corridors &amp; B.Tech Specializations
-                        </h3>
-                        <p>
-                          Explore the Top 10 featured engineering and B.Tech colleges in Indore across campuses located along Rau, Bypass Road, Ralamandal, Limbodi, Sanwer Road, Super Corridor, Khandwa Road, and Vijay Nagar. Across these 10 directory profiles, listed B.Tech programmes cover Computer Science and Engineering, Information Technology / Computer Science and Information Technology, Artificial Intelligence and Machine Learning, Data Science, Cyber Security and Internet of Things, Robotics and Automation, Electronics and Communication Engineering, Electrical Engineering, Mechanical Engineering, and Civil Engineering, alongside postgraduate engineering options on select campuses. Branch offerings differ by institute, and no single campus should be assumed to offer every listed specialization.
-                        </p>
-                      </div>
+                    <div className="divide-y divide-gray-200 overflow-hidden rounded-xl border border-gray-200/80 bg-white">
+                      <details className="engineering-faq-item group">
+                        <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 sm:px-5 sm:py-4 text-left transition-colors hover:bg-orange-50/40 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-orange-500 [&::-webkit-details-marker]:hidden">
+                          <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-open:text-orange-600 transition-colors">
+                            How can students explore engineering and B.Tech colleges in Indore?
+                          </h3>
+                          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-orange-600 transition-colors group-hover:border-orange-500 group-hover:bg-orange-500 group-hover:text-white">
+                            <Plus className="h-4 w-4 group-open:hidden" aria-hidden="true" />
+                            <Minus className="hidden h-4 w-4 group-open:block" aria-hidden="true" />
+                          </span>
+                        </summary>
+                        <div className="engineering-faq-answer border-t border-gray-100 px-4 pb-4 pt-3 sm:px-5 text-xs sm:text-sm leading-relaxed text-gray-600">
+                          <p>
+                            Explore our featured directory of 10 Engineering and B.Tech colleges in Indore, spanning AICTE-approved institutes affiliated with Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV) and recognized private universities across Rau, Bypass Road, Sanwer Road, Super Corridor, Khandwa Road, Limbodi, Ralamandal, and Vijay Nagar. Whether you are evaluating options for the best B.Tech college in Indore or comparing private engineering campuses side by side, each college profile details annual B.Tech fees, computer science and core engineering specializations, university affiliations, NAAC or NBA accreditations, and admission pathways to support informed shortlisting.
+                          </p>
+                        </div>
+                      </details>
 
-                      <div className="space-y-1.5">
-                        <h3 className="text-sm sm:text-base font-bold text-gray-900">
-                          B.Tech Admission Pathways &amp; Eligibility in Indore
-                        </h3>
-                        <p>
-                          Directory profiles reference multiple admission routes across these institutions, including JEE Main and MP DTE counselling for RGPV-affiliated engineering colleges, Class 12 PCM merit where listed, GATE for certain postgraduate engineering programmes, and university-level tracks such as MU-SAT at Medi-Caps University or SUAS Entrance (SEET) and CUET UG alongside JEE Main at Symbiosis University of Applied Sciences. Eligibility criteria, minimum qualifying marks, applicable entrance tests, and admission schedules vary by institution and programme, so students should confirm each college&apos;s latest official admission notification before applying.
-                        </p>
-                      </div>
+                      <details className="engineering-faq-item group">
+                        <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 sm:px-5 sm:py-4 text-left transition-colors hover:bg-orange-50/40 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-orange-500 [&::-webkit-details-marker]:hidden">
+                          <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-open:text-orange-600 transition-colors">
+                            Which engineering specializations are available across Indore colleges?
+                          </h3>
+                          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-orange-600 transition-colors group-hover:border-orange-500 group-hover:bg-orange-500 group-hover:text-white">
+                            <Plus className="h-4 w-4 group-open:hidden" aria-hidden="true" />
+                            <Minus className="hidden h-4 w-4 group-open:block" aria-hidden="true" />
+                          </span>
+                        </summary>
+                        <div className="engineering-faq-answer border-t border-gray-100 px-4 pb-4 pt-3 sm:px-5 space-y-2.5 text-xs sm:text-sm leading-relaxed text-gray-600">
+                          <p>
+                            Across these 10 directory profiles, listed B.Tech programmes cover Computer Science and Engineering, Information Technology / Computer Science and Information Technology, Artificial Intelligence and Machine Learning, Data Science, Cyber Security and Internet of Things, Robotics and Automation, Electronics and Communication Engineering, Electrical Engineering, Mechanical Engineering, and Civil Engineering, alongside postgraduate engineering options on select campuses. Branch offerings differ by institute, and no single campus should be assumed to offer every listed specialization.
+                          </p>
+                          <p>
+                            Read more about{' '}
+                            <Link
+                              to="/useful-information#about-engineering-branch-trends"
+                              className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                            >
+                              Engineering Branch Trends
+                            </Link>{' '}
+                            and{' '}
+                            <Link
+                              to="/useful-information#best-engineering-branch"
+                              className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                            >
+                              Explore Engineering Branch Options
+                            </Link>
+                            .
+                          </p>
+                        </div>
+                      </details>
 
-                      <div className="space-y-1.5">
-                        <h3 className="text-sm sm:text-base font-bold text-gray-900">
-                          Directory Scope &amp; Verification Note
-                        </h3>
-                        <p>
-                          Listed specializations, annual tuition fees, approvals, and programme details reflect information recorded in our verified directory profiles and do not guarantee current-year admission availability; current-year branch availability, seat intake, and reporting details should always be confirmed directly with the respective institution.
-                        </p>
-                      </div>
+                      <details className="engineering-faq-item group">
+                        <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 sm:px-5 sm:py-4 text-left transition-colors hover:bg-orange-50/40 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-orange-500 [&::-webkit-details-marker]:hidden">
+                          <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-open:text-orange-600 transition-colors">
+                            What are the B.Tech admission pathways and eligibility criteria?
+                          </h3>
+                          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-orange-600 transition-colors group-hover:border-orange-500 group-hover:bg-orange-500 group-hover:text-white">
+                            <Plus className="h-4 w-4 group-open:hidden" aria-hidden="true" />
+                            <Minus className="hidden h-4 w-4 group-open:block" aria-hidden="true" />
+                          </span>
+                        </summary>
+                        <div className="engineering-faq-answer border-t border-gray-100 px-4 pb-4 pt-3 sm:px-5 text-xs sm:text-sm leading-relaxed text-gray-600">
+                          <p>
+                            Directory profiles reference multiple admission routes across these institutions, including JEE Main and MP DTE counselling for RGPV-affiliated engineering colleges, Class 12 PCM merit where listed, GATE for certain postgraduate engineering programmes, and university-level tracks such as MU-SAT at Medi-Caps University or SUAS Entrance (SEET) and CUET UG alongside JEE Main at Symbiosis University of Applied Sciences. Eligibility criteria, minimum qualifying marks, applicable entrance tests, and admission schedules vary by institution and programme, so students should confirm each college&apos;s latest official admission notification before applying.
+                          </p>
+                        </div>
+                      </details>
 
-                      <div className="space-y-1.5 border-t border-gray-100 pt-4">
-                        <h3 className="text-sm sm:text-base font-bold text-gray-900">
-                          Related Engineering Guides &amp; Indore Campus Localities
-                        </h3>
-                        <p>
-                          Read more about{' '}
-                          <Link
-                            to="/useful-information#about-engineering-branch-trends"
-                            className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
-                          >
-                            Engineering Branch Trends
-                          </Link>
-                          ,{' '}
-                          <Link
-                            to="/useful-information#best-engineering-branch"
-                            className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
-                          >
-                            Explore Engineering Branch Options
-                          </Link>
-                          , or browse{' '}
-                          <Link
-                            to="/reviews/technical-college"
-                            className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
-                          >
-                            Engineering College Reviews
-                          </Link>
-                          . You can also explore campuses by corridor, including{' '}
-                          <Link
-                            to="/locality/bypass-road"
-                            className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
-                          >
-                            Colleges on Bypass Road
-                          </Link>
-                          ,{' '}
-                          <Link
-                            to="/locality/sanwer-ujjain-road"
-                            className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
-                          >
-                            Colleges on Sanwer and Ujjain Road
-                          </Link>
-                          ,{' '}
-                          <Link
-                            to="/locality/khandwa-road"
-                            className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
-                          >
-                            Colleges on Khandwa Road
-                          </Link>
-                          , and{' '}
-                          <Link
-                            to="/locality/indore-city"
-                            className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
-                          >
-                            Colleges in Indore City
-                          </Link>
-                          .
-                        </p>
-                      </div>
+                      <details className="engineering-faq-item group">
+                        <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 sm:px-5 sm:py-4 text-left transition-colors hover:bg-orange-50/40 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-orange-500 [&::-webkit-details-marker]:hidden">
+                          <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-open:text-orange-600 transition-colors">
+                            Which areas of Indore have engineering college campuses?
+                          </h3>
+                          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-orange-600 transition-colors group-hover:border-orange-500 group-hover:bg-orange-500 group-hover:text-white">
+                            <Plus className="h-4 w-4 group-open:hidden" aria-hidden="true" />
+                            <Minus className="hidden h-4 w-4 group-open:block" aria-hidden="true" />
+                          </span>
+                        </summary>
+                        <div className="engineering-faq-answer border-t border-gray-100 px-4 pb-4 pt-3 sm:px-5 space-y-2.5 text-xs sm:text-sm leading-relaxed text-gray-600">
+                          <p>
+                            Featured engineering and B.Tech colleges in Indore span campus corridors across Rau, Bypass Road, Ralamandal, Limbodi, Sanwer Road, Super Corridor, Khandwa Road, and Vijay Nagar.
+                          </p>
+                          <p>
+                            Explore campuses by corridor, including{' '}
+                            <Link
+                              to="/locality/bypass-road"
+                              className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                            >
+                              Colleges on Bypass Road
+                            </Link>
+                            ,{' '}
+                            <Link
+                              to="/locality/sanwer-ujjain-road"
+                              className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                            >
+                              Colleges on Sanwer and Ujjain Road
+                            </Link>
+                            ,{' '}
+                            <Link
+                              to="/locality/khandwa-road"
+                              className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                            >
+                              Colleges on Khandwa Road
+                            </Link>
+                            , and{' '}
+                            <Link
+                              to="/locality/indore-city"
+                              className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                            >
+                              Colleges in Indore City
+                            </Link>
+                            .
+                          </p>
+                        </div>
+                      </details>
+
+                      <details className="engineering-faq-item group">
+                        <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 sm:px-5 sm:py-4 text-left transition-colors hover:bg-orange-50/40 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-orange-500 [&::-webkit-details-marker]:hidden">
+                          <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-open:text-orange-600 transition-colors">
+                            What placement and accreditation information is available?
+                          </h3>
+                          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-orange-600 transition-colors group-hover:border-orange-500 group-hover:bg-orange-500 group-hover:text-white">
+                            <Plus className="h-4 w-4 group-open:hidden" aria-hidden="true" />
+                            <Minus className="hidden h-4 w-4 group-open:block" aria-hidden="true" />
+                          </span>
+                        </summary>
+                        <div className="engineering-faq-answer border-t border-gray-100 px-4 pb-4 pt-3 sm:px-5 space-y-2.5 text-xs sm:text-sm leading-relaxed text-gray-600">
+                          <p>
+                            Each featured engineering college profile details AICTE approvals, Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV) affiliation or recognized private university status, NAAC or NBA accreditations where recorded, annual B.Tech fees, and reported placement package highlights. You can also browse{' '}
+                            <Link
+                              to="/reviews/technical-college"
+                              className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                            >
+                              Engineering College Reviews
+                            </Link>
+                            .
+                          </p>
+                        </div>
+                      </details>
+
+                      <details className="engineering-faq-item group">
+                        <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 sm:px-5 sm:py-4 text-left transition-colors hover:bg-orange-50/40 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-orange-500 [&::-webkit-details-marker]:hidden">
+                          <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-open:text-orange-600 transition-colors">
+                            What should students verify before choosing an engineering college?
+                          </h3>
+                          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-orange-600 transition-colors group-hover:border-orange-500 group-hover:bg-orange-500 group-hover:text-white">
+                            <Plus className="h-4 w-4 group-open:hidden" aria-hidden="true" />
+                            <Minus className="hidden h-4 w-4 group-open:block" aria-hidden="true" />
+                          </span>
+                        </summary>
+                        <div className="engineering-faq-answer border-t border-gray-100 px-4 pb-4 pt-3 sm:px-5 text-xs sm:text-sm leading-relaxed text-gray-600">
+                          <p>
+                            Listed specializations, annual tuition fees, approvals, and programme details reflect information recorded in our verified directory profiles and do not guarantee current-year admission availability; current-year branch availability, seat intake, eligibility criteria, admission schedules, and reporting details should always be confirmed directly with the respective institution before applying.
+                          </p>
+                        </div>
+                      </details>
                     </div>
                   </section>
                 )}

@@ -31,3 +31,18 @@
   --color-rose-900: rgba(154, 52, 18, 1);
   --color-rose-950: rgba(124, 45, 18, 1);
 }
+
+@keyframes engineeringFaqReveal {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+details.engineering-faq-item[open] > .engineering-faq-answer {
+  animation: engineeringFaqReveal 0.22s ease-out;
+}
