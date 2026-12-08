@@ -2048,6 +2048,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     rating: 4.4,
     totalReviews: 484,
     image: '/college-images/Medi-Caps University/MEDI-CAPS.webp',
+    expertReviewVideoUrl: 'https://youtu.be/9G_tDBk-0iw',
     description: 'Medi-Caps University, established in 2000, is a highly popular state-of-the-art private university. Consistently ranked 1st in Madhya Pradesh for placements by the Times Engineering Survey, it features excellent infrastructure, a 94% placement rate, a robust career cell, and extensive sports facilities on a sprawling campus near Rau.',
     facilities: ['High Speed Computer Labs', 'State of art Workshops', 'Basketball Stadium', 'Modern Gym', 'Central Library (e-Resources)', 'Separate Girls/Boys Hostels', 'Hygienic Canteens', 'Research Centers'],
     facilityImages: {
