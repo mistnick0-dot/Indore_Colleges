@@ -255,11 +255,11 @@ test('all built-in, base, and recognized locality routes are generated and rende
   const localityRoutes = getStaticLocalityRoutes();
   const editorialRoutes = getStaticEditorialRoutes();
 
-  assert.equal(collegeRoutes.length, 62);
+  assert.equal(collegeRoutes.length, builtInColleges.length);
   assert.deepEqual(new Set(collegeRoutes), new Set(builtInColleges.map(institute => `/college/${institute.id}`)));
   assert.equal(localityRoutes.length, INDORE_LOCALITY_GROUPS.length);
   assert.equal(editorialRoutes.length, 48);
-  assert.equal(baseRoutes.length, 18);
+  assert.equal(baseRoutes.length, 11 + categorySlugs.length);
 
   for (const route of [...baseRoutes, ...collegeRoutes, ...localityRoutes, ...editorialRoutes]) {
     assert.ok(renderPage(route).seo, `Expected SEO for ${route}`);
@@ -304,8 +304,8 @@ test('prerendered locality and editorial pages have unique route-specific SEO me
 test('all generated college and category pages retain their route-specific SEO metadata', async () => {
   const collegeRoutes = getStaticCollegeRoutes();
   const categoryRoutes = categorySlugs.map(slug => `/explore/${slug}`);
-  assert.equal(collegeRoutes.length, 62);
-  assert.equal(categoryRoutes.length, 7);
+  assert.equal(collegeRoutes.length, builtInColleges.length);
+  assert.equal(categoryRoutes.length, categorySlugs.length);
 
   for (const route of [...collegeRoutes, ...categoryRoutes]) {
     const metadata = await assertGeneratedSeo(route);
@@ -459,7 +459,7 @@ test('homepage H1 is visible before hydration and JSON-LD entity references are 
   const html = await readPrerenderedHtml('/');
   const heading = html.match(/<h1\b([^>]*)>([\s\S]*?)<\/h1>/i);
   assert.ok(heading, 'Homepage H1 must be present in generated HTML');
-  assert.match(heading[2], /Find the best colleges in Indore/);
+  assert.match(heading[2], /Find the best colleges of Indore/);
   assert.doesNotMatch(heading[1], /opacity\s*:\s*0(?:[;\s]|$)/i);
 
   const schemaScripts = [...html.matchAll(/<script[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
@@ -496,8 +496,8 @@ test('image hints use known logo dimensions and lazy-load only below-fold media'
   const reviews = await readFile(path.join(root, 'frontend', 'src', 'components', 'ReviewsHierarchyTable.tsx'), 'utf8');
   assert.match(reviews, /src=\{video\.thumbnail\}[\s\S]{0,100}loading="lazy"/);
   const collegeDetail = await readFile(path.join(root, 'frontend', 'src', 'components', 'CollegeDetailPage.tsx'), 'utf8');
-  assert.match(collegeDetail, /src=\{institute\.image\}[\s\S]{0,100}alt=\{institute\.name\}/);
-  assert.doesNotMatch(collegeDetail, /src=\{institute\.image\}[\s\S]{0,100}loading="lazy"/);
+  assert.match(collegeDetail, /src=\{heroImage\}[\s\S]{0,100}alt=\{institute\.name\}/);
+  assert.doesNotMatch(collegeDetail, /src=\{heroImage\}[\s\S]{0,100}loading="lazy"/);
 });
 
 test('prerendered locality and editorial navigation uses valid crawlable links', async () => {
@@ -638,14 +638,15 @@ test('production HTTP server serves all generated routes and returns genuine 404
     assert.equal(parsedUrl.pathname + parsedUrl.search + parsedUrl.hash, parsedUrl.pathname);
     return parsedUrl.pathname;
   });
-  assert.equal(sitemapPaths.length, 137);
+  const expectedPublicMiscRoutes = ['/explore', '/blogs', '/about', '/careers', '/contact', '/useful-information'];
+  assert.equal(sitemapPaths.length, expectedPublicMiscRoutes.length + categorySlugs.length + builtInColleges.length + INDORE_LOCALITY_GROUPS.length + editorialRoutes.length + 2);
   assert.equal(sitemapPaths.filter(route => route === '/').length, 1);
-  assert.equal(sitemapPaths.filter(route => /^\/explore\/[^/]+$/.test(route)).length, 12);
-  assert.equal(sitemapPaths.filter(route => route.startsWith('/college/')).length, 62);
+  assert.equal(sitemapPaths.filter(route => /^\/explore\/[^/]+$/.test(route)).length, categorySlugs.length);
+  assert.equal(sitemapPaths.filter(route => route.startsWith('/college/')).length, builtInColleges.length);
   assert.equal(sitemapPaths.filter(route => route.startsWith('/locality/')).length, INDORE_LOCALITY_GROUPS.length);
-  assert.equal(sitemapPaths.filter(route => /^\/(reviews|blogs)\//.test(route)).length, 48);
+  assert.equal(sitemapPaths.filter(route => /^\/(reviews|blogs)\//.test(route)).length, editorialRoutes.length);
   assert.equal(sitemapPaths.filter(route => route === '/reviews').length, 1);
-  assert.equal(sitemapPaths.filter(route => ['/explore', '/blogs', '/about', '/careers', '/contact'].includes(route)).length, 5);
+  assert.equal(sitemapPaths.filter(route => expectedPublicMiscRoutes.includes(route)).length, expectedPublicMiscRoutes.length);
   const expectedSitemapPaths = getSitemapPaths(
     collegeRoutes,
     [],
@@ -663,11 +664,7 @@ test('production HTTP server serves all generated routes and returns genuine 404
     ...editorialRoutes,
     '/',
     '/reviews',
-    '/explore',
-    '/blogs',
-    '/about',
-    '/careers',
-    '/contact',
+    ...expectedPublicMiscRoutes,
   ]) {
     assert.ok(sitemapPaths.includes(route), `Expected sitemap route ${route}`);
   }

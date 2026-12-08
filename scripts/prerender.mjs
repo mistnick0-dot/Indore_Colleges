@@ -79,10 +79,11 @@ function applySeo(template, seo) {
   return html;
 }
 
-function applyJsonLd(template, jsonLd) {
+function applyJsonLd(template, jsonLd, jsonLdId = 'college-profile-seo-jsonld') {
   if (!jsonLd) return template;
 
-  const script = `<script id="college-profile-seo-jsonld" type="application/ld+json">${jsonLd}</script>`;
+  const id = escapeAttribute(jsonLdId || 'college-profile-seo-jsonld');
+  const script = `<script id="${id}" type="application/ld+json">${jsonLd}</script>`;
   return template.replace('</head>', `${script}</head>`);
 }
 
@@ -108,10 +109,10 @@ const editorialRoutes = renderer.getStaticEditorialRoutes();
 const routes = [...baseRoutes, ...collegeRoutes, ...localityRoutes, ...editorialRoutes];
 
 for (const route of routes) {
-  const {appHtml, seo, jsonLd} = renderer.renderPage(route);
+  const {appHtml, seo, jsonLd, jsonLdId} = renderer.renderPage(route);
   const hydrationHtml = appHtml.replace(/<link rel="preload"[^>]*\/>/gi, '');
   const htmlWithApp = template.replace('<div id="root"></div>', `<div id="root">${hydrationHtml}</div>`);
-  const html = applyJsonLd(applySeo(htmlWithApp, seo), jsonLd);
+  const html = applyJsonLd(applySeo(htmlWithApp, seo), jsonLd, jsonLdId);
   const outputPath = routeOutputPath(route);
   await mkdir(path.dirname(outputPath), {recursive: true});
   await writeFile(outputPath, html, 'utf8');

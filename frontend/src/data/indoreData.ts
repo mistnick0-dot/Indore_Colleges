@@ -32,7 +32,9 @@ export const INDORE_INSTITUTES: Institute[] = [
     address: 'P.O. Palia, Hatod Road, Limbodagari, Behind Aurobindo Hospital, Limboda, Indore - 453111, Madhya Pradesh, India',
     nearestAirport: 'Devi Ahilya Bai Holkar Airport (8 km)',
     approval: 'AICTE Approved, Affiliated to Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV)',
-    selectionCriteria: 'Entrance-based and merit-based admission across engineering, management, pharmacy, and undergraduate programs as per AICTE, RGPV, DAVV, and state counseling norms.',
+    affiliations: ['RGPV'],
+    regulatoryApprovals: ['AICTE'],
+    selectionCriteria: '10+2 (or equivalent) with Physics, Chemistry, and Mathematics (PCM) from a recognized board. B.Tech admissions via DTE MP counseling (JEE Main) and institutional/management merit norms.',
     updates: [
       'Malwa Group of Institutes (MIST, MISM & MIPS) offers UG, PG, Diploma, and Pharmacy programs alongside integrated vocational/skill courses.',
       'Featured campus placement highlights on mgiindore.com include offers up to 15.2 LPA–15.5 LPA across recruiters such as Ellucian US, Thoughtworks, and Jaro Education.'
@@ -123,6 +125,7 @@ export const INDORE_INSTITUTES: Institute[] = [
         'Ellucian US',
         'Thoughtworks',
         'Jaro Education',
+        'Rinex',
         'Wipro',
         'Collabera',
         'Impetus',
@@ -817,6 +820,9 @@ export const INDORE_INSTITUTES: Institute[] = [
     address: 'Acropolis Institute Bypass Road, Manglia Square, Manglia, Indore - 453771, Madhya Pradesh, India',
     nearestAirport: 'Devi Ahilya Bai Holkar Airport (approx 15 km)',
     approval: 'AICTE Approved, Affiliated to RGPV, NBA Accredited (for CSE, ME, ECE)',
+    affiliations: ['RGPV'],
+    regulatoryApprovals: ['AICTE'],
+    accreditations: ['NBA (CSE, ME, ECE)'],
     selectionCriteria: 'Entrance-based. B.E./B.Tech admissions via JEE Main score and MP DTE Counseling. MBA admissions via CMAT / MP DTE counseling. M.Tech via GATE / DTE counseling.',
     updates: [
       '2026 published total tuition estimates list B.Tech at ~₹3.04 Lakhs (~₹76,000/year), MBA at ~₹1.59 Lakhs total, and MCA at ~₹1.18 Lakhs total.',
@@ -876,11 +882,31 @@ export const INDORE_INSTITUTES: Institute[] = [
       highest: 'INR 12.00 LPA',
       average: 'INR 4.50 LPA',
       lowest: 'INR 3.00 LPA',
+      placementRate: '80% - 85%',
       recruiters: [
         'TCS',
+        'Infosys',
         'Capgemini',
         'Cognizant',
         'Wipro',
+        'Deloitte',
+        'HashedIn',
+        'Federal Bank',
+        'Mastek',
+        'eInfochips',
+        'DigiValet',
+        'Celebal Technologies',
+        'Successive Digital',
+        'Systango',
+        'General Motors',
+        'Digicomm Semiconductor',
+        'Force Motors',
+        'Tata Hitachi',
+        'MEIL',
+        'Jash Engineering',
+        'Daikin',
+        'Renault Nissan Technology',
+        'Addverb',
         'Persistent Systems',
         'Impetus',
         'Accolite',
@@ -952,8 +978,11 @@ export const INDORE_INSTITUTES: Institute[] = [
     coordinates: { lat: 22.768, lng: 75.811 },
     address: 'Bada Bangadda, Super Corridor, New Airport, Indore - 453112, Madhya Pradesh, India',
     nearestAirport: 'Devi Ahilya Bai Holkar Airport (approx 2 km)',
-    approval: 'Approved by UGC and All India Council for Technical Education (AICTE)',
-    selectionCriteria: 'Skill-CAT / Entrance test (National/State/SUAS) / Personal Interview depending on selected courses.',
+    approval: 'UGC Recognized Private University; AICTE Approved Engineering Programs; NAAC Accredited',
+    affiliations: ['Symbiosis University of Applied Sciences (Private University)'],
+    regulatoryApprovals: ['UGC', 'AICTE'],
+    accreditations: ['NAAC Accredited', 'NIRF 2025 Rank 2 (Skills University)'],
+    selectionCriteria: 'B.Tech: Passed 10+2 with Physics & Mathematics compulsory plus Chemistry/CS/Electronics/IT/Biology/IP/Biotechnology/Technical Vocational/Agriculture/Engineering Graphics/Business Studies/Entrepreneurship with minimum 50% marks (45%/40% reserved); admissions via JEE Main, CUET UG, or SUAS entrance (SEET) and Personal Interaction/SoP. Lateral entry via 3-year Diploma or B.Sc. (45% General / 40% Reserved). MBA via Skill-CAT / SNAP / CAT / MAT / CMAT / XAT / MAH-CET.',
     updates: [
       'MBA admissions accept SNAP, CAT, MAT, CMAT, XAT, and MAH-CET scores along with selection rounds.',
       'Annual fees for Indian students range from ₹2.75–2.90 Lakhs for B.Tech, ₹2.60–2.75 Lakhs for BBA, ₹2.00 Lakhs for B.Sc Data Science, and ₹6.55 Lakhs for MBA.'
@@ -2036,7 +2065,9 @@ export const INDORE_INSTITUTES: Institute[] = [
     address: 'A.B. Road, Pigdamber, Rau, Indore - 453331, Madhya Pradesh, India',
     nearestAirport: 'Devi Ahilya Bai Holkar Airport (approx 18 km)',
     approval: 'Private University (UGC Recognized; AICTE / PCI / regulatory program approvals as applicable)',
-    selectionCriteria: 'Entrance-based and merit-based admission via MU-SAT / MLAT or national/state entrance tests (as applicable) and qualifying exam eligibility.',
+    affiliations: ['Medi-Caps University (Private University)'],
+    regulatoryApprovals: ['UGC', 'AICTE', 'PCI'],
+    selectionCriteria: 'B.Tech: Passed 10+2 with Physics & Mathematics compulsory plus Chemistry/CS/Electronics/IT/Biology/IP/Biotechnology/Technical Vocational/Agriculture/Engineering Graphics/Business Studies/Entrepreneurship; minimum 45% aggregate (General) / 40% (SC/ST/OBC of MP). Admission via JEE Main, MU-SAT / MLAT, or 10+2 merit.',
     updates: [
       'Official contact channels on medicaps.ac.in list admission@medicaps.ac.in, info@medicaps.ac.in, 0731-3111500 / 0731-3111501, and admission line +91 7969024444.',
       '2026 published fee schedules list B.Tech CSE at ~₹9.37 Lakhs total (₹2,34,250/year), MBA at ₹3.97–6.67 Lakhs total for core/specialized tracks, B.Pharm at ₹7.37 Lakhs total, and BCA at ₹3.17 Lakhs total.'
@@ -2161,7 +2192,7 @@ export const INDORE_INSTITUTES: Institute[] = [
       }
     ],
     placements: {
-      highest: 'INR 48.00 LPA',
+      highest: 'INR 52.00 LPA',
       average: 'INR 6.50 LPA',
       lowest: 'INR 3.80 LPA',
       recruiters: [
@@ -2171,6 +2202,10 @@ export const INDORE_INSTITUTES: Institute[] = [
         'Cognizant',
         'Wipro',
         'Capgemini',
+        'Accenture',
+        'Deloitte',
+        'IBM',
+        'Cisco',
         'Force Motors',
         'ICICI Bank',
         'Reliance',
@@ -2813,8 +2848,11 @@ export const INDORE_INSTITUTES: Institute[] = [
     coordinates: { lat: 22.634, lng: 75.878 },
     address: 'Village Umrikheda, Khandwa Road, Indore - 452020, Madhya Pradesh, India',
     nearestAirport: 'Devi Ahilya Bai Holkar Airport (approx 14 km)',
-    approval: 'NAAC A+ Accredited (CGPA 3.39); AICTE, PCI & BCI program approvals as applicable',
-    selectionCriteria: 'Entrance-based and merit-based admission via JEE Main / MPPET / CMAT / GPAT or qualifying exam eligibility and counseling norms.',
+    approval: 'NAAC A+ Accredited (CGPA 3.39), NBA Accredited (applicable programs); AICTE, PCI & BCI approved; Affiliated to RGPV Bhopal',
+    affiliations: ['RGPV'],
+    regulatoryApprovals: ['AICTE', 'PCI', 'BCI'],
+    accreditations: ['NAAC Grade A+ (CGPA 3.39)', 'NBA (applicable programs)'],
+    selectionCriteria: 'B.Tech: Passed 10+2 (Class XII) with Physics, Chemistry & Mathematics (PCM) and minimum 45% marks (General) / 40% (SC/ST/OBC of MP); admission via JEE Main rank through MP DTE Online Off-Campus Counseling (plus Diploma/B.Sc. lateral entry). MBA/Pharmacy via CMAT / GPAT & counseling norms.',
     updates: [
       'Official contact channels on cdgi.edu.in list info@cdgi.edu.in, admission@cdgi.edu.in, +91 731 4243600, and +91 9981651000 / 9981621000.',
       'CDGI holds NAAC A+ accreditation (CGPA 3.39) and offers UG, PG, and diploma programs across engineering, pharmacy, management, commerce, computer applications, and law.'
@@ -2891,15 +2929,18 @@ export const INDORE_INSTITUTES: Institute[] = [
       }
     ],
     placements: {
-      highest: 'INR 12.50 LPA',
-      average: 'INR 4.50 LPA',
+      highest: 'INR 42.00 LPA',
+      average: 'INR 5.50 LPA',
       lowest: 'INR 3.20 LPA',
       recruiters: [
+        'Amazon',
+        'Adobe',
         'TCS',
         'Infosys',
         'Cognizant',
         'Capgemini',
         'Wipro',
+        'Deloitte',
         'Xoriant',
         'Daffodil Software',
         'Amdocs',
@@ -2955,7 +2996,10 @@ export const INDORE_INSTITUTES: Institute[] = [
     coordinates: { lat: 22.618, lng: 75.795 },
     address: 'Opposite IIM Indore, Rau-Pithampur Road, Rau, Indore - 453331, Madhya Pradesh, India',
     nearestAirport: 'Devi Ahilya Bai Holkar Airport (approx 16 km)',
-    approval: 'AICTE Approved, Affiliated to RGPV, NAAC Accredited',
+    approval: 'AICTE Approved, Affiliated to RGPV, NAAC A+ Accredited',
+    affiliations: ['RGPV'],
+    regulatoryApprovals: ['AICTE'],
+    accreditations: ['NAAC Grade A+'],
     selectionCriteria: 'Entrance-based admission via JEE Main / MP DTE counseling (or GATE for M.E./M.Tech) and qualifying exam eligibility.',
     updates: [
       'Published fee benchmarks list B.Tech at ~₹62,000/year (₹2.48 Lakhs total for 4 years under MP Fee Regulatory Committee general rate; ₹1.42 Lakhs total tuition listed in select sources) and M.E./M.Tech at ₹62,000–1.24 Lakhs.',
@@ -2991,7 +3035,7 @@ export const INDORE_INSTITUTES: Institute[] = [
       }
     ],
     placements: {
-      highest: 'INR 18.00 LPA',
+      highest: 'INR 44.00 LPA',
       average: 'INR 4.29 LPA - 5.10 LPA',
       lowest: 'INR 3.20 LPA - 3.50 LPA',
       recruiters: [
@@ -3278,7 +3322,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     category: 'Engineering',
     boardOrAffiliation: 'AICTE',
     location: 'Sanwer Road',
-    feePerAnnum: 70000,
+    feePerAnnum: 186000,
     rating: 3.9,
     totalReviews: 43,
     image: '/college-images/LNCTS/LNCTS.jpeg',
@@ -3307,8 +3351,11 @@ export const INDORE_INSTITUTES: Institute[] = [
     coordinates: { lat: 22.784, lng: 75.929 },
     address: 'Bhawrasala, Reoti Range, Sanwer Road, Indore, Madhya Pradesh - 453555, India',
     nearestAirport: 'Devi Ahilya Bai Holkar Airport (approx 15 km)',
-    approval: 'AICTE Approved; affiliated with RGPV Bhopal and DAVV Indore as listed on institutional portals',
-    selectionCriteria: 'Entrance-based and merit-based admission via JEE Main / MP DTE counseling (B.Tech), GATE / MP DTE (M.Tech), CAT/MAT/CMAT/MP MET (MBA), or qualifying eligibility norms.',
+    approval: 'AICTE Approved; NAAC Accredited; NBA Accredited Programs (CSE, ECE, EEE, ME, AI & ML); Affiliated with RGPV Bhopal and DAVV Indore',
+    affiliations: ['RGPV', 'DAVV'],
+    regulatoryApprovals: ['AICTE'],
+    accreditations: ['NAAC Accredited', 'NBA (CSE, ECE, EEE, ME, AI & ML)'],
+    selectionCriteria: 'B.Tech: Passed 10+2 with Physics & Mathematics compulsory plus Chemistry/Biotechnology/CS/Biology, minimum 45% aggregate in PCM (40% SC/ST of MP), minimum age 17 years as of Dec 31; admission via JEE Main / MP DTE online counselling (Lateral entry via LEET). M.Tech via GATE / MP DTE; MBA via CAT/MAT/CMAT/MP MET.',
     updates: [
       'Official contact channels on lnctindore.edu.in list admissions@lnctindore.com, info@lnctindore.com, +91 9752410850, and +91 9752410847 at Bhawrasala, Reoti Range, Sanwer Road, Indore - 453555.',
       'Published 2025–26 placement summaries list highest offers up to INR 32 LPA and average packages around INR 8.5 LPA across 350+ recruiters.'
@@ -3317,7 +3364,7 @@ export const INDORE_INSTITUTES: Institute[] = [
       {
         name: 'Bachelor of Technology [B.Tech]',
         duration: '4 Years',
-        fees: '₹70,000 (Approx. Annual Fee; subject to AFRC)',
+        fees: '₹1,86,000/year (₹93,000/sem incl. tuition ₹65,000 & institutional fees; AFRC governed)',
         specializations: [
           'Computer Science & Engineering',
           'Information Technology',
@@ -3352,6 +3399,7 @@ export const INDORE_INSTITUTES: Institute[] = [
       highest: 'INR 32.00 LPA',
       average: 'INR 8.50 LPA',
       lowest: 'INR 5.00 LPA',
+      placementRate: '97% - 98%',
       recruiters: [
         'TCS',
         'Infosys',
@@ -3647,8 +3695,11 @@ export const INDORE_INSTITUTES: Institute[] = [
     coordinates: { lat: 22.7542, lng: 75.8858 },
     address: 'Prestige Vihar, Scheme No. 74C, Sector-D, Vijay Nagar, Indore - 452010, Madhya Pradesh, India',
     nearestAirport: 'Devi Ahilya Bai Holkar Airport (approx 12 km)',
-    approval: 'AICTE Approved, NBA Accredited programs; affiliated with RGPV as listed in institutional records',
-    selectionCriteria: 'Entrance-based and merit-based admission via JEE Main / MP DTE counseling (B.Tech), GATE / DTE (M.Tech), or applicable design/qualifying exam norms.',
+    approval: 'Autonomous Institute; AICTE & UGC Approved; Affiliated to RGPV Bhopal; NBA Accredited (CSE, ECE, EE, ME)',
+    affiliations: ['RGPV'],
+    regulatoryApprovals: ['AICTE', 'UGC', 'DTE MP'],
+    accreditations: ['NBA (CSE, ECE, EE, ME)'],
+    selectionCriteria: 'B.Tech: Passed 10+2 with Physics & Mathematics compulsory plus Chemistry/Biotechnology/Technical Vocational subjects, minimum 45% (General) / 40% (Reserved per MP DTE); admission via JEE Main / MP DTE counseling and direct/institutional quota (plus Diploma lateral entry). M.Tech via GATE / DTE; B.Des via 10+2 & design norms.',
     updates: [
       'Official contact channels on piemr.edu.in list admission@piemr.edu.in, info@piemr.edu.in, director@piemr.edu.in, 0731-4013333 / 0731-4013329, and 78699 99299 / 78699 99297 at Prestige Vihar, Scheme No. 74C, Vijay Nagar, Indore - 452010.',
       'Published fee schedules on piemr.edu.in list B.Tech annual fees around ₹1,07,500–₹1,16,000/year (with ₹68,600–₹77,900 also shown in fee tables), M.Tech at ₹60,000–₹71,000/year, and B.Design at ₹1,98,000/year; confirm exact current branch fees with admissions.'
@@ -3657,7 +3708,7 @@ export const INDORE_INSTITUTES: Institute[] = [
       {
         name: 'Bachelor of Technology [B.Tech]',
         duration: '4 Years',
-        fees: '₹1,07,500 - ₹1,16,000/year (Listed Schedule; varies by branch)',
+        fees: '₹68,600 - ₹1,16,000/year (Listed Schedule; varies by branch)',
         specializations: [
           'Computer Science & Engineering',
           'AI & Data Science Engineering',
@@ -3684,7 +3735,7 @@ export const INDORE_INSTITUTES: Institute[] = [
       }
     ],
     placements: {
-      highest: 'INR 14.50 LPA - 20.00 LPA',
+      highest: 'INR 20.00 LPA',
       average: 'INR 5.00 LPA - 5.40 LPA',
       lowest: 'INR 3.60 LPA',
       recruiters: [
@@ -3694,6 +3745,10 @@ export const INDORE_INSTITUTES: Institute[] = [
         'Cognizant',
         'Capgemini',
         'Wipro',
+        'IBM',
+        'Mahindra',
+        'Ericsson',
+        'UltraTech',
         'Persistent Systems',
         'Impetus',
         'Force Motors',
@@ -6255,8 +6310,11 @@ export const INDORE_INSTITUTES: Institute[] = [
     coordinates: { lat: 22.659, lng: 75.903 },
     address: 'Near Ralamandal Sanctuary, Tillore Khurd, Indore - 452020, Madhya Pradesh, India',
     nearestAirport: 'Devi Ahilya Bai Holkar Airport (approx 16 km)',
-    approval: 'UGC Autonomous & NAAC Accredited (as listed on skitm.in); AICTE / RGPV / DAVV / regulatory approvals as applicable by program',
-    selectionCriteria: 'Entrance-based and merit-based admission via JEE Main / MP DTE counseling or Class 12 merit (B.Tech), and national/state entrance tests or qualifying exam merit/counseling as applicable for MBA, BBA, B.Pharm, and Law.',
+    approval: 'UGC Autonomous, NAAC Grade A Accredited, AICTE Approved, Affiliated to RGPV & DAVV',
+    affiliations: ['RGPV', 'DAVV'],
+    regulatoryApprovals: ['UGC', 'AICTE'],
+    accreditations: ['NAAC Grade A'],
+    selectionCriteria: 'B.Tech: Passed 10+2 with Physics & Mathematics compulsory plus Chemistry/Biology/Biotechnology/CS, minimum 45% aggregate (General) / 40% (Reserved categories); admission via JEE Main / MP DTE counseling or Class 12 merit per state guidelines. MBA, BBA, B.Pharm & Law via applicable entrance/merit norms.',
     updates: [
       'Official contact channels on skitm.in list Near Ralamandal Sanctuary, Tillore Khurd, Indore - 452020, phones +91 9770907100 / +91 9770907103 / 0731-2995584-86, and email info@skitm.in; admissions are open for the 2026–27 session.',
       'Published fee benchmarks vary across portals and courses (such as ~₹1.80–3.20 Lakhs total for 4-year B.Tech, ~₹1.20 Lakhs total for 2-year MBA, ~₹1.90 Lakhs total for 3-year BBA, ~₹3.60 Lakhs total for 4-year B.Pharm, and ~₹1.20–3.25 Lakhs total across law programs); confirm exact current session tuition and additional charges directly with the institute.'
@@ -6310,10 +6368,24 @@ export const INDORE_INSTITUTES: Institute[] = [
       }
     ],
     placements: {
-      highest: 'INR 12.00 LPA',
+      highest: 'INR 12.00 LPA - 18.00 LPA',
       average: 'INR 5.00 LPA',
       lowest: 'INR 3.00 LPA',
-      recruiters: ['LearnFLU Edutech', 'Patch Line Technologies', 'PCS Pvt Ltd', 'Advikait']
+      placementRate: '90%+',
+      recruiters: [
+        'TCS',
+        'Infosys',
+        'Wipro',
+        'Cognizant',
+        'Accenture',
+        'Deloitte',
+        'Capgemini',
+        'LearnFLU Edutech',
+        'CarryFast Logistics',
+        'Patch Line Technologies',
+        'PCS Pvt Ltd',
+        'Advikait'
+      ]
     },
     scholarships: [
       {
@@ -7021,8 +7093,10 @@ export const INDORE_INSTITUTES: Institute[] = [
     coordinates: { lat: 22.775, lng: 75.845 },
     address: 'SAIMS Campus, Indore–Ujjain Highway, Near MR-10 Crossing, Bhawrasla, Indore - 453555, Madhya Pradesh, India',
     nearestAirport: 'Devi Ahilya Bai Holkar Airport (approx 12 km)',
-    approval: 'AICTE-aligned engineering curricula & group approvals; confirm program-specific affiliations (RGPV / university norms) directly with SAIT',
-    selectionCriteria: 'Entrance-based and merit-based admission via JEE Main / GATE / MP counseling norms or qualifying exam eligibility as applicable per program.',
+    approval: 'AICTE Approved, Affiliated to Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal',
+    affiliations: ['RGPV'],
+    regulatoryApprovals: ['AICTE'],
+    selectionCriteria: 'B.Tech: Passed 10+2 with Physics & Mathematics compulsory plus Chemistry/Biotechnology/CS, minimum 45% aggregate (General) / 40% (SC/ST/OBC of MP); admission via JEE Main / MP DTE online counseling or direct/management quota (Lateral entry via 3-year Diploma or B.Sc. with 45%/40%). M.Tech via GATE.',
     updates: [
       'Official contact channels on aurogroup.ac/technology/contact.php list SAIMS Campus, Indore–Ujjain Highway, Near MR-10 Crossing, Indore, SAIT phone +91-96850 26688, group helpline +91-96850 26677, and email connect@aurogroup.ac (admissions@aurogroup.ac).',
       'Group portal aurogroup.ac lists 2025 placement highlights up to 12 LPA highest and 4.5 LPA average across 45+ recruiters, with admissions open for upcoming cycles; confirm exact current session fees and affiliations directly with SAIT.'
@@ -7040,8 +7114,9 @@ export const INDORE_INSTITUTES: Institute[] = [
     ],
     placements: {
       highest: 'INR 12.00 LPA',
-      average: 'INR 4.50 LPA',
+      average: 'INR 4.50 LPA - 5.00 LPA',
       lowest: 'INR 3.00 LPA',
+      placementRate: '90%+',
       recruiters: ['TCS', 'Infosys', 'Wipro', 'Accenture', 'Capgemini', 'HCL Technologies', 'Tech Mahindra']
     },
     isDirectoryVerified: false

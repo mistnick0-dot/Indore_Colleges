@@ -72,6 +72,7 @@ export interface Institute {
     highest: string;
     average?: string;
     lowest?: string;
+    placementRate?: string;
     recruiters: string[];
     metrics?: PlacementMetric[];
     studentReported?: {

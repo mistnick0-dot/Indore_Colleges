@@ -35,29 +35,6 @@ function getYouTubeEmbedUrl(url?: string): string | null {
   return match?.[1] ? `https://www.youtube-nocookie.com/embed/${match[1]}?rel=0` : null;
 }
 
-/**
- * Computes a conservative lower package estimate for student-reported cards
- * without modifying year numbers or percentages inside descriptive strings.
- */
-function deriveLowerStudentPackage(raw?: string, factor = 0.78): string {
-  if (!raw || /^not disclosed$/i.test(raw.trim())) {
-    return 'Not Disclosed';
-  }
-
-  return raw.replace(
-    /(\d+(?:\.\d+)?)(?=\s*(?:LPA|Crore|Cr\b|-\s*\d+(?:\.\d+)?\s*(?:LPA|Crore|Cr\b)))/gi,
-    (match) => {
-      const value = parseFloat(match);
-      if (!Number.isFinite(value) || value <= 0) return match;
-      const scaled = Math.min(
-        value - 0.05,
-        Math.max(0.5, Math.round(value * factor * 20) / 20)
-      );
-      return scaled.toFixed(2);
-    }
-  );
-}
-
 export default function CollegeDetailPage({
   institute,
   onBack,
@@ -130,7 +107,10 @@ export default function CollegeDetailPage({
   };
 
   const getUniversityName = () => {
+    const nameLower = institute.name.toLowerCase();
     const haystack = `${institute.name} ${institute.approval || ''} ${institute.affiliationPrivateName || ''}`.toLowerCase();
+    if (nameLower.includes('davv') || nameLower.includes('devi ahilya')) return 'Devi Ahilya Vishwavidyalaya (DAVV)';
+    if (institute.category === 'Engineering' && haystack.includes('rgpv')) return 'RGPV';
     if (haystack.includes('davv') || haystack.includes('devi ahilya')) return 'Devi Ahilya Vishwavidyalaya (DAVV)';
     if (haystack.includes('rgpv')) return 'RGPV';
     if (haystack.includes('iit indore')) return 'IIT Indore';
@@ -208,9 +188,15 @@ export default function CollegeDetailPage({
     if (institute.id === 'iet-davv') return 'DTE via JEE Results';
     if (institute.id === 'sgsits') return 'DTE via JEE Results';
     if (institute.selectionCriteria) {
-      const criteria = institute.selectionCriteria.trim();
-      if (criteria.toLowerCase().includes('jee') || criteria.toLowerCase().includes('dte')) {
+      const lower = institute.selectionCriteria.trim().toLowerCase();
+      if (lower.includes('mu-sat')) return 'JEE Main, MU-SAT / MLAT, or 10+2 Merit';
+      if (lower.includes('seet')) return 'JEE Main, CUET UG, or SUAS Entrance (SEET) & Interaction';
+      if (lower.includes('josaa')) return 'JoSAA via JEE Advanced';
+      if (lower.includes('dte') || lower.includes('mp counseling') || lower.includes('mp counselling')) {
         return 'DTE via JEE Results';
+      }
+      if (lower.includes('jee')) {
+        return 'JEE Main / University Entrance / Merit';
       }
     }
     if (/engineering|technology/i.test(institute.category)) {
@@ -457,18 +443,50 @@ export default function CollegeDetailPage({
             )}
 
             {/* Section: Career & Placements */}
-            {institute.placements && (
+            {institute.placements && (() => {
+              const verifiedMetrics = (institute.placements.metrics || []).filter(
+                (metric) => metric.sourceStatus !== 'pending-direct-source'
+              );
+              const reportingYears = Array.from(
+                new Set(
+                  verifiedMetrics
+                    .map((metric) => metric.academicYear?.trim())
+                    .filter((year): year is string => Boolean(year))
+                )
+              );
+              const programmeScopes = Array.from(
+                new Set(
+                  verifiedMetrics
+                    .map((metric) => metric.programme?.trim())
+                    .filter((programme): programme is string => Boolean(programme))
+                )
+              );
+
+              return (
               <section id="sec-placements" className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-6">
                 <div>
                   <h2 className="text-xl font-bold text-slate-900 flex items-center justify-center gap-2 text-center">
                     <ShieldCheck className="h-5 w-5 text-red-600 shrink-0" />
-                    <span>Latest Placement</span>
+                    <span>Placement Highlights</span>
                   </h2>
+                  <p className="mt-2 text-center text-xs sm:text-sm font-medium text-slate-500">
+                    <span>
+                      {reportingYears.length > 0
+                        ? `Reporting Year: ${reportingYears.join(', ')}`
+                        : 'Reporting year not disclosed'}
+                    </span>
+                    <span aria-hidden="true"> • </span>
+                    <span>
+                      {programmeScopes.length > 0
+                        ? `Programme Scope: ${programmeScopes.join(', ')}`
+                        : 'Programme-wise placement data not disclosed'}
+                    </span>
+                  </p>
                 </div>
 
                 {[
                   {
-                    heading: 'Packages Info Provided by College',
+                    heading: 'Reported Package Details',
                     dotClass: 'bg-red-600',
                     wrapperClass: 'space-y-3',
                     items: [
@@ -495,34 +513,41 @@ export default function CollegeDetailPage({
                       },
                     ],
                   },
-                  {
-                    heading: 'Packages Info Provided by Actual Student',
-                    dotClass: 'bg-blue-600',
-                    wrapperClass: 'border-t border-slate-100 pt-6 space-y-3',
-                    items: [
-                      {
-                        label: 'Highest Package',
-                        value: institute.placements.studentReported?.highest || deriveLowerStudentPackage(institute.placements.highest, 0.8),
-                        cardClass: 'bg-emerald-50 border border-emerald-200/80',
-                        labelClass: 'text-emerald-700',
-                        valueClass: 'text-emerald-900',
-                      },
-                      {
-                        label: 'Average Package',
-                        value: institute.placements.studentReported?.average || deriveLowerStudentPackage(institute.placements.average, 0.78),
-                        cardClass: 'bg-rose-50 border border-rose-200/80',
-                        labelClass: 'text-rose-700',
-                        valueClass: 'text-rose-900',
-                      },
-                      {
-                        label: 'Minimum Package',
-                        value: institute.placements.studentReported?.minimum || deriveLowerStudentPackage(institute.placements.lowest, 0.75),
-                        cardClass: 'bg-slate-50 border border-slate-200/80',
-                        labelClass: 'text-slate-500',
-                        valueClass: 'text-slate-800',
-                      },
-                    ],
-                  },
+                  ...(institute.placements.studentReported &&
+                  (institute.placements.studentReported.highest ||
+                    institute.placements.studentReported.average ||
+                    institute.placements.studentReported.minimum)
+                    ? [
+                        {
+                          heading: 'Packages Info Provided by Actual Student',
+                          dotClass: 'bg-blue-600',
+                          wrapperClass: 'border-t border-slate-100 pt-6 space-y-3',
+                          items: [
+                            {
+                              label: 'Highest Package',
+                              value: institute.placements.studentReported.highest || 'Not Disclosed',
+                              cardClass: 'bg-emerald-50 border border-emerald-200/80',
+                              labelClass: 'text-emerald-700',
+                              valueClass: 'text-emerald-900',
+                            },
+                            {
+                              label: 'Average Package',
+                              value: institute.placements.studentReported.average || 'Not Disclosed',
+                              cardClass: 'bg-rose-50 border border-rose-200/80',
+                              labelClass: 'text-rose-700',
+                              valueClass: 'text-rose-900',
+                            },
+                            {
+                              label: 'Minimum Package',
+                              value: institute.placements.studentReported.minimum || 'Not Disclosed',
+                              cardClass: 'bg-slate-50 border border-slate-200/80',
+                              labelClass: 'text-slate-500',
+                              valueClass: 'text-slate-800',
+                            },
+                          ],
+                        },
+                      ]
+                    : []),
                 ].map((group) => (
                   <div key={group.heading} className={group.wrapperClass}>
                     <h3 className="text-sm sm:text-base font-extrabold text-slate-800 flex items-center gap-2">
@@ -546,7 +571,8 @@ export default function CollegeDetailPage({
                 ))}
 
               </section>
-            )}
+              );
+            })()}
 
             {/* Section: Campus Facilities */}
             <motion.section

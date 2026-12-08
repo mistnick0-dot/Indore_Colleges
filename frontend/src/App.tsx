@@ -54,8 +54,8 @@ type CategorySeo = {
 
 const CATEGORY_SEO: Record<string, CategorySeo> = {
   engineering: {
-    title: 'Engineering Colleges in Indore | BTech Colleges & Admission',
-    description: 'Explore engineering colleges in Indore, including BTech and BE options. Compare courses, fees, admissions and college information.'
+    title: 'Best Engineering & B.Tech Colleges in Indore | Fees & Admission',
+    description: 'Compare top Engineering & B.Tech colleges in Indore by annual fees, JEE Main / MP DTE admission process, specializations, approvals & placements.'
   },
   bba: {
     title: 'BBA Colleges in Indore | Courses, Fees & Admission',
@@ -143,7 +143,8 @@ const HOMEPAGE_SEO = {
 };
 
 const SEO_ORIGIN = 'https://indorecolleges.in';
-const COLLEGE_JSON_LD_ID = 'college-profile-seo-jsonld';
+export const COLLEGE_JSON_LD_ID = 'college-profile-seo-jsonld';
+export const ENGINEERING_JSON_LD_ID = 'engineering-category-seo-jsonld';
 
 export type PageSeo = {
   title: string;
@@ -233,6 +234,15 @@ function updateCanonicalUrl(url: string) {
   canonical.setAttribute('href', url);
 }
 
+export function serializeJsonLd(data: Record<string, unknown>): string {
+  return JSON.stringify(data)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026')
+    .replace(/\u2028/g, '\\u2028')
+    .replace(/\u2029/g, '\\u2029');
+}
+
 export function getCollegeJsonLd(college: Institute, canonical: string, description: string, image: string) {
   const collegeSchema: Record<string, unknown> = {
     '@type': 'CollegeOrUniversity',
@@ -271,21 +281,92 @@ export function getCollegeJsonLd(college: Institute, canonical: string, descript
   };
 }
 
-function updateCollegeJsonLd(college: Institute, canonical: string, description: string, image: string) {
-  const existingScripts = Array.from(document.head.querySelectorAll<HTMLScriptElement>(`script#${COLLEGE_JSON_LD_ID}`));
+export function getEngineeringCategoryJsonLd(institutes: Institute[], description: string) {
+  const canonical = `${SEO_ORIGIN}/explore/engineering`;
+  const top10Ids = TOP_10_IDS_BY_STREAM.engineering || [];
+  const top10Colleges = top10Ids
+    .map(collegeId => institutes.find(institute => institute.id === collegeId))
+    .filter((institute): institute is Institute => Boolean(institute));
+
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${canonical}#webpage`,
+        name: 'Best Engineering & B.Tech Colleges in Indore',
+        url: canonical,
+        description,
+        isPartOf: { '@id': `${SEO_ORIGIN}/#website` },
+        publisher: { '@id': `${SEO_ORIGIN}/#organization` },
+        breadcrumb: { '@id': `${canonical}#breadcrumb` },
+        mainEntity: { '@id': `${canonical}#itemlist` }
+      },
+      {
+        '@type': 'BreadcrumbList',
+        '@id': `${canonical}#breadcrumb`,
+        itemListElement: [
+          { '@type': 'ListItem', position: 1, name: 'Home', item: `${SEO_ORIGIN}/` },
+          { '@type': 'ListItem', position: 2, name: 'Explore Streams', item: `${SEO_ORIGIN}/explore` },
+          { '@type': 'ListItem', position: 3, name: 'Engineering', item: canonical }
+        ]
+      },
+      {
+        '@type': 'ItemList',
+        '@id': `${canonical}#itemlist`,
+        name: 'Best Engineering & B.Tech Colleges in Indore',
+        url: canonical,
+        numberOfItems: top10Colleges.length,
+        itemListOrder: 'https://schema.org/ItemListOrderAscending',
+        itemListElement: top10Colleges.map((institute, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          name: institute.name,
+          url: `${SEO_ORIGIN}/college/${encodeURIComponent(institute.id)}`
+        }))
+      }
+    ]
+  };
+}
+
+function upsertJsonLdScript(id: string, data: Record<string, unknown>) {
+  const existingScripts = Array.from(document.head.querySelectorAll<HTMLScriptElement>(`script#${id}`));
   let script = existingScripts[0];
   if (!script) {
     script = document.createElement('script');
-    script.id = COLLEGE_JSON_LD_ID;
+    script.id = id;
     script.type = 'application/ld+json';
     document.head.appendChild(script);
   }
   existingScripts.slice(1).forEach(duplicate => duplicate.remove());
-  script.textContent = JSON.stringify(getCollegeJsonLd(college, canonical, description, image));
+  script.textContent = serializeJsonLd(data);
 }
 
-function removeCollegeJsonLd() {
-  document.head.querySelectorAll(`script#${COLLEGE_JSON_LD_ID}`).forEach(script => script.remove());
+function removeJsonLdScript(id: string) {
+  document.head.querySelectorAll(`script#${id}`).forEach(script => script.remove());
+}
+
+export function syncRouteJsonLd(pathname: string, institutes: Institute[], seo: PageSeo | null) {
+  if (!seo) {
+    removeJsonLdScript(COLLEGE_JSON_LD_ID);
+    removeJsonLdScript(ENGINEERING_JSON_LD_ID);
+    return;
+  }
+
+  const college = pathname.startsWith('/college/')
+    ? institutes.find(institute => institute.id === pathname.slice('/college/'.length))
+    : undefined;
+
+  if (college) {
+    removeJsonLdScript(ENGINEERING_JSON_LD_ID);
+    upsertJsonLdScript(COLLEGE_JSON_LD_ID, getCollegeJsonLd(college, seo.canonical, seo.description, seo.image));
+  } else if (pathname === '/explore/engineering') {
+    removeJsonLdScript(COLLEGE_JSON_LD_ID);
+    upsertJsonLdScript(ENGINEERING_JSON_LD_ID, getEngineeringCategoryJsonLd(institutes, seo.description));
+  } else {
+    removeJsonLdScript(COLLEGE_JSON_LD_ID);
+    removeJsonLdScript(ENGINEERING_JSON_LD_ID);
+  }
 }
 
 export function getPageSeo(pathname: string, institutes: Institute[]): PageSeo | null {
@@ -460,17 +541,14 @@ function ScrollToTopAndSEO({ institutes }: { institutes: Institute[] }) {
   useEffect(() => {
     const seo = getPageSeo(pathname, institutes);
     updateRobotsMeta(seo);
+    syncRouteJsonLd(pathname, institutes, seo);
     if (!seo) {
-      removeCollegeJsonLd();
       document.title = 'Page Not Found | Indore Colleges';
       document.head
         .querySelectorAll('link[rel="canonical"], meta[name="description"], meta[property^="og:"], meta[name^="twitter:"]')
         .forEach(tag => tag.remove());
       return;
     }
-    const college = pathname.startsWith('/college/')
-      ? institutes.find(institute => institute.id === pathname.slice('/college/'.length))
-      : undefined;
 
     document.title = seo.title;
     updateMetaTag('name', 'description', seo.description);
@@ -485,12 +563,6 @@ function ScrollToTopAndSEO({ institutes }: { institutes: Institute[] }) {
     updateMetaTag('name', 'twitter:description', seo.ogDescription);
     updateMetaTag('name', 'twitter:url', seo.socialUrl);
     updateMetaTag('name', 'twitter:image', seo.image);
-
-    if (college) {
-      updateCollegeJsonLd(college, seo.canonical, seo.description, seo.image);
-    } else {
-      removeCollegeJsonLd();
-    }
   }, [institutes, pathname]);
 
   return null;
@@ -774,34 +846,81 @@ function ExploreRoute({
               <StreamSelector onSelectStream={stream => setSelectedStream(stream)} />
             ) : (
               <div className="space-y-6">
-                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-2xl border border-gray-200/60 shadow-xs">
-                  <div className="flex items-center space-x-4">
-                    <button
-                      id="btn-back-to-streams"
-                      onClick={() => setSelectedStream(null)}
-                      className="p-2.5 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-xl text-gray-700 transition flex items-center justify-center cursor-pointer"
-                      title="Back to Streams"
-                    >
-                      <ChevronLeft className="h-5 w-5 stroke-[2.5]" />
-                    </button>
-                    <div>
-                      <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-widest text-red-600 bg-red-50 px-2 py-0.5 rounded-md">
-                        <Sparkles className="h-3 w-3 animate-pulse text-amber-500" />
-                        Stream Spotlight
-                      </span>
-                      <h1 className="text-xl sm:text-2xl font-black text-gray-900 mt-1 flex items-center gap-2">
-                        Top 10 {STREAM_DISPLAY_NAMES[selectedStream] || selectedStream} Colleges in Indore
-                      </h1>
+                {selectedStream === 'engineering' && (
+                  <nav aria-label="Breadcrumb" className="text-xs sm:text-sm font-medium text-gray-500">
+                    <ol className="flex flex-wrap items-center gap-1.5">
+                      <li>
+                        <Link to="/" className="hover:text-red-600 transition-colors">
+                          Home
+                        </Link>
+                      </li>
+                      <li aria-hidden="true" className="text-gray-400">
+                        →
+                      </li>
+                      <li>
+                        <Link to="/explore" className="hover:text-red-600 transition-colors">
+                          Explore Streams
+                        </Link>
+                      </li>
+                      <li aria-hidden="true" className="text-gray-400">
+                        →
+                      </li>
+                      <li aria-current="page" className="font-semibold text-gray-900">
+                        Engineering
+                      </li>
+                    </ol>
+                  </nav>
+                )}
+
+                <div className="bg-white p-6 rounded-2xl border border-gray-200/60 shadow-xs space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div className="flex items-center space-x-4">
+                      <button
+                        id="btn-back-to-streams"
+                        onClick={() => setSelectedStream(null)}
+                        className="p-2.5 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-xl text-gray-700 transition flex items-center justify-center cursor-pointer"
+                        title="Back to Streams"
+                      >
+                        <ChevronLeft className="h-5 w-5 stroke-[2.5]" />
+                      </button>
+                      <div>
+                        <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-widest text-red-600 bg-red-50 px-2 py-0.5 rounded-md">
+                          <Sparkles className="h-3 w-3 animate-pulse text-amber-500" />
+                          Stream Spotlight
+                        </span>
+                        <h1 className="text-xl sm:text-2xl font-black text-gray-900 mt-1 flex items-center gap-2">
+                          {selectedStream === 'engineering'
+                            ? 'Best Engineering & B.Tech Colleges in Indore'
+                            : `Top 10 ${STREAM_DISPLAY_NAMES[selectedStream] || selectedStream} Colleges in Indore`}
+                        </h1>
+                      </div>
                     </div>
+                    {selectedStream === 'engineering' ? (
+                      <Link
+                        id="link-all-streams"
+                        to="/explore"
+                        className="text-xs font-extrabold text-red-600 hover:text-red-500 transition flex items-center gap-1.5 bg-red-50/50 hover:bg-red-50 px-3.5 py-2 rounded-xl self-start sm:self-auto"
+                      >
+                        Explore Other Streams
+                        <ChevronRight className="h-4 w-4" />
+                      </Link>
+                    ) : (
+                      <button
+                        id="link-all-streams"
+                        onClick={() => setSelectedStream(null)}
+                        className="text-xs font-extrabold text-red-600 hover:text-red-500 transition flex items-center gap-1.5 cursor-pointer bg-red-50/50 hover:bg-red-50 px-3.5 py-2 rounded-xl"
+                      >
+                        Explore Other Streams
+                        <ChevronRight className="h-4 w-4" />
+                      </button>
+                    )}
                   </div>
-                  <button
-                    id="link-all-streams"
-                    onClick={() => setSelectedStream(null)}
-                    className="text-xs font-extrabold text-red-600 hover:text-red-500 transition flex items-center gap-1.5 cursor-pointer bg-red-50/50 hover:bg-red-50 px-3.5 py-2 rounded-xl"
-                  >
-                    Explore Other Streams
-                    <ChevronRight className="h-4 w-4" />
-                  </button>
+
+                  {selectedStream === 'engineering' && (
+                    <p className="text-xs sm:text-sm leading-relaxed text-gray-600 border-t border-gray-100 pt-4">
+                      Explore our featured directory of 10 Engineering and B.Tech colleges in Indore, spanning AICTE-approved institutes affiliated with Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV) and recognized private universities across Rau, Bypass Road, Sanwer Road, Super Corridor, Khandwa Road, Limbodi, Ralamandal, and Vijay Nagar. Whether you are evaluating options for the best B.Tech college in Indore or comparing private engineering campuses side by side, each college profile details annual B.Tech fees, computer science and core engineering specializations, university affiliations, NAAC or NBA accreditations, and admission pathways including JEE Main, MP DTE counselling, Class 12 PCM merit, and university entrance tracks, alongside reported placement packages to support informed shortlisting.
+                    </p>
+                  )}
                 </div>
 
                 <div className="max-w-4xl mx-auto w-full">
@@ -879,29 +998,51 @@ function ExploreRoute({
                 </div>
 
                 {selectedStream === 'engineering' && (
-                  <div className="max-w-4xl mx-auto w-full">
-                    <details className="group rounded-2xl border border-gray-200/70 bg-white shadow-xs">
-                      <summary className="flex cursor-pointer list-none items-center justify-between gap-3 rounded-2xl px-5 py-4 text-left text-sm font-bold text-gray-900 transition hover:bg-gray-50/70 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-red-600 [&::-webkit-details-marker]:hidden">
-                        <h2 className="text-sm sm:text-base font-extrabold text-gray-900">
-                          About Engineering Colleges in Indore
-                        </h2>
-                        <ChevronRight
-                          aria-hidden="true"
-                          className="h-4 w-4 shrink-0 text-gray-500 transition-transform duration-200 group-open:rotate-90"
-                        />
-                      </summary>
-                      <div className="space-y-3 border-t border-gray-100 px-5 py-4 text-xs sm:text-sm leading-relaxed text-gray-600">
+                  <section
+                    aria-labelledby="engineering-guide-heading"
+                    className="max-w-4xl mx-auto w-full rounded-2xl border border-gray-200/70 bg-white p-5 sm:p-6 shadow-xs space-y-5"
+                  >
+                    <h2
+                      id="engineering-guide-heading"
+                      className="text-base sm:text-lg font-extrabold text-gray-900"
+                    >
+                      About Engineering &amp; B.Tech Colleges in Indore
+                    </h2>
+
+                    <div className="space-y-4 text-xs sm:text-sm leading-relaxed text-gray-600">
+                      <div className="space-y-1.5">
+                        <h3 className="text-sm sm:text-base font-bold text-gray-900">
+                          Campus Corridors &amp; B.Tech Specializations
+                        </h3>
                         <p>
-                          Explore the Top 10 spotlight of Best Engineering Colleges in Indore across campuses located along Rau, Bypass Road, Ralamandal, Limbodi, Sanwer Road, Super Corridor, Khandwa Road, and Vijay Nagar. Across these 10 directory profiles, listed B.Tech Colleges in Indore cover areas such as Computer Science and Engineering, Information Technology / Computer Science and Information Technology, Artificial Intelligence and Machine Learning, Data Science, Cyber Security and Internet of Things, Robotics and Automation, Electronics and Communication Engineering, Electrical Engineering, Mechanical Engineering, and Civil Engineering, alongside postgraduate engineering options on select campuses. Branch offerings differ by institute, and no single campus should be assumed to offer every listed specialization.
+                          Explore the Top 10 featured engineering and B.Tech colleges in Indore across campuses located along Rau, Bypass Road, Ralamandal, Limbodi, Sanwer Road, Super Corridor, Khandwa Road, and Vijay Nagar. Across these 10 directory profiles, listed B.Tech programmes cover Computer Science and Engineering, Information Technology / Computer Science and Information Technology, Artificial Intelligence and Machine Learning, Data Science, Cyber Security and Internet of Things, Robotics and Automation, Electronics and Communication Engineering, Electrical Engineering, Mechanical Engineering, and Civil Engineering, alongside postgraduate engineering options on select campuses. Branch offerings differ by institute, and no single campus should be assumed to offer every listed specialization.
                         </p>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <h3 className="text-sm sm:text-base font-bold text-gray-900">
+                          B.Tech Admission Pathways &amp; Eligibility in Indore
+                        </h3>
                         <p>
-                          <strong className="font-semibold text-gray-800">Admission Pathways:</strong> Directory profiles reference multiple admission routes across institutions, including JEE Main and MP DTE counselling for several colleges, Class 12 merit where listed, GATE for certain postgraduate engineering programmes, and university or institute-level tests such as MU-SAT and Skill-CAT. Eligibility criteria, applicable entrance tests, and admission schedules vary by institution and programme, so students should check each college&apos;s latest official admission notification before applying.
+                          Directory profiles reference multiple admission routes across these institutions, including JEE Main and MP DTE counselling for RGPV-affiliated engineering colleges, Class 12 PCM merit where listed, GATE for certain postgraduate engineering programmes, and university-level tracks such as MU-SAT at Medi-Caps University or SUAS Entrance (SEET) and CUET UG alongside JEE Main at Symbiosis University of Applied Sciences. Eligibility criteria, minimum qualifying marks, applicable entrance tests, and admission schedules vary by institution and programme, so students should confirm each college&apos;s latest official admission notification before applying.
                         </p>
+                      </div>
+
+                      <div className="space-y-1.5">
+                        <h3 className="text-sm sm:text-base font-bold text-gray-900">
+                          Directory Scope &amp; Verification Note
+                        </h3>
                         <p>
-                          <strong className="font-semibold text-gray-800">Directory Note:</strong> Listed specializations and programme details reflect information currently recorded in the directory profiles and do not guarantee current-year admission availability; current-year branch availability and seat intake must be confirmed directly with the respective institution.
+                          Listed specializations, annual tuition fees, approvals, and programme details reflect information recorded in our verified directory profiles and do not guarantee current-year admission availability; current-year branch availability, seat intake, and reporting details should always be confirmed directly with the respective institution.
                         </p>
+                      </div>
+
+                      <div className="space-y-1.5 border-t border-gray-100 pt-4">
+                        <h3 className="text-sm sm:text-base font-bold text-gray-900">
+                          Related Engineering Guides &amp; Indore Campus Localities
+                        </h3>
                         <p>
-                          <strong className="font-semibold text-gray-800">Related Resources:</strong> Read more about{' '}
+                          Read more about{' '}
                           <Link
                             to="/useful-information#about-engineering-branch-trends"
                             className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
@@ -953,8 +1094,8 @@ function ExploreRoute({
                           .
                         </p>
                       </div>
-                    </details>
-                  </div>
+                    </div>
+                  </section>
                 )}
               </div>
             )}
