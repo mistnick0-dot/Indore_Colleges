@@ -43,6 +43,8 @@
   }
 }
 
-details.engineering-faq-item[open] > .engineering-faq-answer {
+details.engineering-faq-item[open] > .engineering-faq-answer,
+details.mba-faq-item[open] > .mba-faq-answer,
+details.mba-fee-details[open] > .mba-fee-details-body {
   animation: engineeringFaqReveal 0.22s ease-out;
 }

@@ -70,8 +70,8 @@ const CATEGORY_SEO: Record<string, CategorySeo> = {
     description: 'Explore MCA colleges in Indore with courses, fees and admission details. Compare computer application postgraduate institutes matching your goals.'
   },
   mba: {
-    title: 'MBA Colleges in Indore | Courses, Fees & Admission',
-    description: 'Explore MBA colleges in Indore with courses, fees and admission information. Compare management institutes and MBA study options.'
+    title: 'Best MBA Colleges in Indore 2026 | Fees & Admission',
+    description: 'Compare top MBA & PGDM colleges in Indore by annual and total fees, CAT, CMAT, NMAT & CUET-PG admissions, specializations, accreditations and placements.'
   },
   paramedical: {
     title: 'Paramedical Colleges in Indore | Courses, Fees & Admission',
@@ -133,6 +133,168 @@ const TOP_10_IDS_BY_STREAM: Record<string, string[]> = {
   medical: ['mgm-medical', 'saims', 'index-medical', 'shubhdeep-ayurved', 'medi-caps-university', 'sage-university', 'symbiosis-university', 'acropolis', 'davv', 'malwa-group-of-institutes'],
 };
 
+const MBA_FEE_DISPLAY_BY_ID: Record<string, string> = {
+  'iim-indore': '₹12.00 Lakhs (1st Year Course Fee) • ₹24.12 Lakhs Total Course Fee',
+  'symbiosis-university': '₹6.55 Lakhs/year (Pending direct verification)',
+  'nmims-indore': '₹10,00,000/year (NMAT-2026 reference; 2027–28 final fee offer-letter dependent; excl. ₹3,000 reg. & compulsory non-local hostel)',
+  'pimr': 'AFRC MP (2025–27): ₹95,000/sem (₹1,90,000/year; ₹3,80,000 total) • Deemed Univ. PG Campus: ₹1,25,000/sem (₹2,50,000/year; ₹5,00,000 total MBA Only; excl. ₹3,000 reg., hostel/mess & unresolved caution/exam fees)',
+  'malwa-group-of-institutes': '₹52,600/year (₹26,300/sem; ₹1,05,200 Total 2-Yr Tuition; 2025–27 AFRC/Mandatory Disclosure; optional transport ₹9,500/year; excl. exam fees)',
+  'acropolis': '₹79,500/year (₹39,750/sem; ₹1.59 Lakhs Total 2-Yr Tuition; 2025–26 & 2026–27 AFRC; excl. unresolved non-tuition charges)',
+  'sage-university': '₹90,000–₹2,50,000/year (Session 2027–28 across 6 tiers; excl. ₹3,000/sem exam, enrollment, uniform & optional hostel/bus; annual revision possible)',
+  'ims-davv': '₹81,004/year (₹1,62,008 2-Yr for 5 tracks; MBA Public Health: ₹90,580/year; Integrated MBA: ₹69,636/year in 2025–26, 2026–27 unverified; excl. service/alumni/caution/hostel charges)',
+  'jaipuria-indore': 'PGDM (AIU-recognized MBA equivalent • Batch 2027–29): ₹6.80 Lakhs (Yr 1) • ₹13.50 Lakhs Total (2-Yr; excl. ₹15,000 security & optional hostel)',
+  'ips-ibmr': '₹69,000/sem (₹1,38,000/year; ₹2,76,000 Total Regulated Fee for Main/IB; 2025–27 AFRC; FA: ₹68,000/sem; Sanwer: ₹29,000/sem; excl. unresolved non-tuition charges)',
+};
+
+type MbaFeeFrameworkItem = {
+  label: string;
+  fee: string;
+  details: string;
+};
+
+type MbaCardFeePresentation = {
+  primaryFee: string;
+  primaryBadge?: string;
+  secondaryLine?: string;
+  frameworks?: MbaFeeFrameworkItem[];
+  detailsSummary?: string;
+  detailsNote?: string;
+};
+
+const MBA_FEE_PRESENTATION_BY_ID: Record<string, MbaCardFeePresentation> = {
+  'iim-indore': {
+    primaryFee: '₹12.00 Lakhs (1st Year Course Fee)',
+    secondaryLine: '₹24.12 Lakhs Total Course Fee',
+  },
+  'symbiosis-university': {
+    primaryFee: '₹6.55 Lakhs/year',
+    primaryBadge: 'Pending direct verification',
+  },
+  'nmims-indore': {
+    primaryFee: '₹10,00,000/year',
+    primaryBadge: 'NMAT-2026 Reference • Offer-Letter Dependent (2027–28)',
+    secondaryLine: 'Annual Reference Fee • 2027–28 final fee confirmed in admission offer letter',
+    detailsSummary: 'Policy, integrated MBA & exclusions',
+    detailsNote:
+      'Published NMAT-2026 reference fee is ₹10,00,000/year; final 2027–28 tuition is stated in the offer letter. Excludes ₹3,000 non-refundable registration fee. Hostel is compulsory for non-local Indore students (tariff unverified). Integrated tracks (NCET 2026–27): MBA Tech CSE ₹3.00 Lakhs/year; B.Pharm + MBA ₹2.75 Lakhs/year.',
+  },
+  'pimr': {
+    primaryFee: 'Dual Admission / Regulatory Frameworks',
+    frameworks: [
+      {
+        label: 'AFRC MP (2025–27)',
+        fee: '₹1,90,000/year',
+        details: '₹95,000/sem • ₹3,80,000 total',
+      },
+      {
+        label: 'Deemed Univ. PG Campus',
+        fee: '₹2,50,000/year',
+        details: '₹1,25,000/sem • ₹5,00,000 total (MBA Only)',
+      },
+    ],
+    detailsSummary: 'Framework notes & exclusions',
+    detailsNote:
+      'AFRC MP and Deemed University PG Campus are separate admission/regulatory frameworks. Deemed University PG Campus total excludes ₹3,000 non-refundable registration fee, hostel/mess (₹10,000+/month), and unresolved caution/exam fees.',
+  },
+  'malwa-group-of-institutes': {
+    primaryFee: '₹52,600/year',
+    primaryBadge: '2025–27 AFRC / Mandatory Disclosure',
+    secondaryLine: '₹26,300/sem • ₹1,05,200 Total 2-Yr Tuition',
+    detailsSummary: 'Optional transport & exclusions',
+    detailsNote:
+      'Optional transport: ₹9,500/year separate (₹62,100/year if opted). Excludes university exam fees; hostel N.A.',
+  },
+  'acropolis': {
+    primaryFee: '₹79,500/year',
+    primaryBadge: '2025–26 & 2026–27 AFRC',
+    secondaryLine: '₹39,750/sem • ₹1.59 Lakhs Total 2-Yr Tuition',
+    detailsSummary: 'Exclusions',
+    detailsNote:
+      'Excludes unresolved non-tuition university, enrollment, exam, caution, and bus charges.',
+  },
+  'sage-university': {
+    primaryFee: '₹90,000–₹2,50,000/year',
+    primaryBadge: 'Session 2027–28 • 6 Specialization Tiers',
+    secondaryLine: 'Annual Tuition (varies by specialization; subject to university revision)',
+    detailsSummary: '6 specialization tiers & additional charges',
+    detailsNote:
+      'Annual tiers: Applied / Agri Business ₹90,000; Dual Specialization / Sustainability ₹1,10,000; Hospital Admin ₹1,25,000; Sunstone / College Dekho ₹1,60,000; Diorama LSCM / AI ₹2,00,000; SAGE Global Honors MBA ₹2,50,000. Mandatory add-ons: ₹1,600 reg., ₹1,500 enrollment, ₹3,000/sem exam, ₹5,500 tentative uniform. Optional: Bus ₹17,000–₹22,000/yr; Hostel ₹80,000–₹1,30,000/yr + ₹5,000 caution (2026–27 ref.).',
+  },
+  'ims-davv': {
+    primaryFee: '₹81,004/year',
+    primaryBadge: '2026–27 DAVV CUET-PG Brochure',
+    secondaryLine: '₹1,62,008 (2-Yr across 5 tracks) • MBA Public Health: ₹90,580/year',
+    detailsSummary: 'Track breakdown, Integrated MBA & exclusions',
+    detailsNote:
+      '₹81,004/year covers E-Commerce, Financial Admin, HR, Marketing & Hospital Admin; MBA Public Health is ₹90,580/year (2026–27). 5-Yr Integrated MBA was ₹69,636/year in 2025–26 (2026–27 fee unverified). Excludes Student Services (₹7,450/yr boys; ₹7,010/yr girls), ₹4,000 caution, ₹500 alumni, and optional ₹22,500 hostel room rent.',
+  },
+  'jaipuria-indore': {
+    primaryBadge: 'PGDM (AIU-recognized MBA equivalent)',
+    primaryFee: '₹6.80 Lakhs (Yr 1)',
+    secondaryLine: '₹13.50 Lakhs Total (2-Yr • Batch 2027–29)',
+    detailsSummary: 'Security deposit & hostel',
+    detailsNote:
+      'Year 1: ₹6,80,000; Year 2: ₹6,70,000 (Batch 2027–29). Excludes ₹15,000 refundable security deposit and optional hostel charges (AC Double ₹1,15,000/yr + GST in 2026–27 schedule).',
+  },
+  'ips-ibmr': {
+    primaryFee: '₹1,38,000/year',
+    primaryBadge: 'Main Indore MBA / IB • 2025–27 AFRC',
+    secondaryLine: '₹69,000/sem • ₹2,76,000 Total Regulated Fee • FA: ₹68,000/sem • Sanwer: ₹29,000/sem',
+    detailsSummary: 'Track totals & exclusions',
+    detailsNote:
+      'MBA Financial Administration: ₹68,000/sem (₹1,36,000/year; ₹2,72,000 total). Sanwer Campus MBA: ₹29,000/sem (₹58,000/year; ₹1,16,000 total). Excludes unresolved university exam, enrollment, caution, and hostel charges.',
+  },
+};
+
+export function getMbaCardFeeLabel(institute: Institute): string {
+  const mbaCourse = (institute.coursesList || []).find(course =>
+    /\b(mba|pgdm|pgp\/mba)\b/i.test(course.name) && !/integrated|tech|executive/i.test(course.name)
+  ) || (institute.coursesList || []).find(course => /\b(mba|pgdm|pgp)\b/i.test(course.name));
+
+  if (!mbaCourse) {
+    return 'MBA fee not listed';
+  }
+
+  const rawCourseFee = normalizeSeoText(mbaCourse.fees);
+  if (!rawCourseFee || /^(varies|contact|not\s)/i.test(rawCourseFee)) {
+    return 'MBA fee not listed';
+  }
+
+  if (MBA_FEE_DISPLAY_BY_ID[institute.id]) {
+    return MBA_FEE_DISPLAY_BY_ID[institute.id];
+  }
+
+  const academicYear = normalizeSeoText(mbaCourse.academicYear);
+  return academicYear && !rawCourseFee.includes(academicYear)
+    ? `${rawCourseFee} (${academicYear})`
+    : rawCourseFee;
+}
+
+function getMbaCardFeePresentation(institute: Institute): MbaCardFeePresentation {
+  const mbaCourse = (institute.coursesList || []).find(course =>
+    /\b(mba|pgdm|pgp\/mba)\b/i.test(course.name) && !/integrated|tech|executive/i.test(course.name)
+  ) || (institute.coursesList || []).find(course => /\b(mba|pgdm|pgp)\b/i.test(course.name));
+
+  if (!mbaCourse) {
+    return { primaryFee: 'MBA fee not listed' };
+  }
+
+  const rawCourseFee = normalizeSeoText(mbaCourse.fees);
+  if (!rawCourseFee || /^(varies|contact|not\s)/i.test(rawCourseFee)) {
+    return { primaryFee: 'MBA fee not listed' };
+  }
+
+  if (MBA_FEE_PRESENTATION_BY_ID[institute.id]) {
+    return MBA_FEE_PRESENTATION_BY_ID[institute.id];
+  }
+
+  const academicYear = normalizeSeoText(mbaCourse.academicYear);
+  return {
+    primaryFee: rawCourseFee,
+    primaryBadge: academicYear || undefined,
+  };
+}
+
 const HOMEPAGE_SEO = {
   title: 'Best Colleges in Indore | Compare Courses & Fees',
   description: 'Explore the best colleges in Indore for Engineering, MBA, BBA, BCA, Medical and more. Compare courses, fees, placements and admission details.',
@@ -145,6 +307,7 @@ const HOMEPAGE_SEO = {
 const SEO_ORIGIN = 'https://indorecolleges.in';
 export const COLLEGE_JSON_LD_ID = 'college-profile-seo-jsonld';
 export const ENGINEERING_JSON_LD_ID = 'engineering-category-seo-jsonld';
+export const MBA_JSON_LD_ID = 'mba-category-seo-jsonld';
 
 export type PageSeo = {
   title: string;
@@ -281,9 +444,15 @@ export function getCollegeJsonLd(college: Institute, canonical: string, descript
   };
 }
 
-export function getEngineeringCategoryJsonLd(institutes: Institute[], description: string) {
-  const canonical = `${SEO_ORIGIN}/explore/engineering`;
-  const top10Ids = TOP_10_IDS_BY_STREAM.engineering || [];
+function getCategoryJsonLd(
+  streamKey: 'engineering' | 'mba',
+  pageName: string,
+  breadcrumbName: string,
+  institutes: Institute[],
+  description: string,
+) {
+  const canonical = `${SEO_ORIGIN}/explore/${streamKey}`;
+  const top10Ids = TOP_10_IDS_BY_STREAM[streamKey] || [];
   const top10Colleges = top10Ids
     .map(collegeId => institutes.find(institute => institute.id === collegeId))
     .filter((institute): institute is Institute => Boolean(institute));
@@ -294,7 +463,7 @@ export function getEngineeringCategoryJsonLd(institutes: Institute[], descriptio
       {
         '@type': 'CollectionPage',
         '@id': `${canonical}#webpage`,
-        name: 'Best Engineering & B.Tech Colleges in Indore',
+        name: pageName,
         url: canonical,
         description,
         isPartOf: { '@id': `${SEO_ORIGIN}/#website` },
@@ -308,13 +477,13 @@ export function getEngineeringCategoryJsonLd(institutes: Institute[], descriptio
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home', item: `${SEO_ORIGIN}/` },
           { '@type': 'ListItem', position: 2, name: 'Explore Streams', item: `${SEO_ORIGIN}/explore` },
-          { '@type': 'ListItem', position: 3, name: 'Engineering', item: canonical }
+          { '@type': 'ListItem', position: 3, name: breadcrumbName, item: canonical }
         ]
       },
       {
         '@type': 'ItemList',
         '@id': `${canonical}#itemlist`,
-        name: 'Best Engineering & B.Tech Colleges in Indore',
+        name: pageName,
         url: canonical,
         numberOfItems: top10Colleges.length,
         itemListOrder: 'https://schema.org/ItemListOrderAscending',
@@ -327,6 +496,26 @@ export function getEngineeringCategoryJsonLd(institutes: Institute[], descriptio
       }
     ]
   };
+}
+
+export function getEngineeringCategoryJsonLd(institutes: Institute[], description: string) {
+  return getCategoryJsonLd(
+    'engineering',
+    'Best Engineering & B.Tech Colleges in Indore',
+    'Engineering',
+    institutes,
+    description,
+  );
+}
+
+export function getMbaCategoryJsonLd(institutes: Institute[], description: string) {
+  return getCategoryJsonLd(
+    'mba',
+    'Best MBA Colleges in Indore',
+    'MBA',
+    institutes,
+    description,
+  );
 }
 
 function upsertJsonLdScript(id: string, data: Record<string, unknown>) {
@@ -346,10 +535,19 @@ function removeJsonLdScript(id: string) {
   document.head.querySelectorAll(`script#${id}`).forEach(script => script.remove());
 }
 
+const ROUTE_JSON_LD_IDS = [COLLEGE_JSON_LD_ID, ENGINEERING_JSON_LD_ID, MBA_JSON_LD_ID];
+
+function clearOtherRouteJsonLdScripts(activeId?: string) {
+  ROUTE_JSON_LD_IDS.forEach(id => {
+    if (id !== activeId) {
+      removeJsonLdScript(id);
+    }
+  });
+}
+
 export function syncRouteJsonLd(pathname: string, institutes: Institute[], seo: PageSeo | null) {
   if (!seo) {
-    removeJsonLdScript(COLLEGE_JSON_LD_ID);
-    removeJsonLdScript(ENGINEERING_JSON_LD_ID);
+    clearOtherRouteJsonLdScripts();
     return;
   }
 
@@ -358,14 +556,16 @@ export function syncRouteJsonLd(pathname: string, institutes: Institute[], seo: 
     : undefined;
 
   if (college) {
-    removeJsonLdScript(ENGINEERING_JSON_LD_ID);
+    clearOtherRouteJsonLdScripts(COLLEGE_JSON_LD_ID);
     upsertJsonLdScript(COLLEGE_JSON_LD_ID, getCollegeJsonLd(college, seo.canonical, seo.description, seo.image));
   } else if (pathname === '/explore/engineering') {
-    removeJsonLdScript(COLLEGE_JSON_LD_ID);
+    clearOtherRouteJsonLdScripts(ENGINEERING_JSON_LD_ID);
     upsertJsonLdScript(ENGINEERING_JSON_LD_ID, getEngineeringCategoryJsonLd(institutes, seo.description));
+  } else if (pathname === '/explore/mba') {
+    clearOtherRouteJsonLdScripts(MBA_JSON_LD_ID);
+    upsertJsonLdScript(MBA_JSON_LD_ID, getMbaCategoryJsonLd(institutes, seo.description));
   } else {
-    removeJsonLdScript(COLLEGE_JSON_LD_ID);
-    removeJsonLdScript(ENGINEERING_JSON_LD_ID);
+    clearOtherRouteJsonLdScripts();
   }
 }
 
@@ -847,7 +1047,7 @@ function ExploreRoute({
               <StreamSelector onSelectStream={stream => setSelectedStream(stream)} />
             ) : (
               <div className="space-y-6">
-                {selectedStream === 'engineering' && (
+                {(selectedStream === 'engineering' || selectedStream === 'mba') && (
                   <nav aria-label="Breadcrumb" className="text-xs sm:text-sm font-medium text-gray-500">
                     <ol className="flex flex-wrap items-center gap-1.5">
                       <li>
@@ -867,7 +1067,7 @@ function ExploreRoute({
                         →
                       </li>
                       <li aria-current="page" className="font-semibold text-gray-900">
-                        Engineering
+                        {STREAM_DISPLAY_NAMES[selectedStream]}
                       </li>
                     </ol>
                   </nav>
@@ -875,14 +1075,26 @@ function ExploreRoute({
 
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-2xl border border-gray-200/60 shadow-xs">
                   <div className="flex items-center space-x-4">
-                    <button
-                      id="btn-back-to-streams"
-                      onClick={() => setSelectedStream(null)}
-                      className="p-2.5 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-xl text-gray-700 transition flex items-center justify-center cursor-pointer"
-                      title="Back to Streams"
-                    >
-                      <ChevronLeft className="h-5 w-5 stroke-[2.5]" />
-                    </button>
+                    {selectedStream === 'mba' ? (
+                      <Link
+                        id="btn-back-to-streams"
+                        to="/explore"
+                        className="p-2.5 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-xl text-gray-700 transition flex items-center justify-center cursor-pointer"
+                        title="Back to Streams"
+                        aria-label="Back to Streams"
+                      >
+                        <ChevronLeft className="h-5 w-5 stroke-[2.5]" />
+                      </Link>
+                    ) : (
+                      <button
+                        id="btn-back-to-streams"
+                        onClick={() => setSelectedStream(null)}
+                        className="p-2.5 bg-gray-50 hover:bg-gray-100 border border-gray-200 rounded-xl text-gray-700 transition flex items-center justify-center cursor-pointer"
+                        title="Back to Streams"
+                      >
+                        <ChevronLeft className="h-5 w-5 stroke-[2.5]" />
+                      </button>
+                    )}
                     <div>
                       <span className="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-widest text-red-600 bg-red-50 px-2 py-0.5 rounded-md">
                         <Sparkles className="h-3 w-3 animate-pulse text-amber-500" />
@@ -891,11 +1103,13 @@ function ExploreRoute({
                       <h1 className="text-xl sm:text-2xl font-black text-gray-900 mt-1 flex items-center gap-2">
                         {selectedStream === 'engineering'
                           ? 'Best Engineering & B.Tech Colleges in Indore'
-                          : `Top 10 ${STREAM_DISPLAY_NAMES[selectedStream] || selectedStream} Colleges in Indore`}
+                          : selectedStream === 'mba'
+                            ? 'Best MBA Colleges in Indore'
+                            : `Top 10 ${STREAM_DISPLAY_NAMES[selectedStream] || selectedStream} Colleges in Indore`}
                       </h1>
                     </div>
                   </div>
-                  {selectedStream === 'engineering' ? (
+                  {(selectedStream === 'engineering' || selectedStream === 'mba') ? (
                     <Link
                       id="link-all-streams"
                       to="/explore"
@@ -927,15 +1141,20 @@ function ExploreRoute({
                       <div className="bg-white rounded-3xl border border-gray-200/60 shadow-sm overflow-hidden divide-y divide-gray-150">
                         {finalTop10.map((inst: Institute, index: number) => {
                           const rank = index + 1;
+                          const mbaFeeInfo = selectedStream === 'mba' ? getMbaCardFeePresentation(inst) : null;
                           return (
                             <motion.div
                               key={inst.id}
                               initial={false}
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ delay: index * 0.04 }}
-                              className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-red-50/5 transition duration-150 group"
+                              className={`p-5 sm:p-6 flex flex-col sm:flex-row justify-between gap-4 hover:bg-red-50/5 transition duration-150 group ${
+                                selectedStream === 'mba' ? 'sm:items-start' : 'sm:items-center'
+                              }`}
                             >
-                              <div className="flex items-start sm:items-center space-x-4">
+                              <div className={`flex items-start space-x-3.5 sm:space-x-4 ${
+                                selectedStream === 'mba' ? 'flex-1 min-w-0' : 'sm:items-center'
+                              }`}>
                                 <div className={`h-11 w-11 rounded-xl flex items-center justify-center font-black text-sm shrink-0 border ${
                                   rank === 1 ? 'bg-amber-500/10 text-amber-600 border-amber-200' :
                                   rank === 2 ? 'bg-slate-400/10 text-slate-600 border-slate-200' :
@@ -945,7 +1164,7 @@ function ExploreRoute({
                                   #{rank}
                                 </div>
 
-                                <div className="space-y-1">
+                                <div className={selectedStream === 'mba' ? 'space-y-1.5 flex-1 min-w-0' : 'space-y-1'}>
                                   <div>
                                     <Link
                                       to={`/college/${inst.id}`}
@@ -954,17 +1173,75 @@ function ExploreRoute({
                                       {inst.name}
                                     </Link>
                                   </div>
-                                  <div className="flex items-center space-x-3 text-xs text-gray-400 font-bold">
+                                  <div className={selectedStream === 'mba'
+                                    ? 'flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-gray-500 font-bold'
+                                    : 'flex items-center space-x-3 text-xs text-gray-400 font-bold'}>
                                     <span>📍 {inst.location}</span>
                                     <span>•</span>
                                     <span>⭐ {inst.rating} Rating</span>
-                                    {inst.feePerAnnum && (
+                                    {selectedStream !== 'mba' && inst.feePerAnnum && (
                                       <>
                                         <span>•</span>
                                         <span>₹{(inst.feePerAnnum / 1000).toFixed(0)}k/year</span>
                                       </>
                                     )}
                                   </div>
+
+                                  {selectedStream === 'mba' && mbaFeeInfo && (
+                                    <div className="pt-1 space-y-1.5 max-w-2xl">
+                                      {mbaFeeInfo.frameworks ? (
+                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                                          {mbaFeeInfo.frameworks.map(framework => (
+                                            <div
+                                              key={framework.label}
+                                              className="rounded-xl border border-gray-200/80 bg-gray-50/75 px-3 py-2"
+                                            >
+                                              <p className="text-[10px] font-bold uppercase tracking-wide text-gray-500">
+                                                {framework.label}
+                                              </p>
+                                              <p className="text-sm font-extrabold text-gray-900 mt-0.5">
+                                                {framework.fee}
+                                              </p>
+                                              <p className="text-[11px] font-medium text-gray-600 mt-0.5 leading-snug">
+                                                {framework.details}
+                                              </p>
+                                            </div>
+                                          ))}
+                                        </div>
+                                      ) : (
+                                        <div className="rounded-xl border border-gray-200/75 bg-gray-50/70 px-3 py-2">
+                                          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                                            <span className="text-sm font-extrabold text-gray-900">
+                                              {mbaFeeInfo.primaryFee}
+                                            </span>
+                                            {mbaFeeInfo.primaryBadge && (
+                                              <span className="inline-flex items-center rounded-md bg-orange-50 px-2 py-0.5 text-[10px] font-bold text-orange-700 border border-orange-200/70">
+                                                {mbaFeeInfo.primaryBadge}
+                                              </span>
+                                            )}
+                                          </div>
+                                          {mbaFeeInfo.secondaryLine && (
+                                            <p className="text-xs font-medium text-gray-600 mt-0.5 leading-snug">
+                                              {mbaFeeInfo.secondaryLine}
+                                            </p>
+                                          )}
+                                        </div>
+                                      )}
+
+                                      {mbaFeeInfo.detailsNote && (
+                                        <details className="mba-fee-details group/fee">
+                                          <summary className="inline-flex items-center gap-1.5 text-[11px] font-bold text-orange-700 hover:text-orange-800 cursor-pointer list-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 rounded [&::-webkit-details-marker]:hidden">
+                                            <Plus className="h-3.5 w-3.5 group-open/fee:hidden" aria-hidden="true" />
+                                            <Minus className="hidden h-3.5 w-3.5 group-open/fee:block" aria-hidden="true" />
+                                            <span>{mbaFeeInfo.detailsSummary || 'Fee details & exclusions'}</span>
+                                          </summary>
+                                          <p className="mba-fee-details-body mt-1.5 rounded-lg border border-gray-200/80 bg-white px-2.5 py-2 text-[11px] leading-relaxed text-gray-600">
+                                            {mbaFeeInfo.detailsNote}
+                                          </p>
+                                        </details>
+                                      )}
+                                    </div>
+                                  )}
                                 </div>
                               </div>
 
@@ -1160,6 +1437,118 @@ function ExploreRoute({
                           </p>
                         </div>
                       </details>
+                    </div>
+                  </section>
+                )}
+
+                {selectedStream === 'mba' && (
+                  <section
+                    id="mba-information-guide"
+                    aria-labelledby="mba-guide-heading"
+                    className="max-w-4xl mx-auto w-full rounded-2xl border border-gray-200/70 bg-white p-5 sm:p-6 shadow-xs space-y-4"
+                  >
+                    <h2
+                      id="mba-guide-heading"
+                      className="text-base sm:text-lg font-extrabold text-gray-900"
+                    >
+                      MBA Colleges in Indore – Information Guide
+                    </h2>
+
+                    <div className="divide-y divide-gray-200 overflow-hidden rounded-xl border border-gray-200/80 bg-white">
+                      {[
+                        {
+                          question: 'What should students know about MBA colleges in Indore?',
+                          answer: (
+                            <p>
+                              Explore our featured directory of 10 MBA and PGDM colleges in Indore, spanning an Institution of National Importance (Indian Institute of Management Indore), a state university teaching department (Institute of Management Studies, DAVV), deemed and private universities (SVKM&apos;s NMIMS Indore Campus, Symbiosis University of Applied Sciences, SAGE University), an autonomous PGDM business school (Jaipuria Institute of Management), and autonomous or affiliated management and multi-stream institutes (Prestige Institute of Management &amp; Research, IPS Academy Institute of Business Management, Acropolis Institute of Technology and Research, and Malwa Group of Institutes). Featured campuses are located across Rau, Super Corridor, Scheme 54, Limbodi, Bypass Road (Manglia), Takshashila Campus, Dakachya, and Rajendra Nagar, with institutional recognitions and accreditations listed on each profile (including EQUIS, AACSB, AMBA, UGC, AICTE, AIU, NAAC, and NBA where recorded).
+                            </p>
+                          ),
+                        },
+                        {
+                          question: 'What are the MBA and PGDM fee structures in Indore?',
+                          answer: (
+                            <p>
+                              MBA and PGDM fee structures in Indore vary significantly by institution type, and students should distinguish between annual tuition fees and total 2-year programme fees. Across the 10 featured profiles, IMS-DAVV lists ₹81,004/year (₹1,62,008 2-year brochure fee across five core MBA tracks) and ₹90,580/year for MBA Public Health in its 2026–27 brochure, IPS Academy IBMR lists ₹69,000/semester (₹1,38,000/year; ₹2,76,000 total regulated fee for main Indore MBA, ₹68,000/semester for MBA Financial Administration, and ₹29,000/semester for Sanwer Campus), PIMR shows two separate frameworks—₹95,000/semester (₹1,90,000/year; ₹3,80,000 total) in AFRC MP 2025–27 records and ₹1,25,000/semester (₹2,50,000/year; ₹5,00,000 total MBA fee) in its Deemed University PG Campus circular—Malwa Group of Institutes lists ₹52,600/year (₹1,05,200 total 2-year tuition, excluding optional ₹9,500/year transport and exam fees), Acropolis lists ₹39,750/semester (₹79,500/year; ₹1.59 Lakhs total 2-year tuition for 2025–26 and 2026–27), and SAGE University lists ₹90,000 to ₹2,50,000/year for Session 2027–28 across six specialization tiers (subject to university revision). Among national, private, and standalone B-school profiles, Symbiosis University of Applied Sciences lists ₹6.55 Lakhs per year (pending direct source verification), Jaipuria Institute of Management lists ₹6,80,000 in Year 1 and ₹6,70,000 in Year 2 (₹13,50,000 total 2-year PGDM fee for Batch 2027–29), NMIMS Indore lists ₹10,00,000/year as its NMAT-2026 reference MBA fee (with final 2027–28 fees specified in the admission offer letter), and IIM Indore lists ₹12.00 Lakhs 1st-year PGP/MBA fees (₹24.12 Lakhs total course fee, while PGP-HRM is ₹10,35,000/year). Review the annual vs total programme fee notes on each listing and open the institute profile for the full course-level breakdown, inclusions, and current-session fee schedule.
+                            </p>
+                          ),
+                        },
+                        {
+                          question: 'Which entrance exams are accepted for MBA admission?',
+                          answer: (
+                            <div className="space-y-2.5">
+                              <p>
+                                Accepted MBA entrance exams vary by institution and programme. IIM Indore admits candidates to its 2-year PGP/MBA and PGP-HRM programmes via CAT percentile followed by Written Ability Test (WAT) and Personal Interview (PI), while its 1-year EPGP accepts GMAT, GRE, or CAT with PI. NMIMS Indore conducts MBA admissions through NMAT by GMAC plus Competency Assessment and Personal Interview. IMS-DAVV admits 2-year MBA candidates via CUET-PG and DAVV centralized counseling. AICTE-approved and DAVV-affiliated institutes such as Acropolis and IPS-IBMR use CMAT and MP DTE centralized counseling (with IPS-IBMR also referencing graduation-mark College Level Counselling where applicable). Jaipuria Institute of Management accepts CAT, XAT, CMAT, MAT, or GMAT scores followed by Case Analysis / Group Discussion and Personal Interview; Symbiosis University of Applied Sciences lists Skill-CAT, SNAP, CAT, MAT, CMAT, XAT, and MAH-CET; and SAGE University lists SAGE Entrance Exam (SEE), applicable national tests, or qualifying merit.
+                              </p>
+                              <p>
+                                Separately, students looking for 5-year Integrated MBA or IPM pathways right after Class 12 can explore IIM Indore&apos;s Integrated Programme in Management (IPM) via IPMAT, IMS-DAVV&apos;s Integrated MBA via CUET-UG, or NMIMS Indore&apos;s 5-year MBA Tech and MBA Pharma Tech programmes (via NMIMS-CET).
+                              </p>
+                            </div>
+                          ),
+                        },
+                        {
+                          question: 'Which MBA specializations are available in Indore?',
+                          answer: (
+                            <div className="space-y-2.5">
+                              <p>
+                                Across the 10 featured profiles, listed MBA and PGDM specializations cover General Management, Marketing Management, Finance and Financial Administration, Human Resource Management (including PGP-HRM), Business Analytics and Data Analytics, Operations / Production &amp; Operations, Logistics and Supply Chain Management, Banking Financial Services and Insurance (BFSI), Strategy and Business Intelligence, Information Technology / Systems, International Business, Digital Marketing, Retail Management, E-Commerce, Advertising &amp; Public Relations, Hospital Administration, Public Health, Disaster Management, Agri Business Management, and Event Management. Specializations differ by institute, and no single campus offers every listed track.
+                              </p>
+                              <p>
+                                Read more about{' '}
+                                <Link
+                                  to="/useful-information#trending-bba-mba-branches"
+                                  className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                                >
+                                  Trending BBA &amp; MBA Branches
+                                </Link>
+                                .
+                              </p>
+                            </div>
+                          ),
+                        },
+                        {
+                          question: 'How should students compare MBA placements and ROI?',
+                          answer: (
+                            <div className="space-y-2.5">
+                              <p>
+                                When evaluating MBA placements and return on investment (ROI), compare each institute&apos;s reported average and highest placement packages alongside total 2-year programme fees, curriculum structure, and recruiter mix rather than looking at a single headline figure. Among featured profiles, national and standalone management schools such as IIM Indore and Jaipuria Institute of Management report higher average packages alongside higher total tuition, whereas state university and regulated regional institutes such as IMS-DAVV, PIMR, and IPS-IBMR pair lower tuition fees with regional corporate placements. Note that multi-stream university profiles may report institute-wide placement highlights across multiple degrees rather than MBA-only outcomes, so applicants should verify MBA-specific placement reports, median vs average figures, and the reporting year directly with each college.
+                              </p>
+                              <p>
+                                You can also browse{' '}
+                                <Link
+                                  to="/reviews/pg-college"
+                                  className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                                >
+                                  PG College Reviews
+                                </Link>
+                                .
+                              </p>
+                            </div>
+                          ),
+                        },
+                        {
+                          question: 'What is the difference between MBA and PGDM?',
+                          answer: (
+                            <p>
+                              An MBA (Master of Business Administration) is a postgraduate degree conferred by universities, Institutes of National Importance under the IIM Act (such as IIM Indore&apos;s PGP/MBA), state university teaching departments (such as IMS-DAVV), deemed or private universities (such as NMIMS Indore, Symbiosis University of Applied Sciences, and SAGE University), and university-affiliated or autonomous colleges (such as PIMR, Acropolis, Malwa Group of Institutes, and IPS-IBMR). A PGDM (Post Graduate Diploma in Management) is a postgraduate management diploma offered by AICTE-approved autonomous business schools—on this list, Jaipuria Institute of Management offers a 2-year PGDM that is AICTE-approved, NBA-accredited, and recognized by the Association of Indian Universities (AIU) as equivalent to an MBA. When comparing MBA and PGDM options, applicants should verify AICTE/UGC approvals, AIU equivalence (for PGDM), accreditation status, curriculum updates, and total fee structure.
+                            </p>
+                          ),
+                        },
+                      ].map(item => (
+                        <details key={item.question} className="mba-faq-item group">
+                          <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 sm:px-5 sm:py-4 text-left transition-colors hover:bg-orange-50/40 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-orange-500 [&::-webkit-details-marker]:hidden">
+                            <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-open:text-orange-600 transition-colors">
+                              {item.question}
+                            </h3>
+                            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-orange-600 transition-colors group-hover:border-orange-500 group-hover:bg-orange-500 group-hover:text-white">
+                              <Plus className="h-4 w-4 group-open:hidden" aria-hidden="true" />
+                              <Minus className="hidden h-4 w-4 group-open:block" aria-hidden="true" />
+                            </span>
+                          </summary>
+                          <div className="mba-faq-answer border-t border-gray-100 px-4 pb-4 pt-3 sm:px-5 text-xs sm:text-sm leading-relaxed text-gray-600">
+                            {item.answer}
+                          </div>
+                        </details>
+                      ))}
                     </div>
                   </section>
                 )}

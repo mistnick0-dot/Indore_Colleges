@@ -62,7 +62,27 @@ export const INDORE_INSTITUTES: Institute[] = [
       {
         name: 'Master of Business Administration [MBA]',
         duration: '2 Years',
-        fees: '₹90,000 Total Fees',
+        fees: '₹52,600/year (₹26,300/sem; ₹1,05,200 Total 2-Yr Tuition; optional transport ₹9,500/year; excl. RGPV exam fees; hostel N.A.)',
+        academicYear: '2026–27',
+        programmeLevel: 'PG',
+        sourceUrl: 'https://web.afrcmp.org/feesinformation/frm_showinstitutes.aspx',
+        sourceStatus: 'verified',
+        feeHistory: [
+          {
+            fee: '₹26,300/sem (₹52,600/year; ₹1,05,200 Total Tuition)',
+            description: 'AFRC MP regulated MBA tuition for Malwa Institute of Science & Technology [1951] (exam fees separate per university calendar; optional transport ₹9,500/year; hostel N.A.).',
+            academicYear: '2026–27',
+            sourceUrl: 'https://web.afrcmp.org/feesinformation/frm_showinstitutes.aspx',
+            sourceStatus: 'verified'
+          },
+          {
+            fee: '₹26,300/sem (₹52,600/year; ₹1,05,200 Total Tuition)',
+            description: 'AFRC MP regulated MBA tuition [1951] and MIST AICTE Mandatory Disclosure state-approved fee (optional transport ₹9,500/year; ₹62,100/year total with transport).',
+            academicYear: '2025–26',
+            sourceUrl: 'https://web.afrcmp.org/feesinformation/frm_showinstitutes.aspx',
+            sourceStatus: 'verified'
+          }
+        ],
         specializations: [
           'Marketing',
           'Human Resource',
@@ -364,23 +384,59 @@ export const INDORE_INSTITUTES: Institute[] = [
         name: 'Post Graduate Programme in Management [PGP/MBA]',
         duration: '2 Years',
         fees: '₹12.00 Lakhs (1st Year Course Fee; ₹24.12 Lakhs Total Course Fee)',
+        academicYear: 'Batch 2026–28 (AY 2026–27 & AY 2027–28)',
+        programmeLevel: 'PG',
+        sourceStatus: 'verified',
+        feeHistory: [
+          {
+            fee: '₹12,00,000/year (₹24,00,000 2-Yr Course Fee; ₹24,11,800 w/ Alumni+GST; ₹25,15,800 Grand Total)',
+            description: 'IIM Indore PGP Batch 2026–28 official fee circular (Indian students through CAT): ₹4,00,000/term course fee (3 terms/year) + ₹50,000 refundable caution deposit + ₹54,000 Yr 1 mess deposit + ₹11,800 Alumni Fee incl. 18% GST. Excludes Yr 2 mess (actuals) and textbooks.',
+            academicYear: '2026–28',
+            sourceStatus: 'verified'
+          }
+        ],
         specializations: ['General Management']
       },
       {
         name: 'Post Graduate Programme in Human Resource Management [PGP-HRM]',
         duration: '2 Years',
-        fees: '₹12.00 Lakhs (1st Year Course Fee)',
+        fees: '₹10,35,000/year (1st Year Course Fee; ₹20,70,000 2-Yr Course Fee)',
+        academicYear: 'Batch 2026–28 (AY 2026–27 & AY 2027–28)',
+        programmeLevel: 'PG',
+        sourceStatus: 'verified',
+        feeHistory: [
+          {
+            fee: '₹10,35,000/year (₹20,70,000 2-Yr Course Fee; ₹21,85,800 Grand Total w/ Caution, Yr 1 Mess & Alumni+GST)',
+            description: 'IIM Indore PGP-HRM Batch 2026–28 official fee circular: ₹3,45,000/term course fee (3 terms/year) + ₹50,000 refundable caution deposit + ₹54,000 Yr 1 mess deposit + ₹11,800 Alumni Fee incl. 18% GST. Excludes Yr 2 mess (actuals) and textbooks.',
+            academicYear: '2026–28',
+            sourceStatus: 'verified'
+          }
+        ],
         specializations: ['Human Resource Management']
       },
       {
         name: 'Five Year Integrated Programme in Management [IPM]',
         duration: '5 Years',
-        fees: '₹6.00 Lakhs/Yr (Years 1–3) + PGP Fees (Years 4–5)'
+        fees: '₹6.00 Lakhs/Yr (Years 1–3) + PGP Fees (Years 4–5)',
+        academicYear: 'Batch IV & V (Yrs 4–5: AY 2026–28)',
+        programmeLevel: 'UG',
+        sourceStatus: 'verified'
       },
       {
         name: 'Executive Post Graduate Programme in Management [EPGP]',
         duration: '1 Year',
-        fees: '₹26.77 Lakhs (Total Fees)'
+        fees: '₹26.77 Lakhs (Total Fees)',
+        academicYear: 'Batch 2027–28',
+        programmeLevel: 'PG',
+        sourceStatus: 'verified',
+        feeHistory: [
+          {
+            fee: '₹26,76,800 Total Fee (Indian Nationals)',
+            description: 'IIM Indore EPGP Batch 2027–28 official fee structure: ₹26,40,000 Programme Fee + ₹25,000 refundable caution deposit (net of Group Health Insurance actuals) + ₹11,800 Alumni Fee w/ 18% GST. Excludes international immersion travel, visa, and international board.',
+            academicYear: '2027–28',
+            sourceStatus: 'verified'
+          }
+        ]
       },
       {
         name: 'Post Graduate Programme in Management for Working Executives [PGPMX]',
@@ -858,7 +914,27 @@ export const INDORE_INSTITUTES: Institute[] = [
       {
         name: 'Master of Business Administration [MBA]',
         duration: '2 Years',
-        fees: '₹1.59 Lakhs Total Tuition (2026 estimate)',
+        fees: '₹1.59 Lakhs Total Tuition (₹79,500/year; ₹39,750/sem; 2025–26 & 2026–27 AFRC; excl. unresolved non-tuition charges)',
+        academicYear: '2026–27',
+        programmeLevel: 'PG',
+        sourceUrl: 'https://web.afrcmp.org/feesinformation/frm_showinstitutes.aspx',
+        sourceStatus: 'verified',
+        feeHistory: [
+          {
+            fee: '₹39,750/sem (₹79,500/year; ₹1,59,000 Total Tuition)',
+            description: 'AFRC MP regulated MBA tuition for AITR [3692] per Appellate Authority Order dated 24.09.2025 (Appeal No. 41/2025). Non-tuition university, exam, caution, and bus charges unresolved.',
+            academicYear: '2026–27',
+            sourceUrl: 'https://web.afrcmp.org/feesinformation/frm_showinstitutes.aspx',
+            sourceStatus: 'verified'
+          },
+          {
+            fee: '₹39,750/sem (₹79,500/year; ₹1,59,000 Total Tuition)',
+            description: 'AFRC MP regulated MBA tuition for AITR [3692] per Appellate Authority Order dated 24.09.2025 (Appeal No. 41/2025). Non-tuition university, exam, caution, and bus charges unresolved.',
+            academicYear: '2025–26',
+            sourceUrl: 'https://web.afrcmp.org/feesinformation/frm_showinstitutes.aspx',
+            sourceStatus: 'verified'
+          }
+        ],
         specializations: ['Marketing', 'Finance', 'Human Resource Management', 'Business Analytics']
       },
       {
@@ -1021,6 +1097,8 @@ export const INDORE_INSTITUTES: Institute[] = [
         name: 'Master of Business Administration [MBA]',
         duration: '2 Years',
         fees: '₹6.55 Lakhs (Per Year)',
+        programmeLevel: 'PG',
+        sourceStatus: 'pending-direct-source',
         specializations: [
           'Banking Financial Services and Insurance (BFSI)',
           'Logistics and Supply Chain Management',
@@ -1343,7 +1421,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'UGC Recognized Private University, AICTE, BCI & PCI Approved, NAAC A+ Accredited',
     selectionCriteria: 'Entrance-based and merit-based. Admission via SAGE Entrance Exam (SEE), JEE Main / national exams (as applicable), or qualifying board/degree merit.',
     updates: [
-      '2026 published total tuition fee ranges list B.Tech at ₹2.40–10.00 Lakhs, MBA at ₹1.60–6.00 Lakhs, B.Pharm at ₹3.30–4.80 Lakhs, and BA LLB / BBA LLB (Hons.) at ₹3.75 Lakhs.',
+      'Published fee benchmarks list B.Tech at ₹2.40–10.00 Lakhs (total tuition), MBA (Session 2027–28) at ₹90,000–₹2,50,000/year, B.Pharm at ₹3.30–4.80 Lakhs, and BA LLB / BBA LLB (Hons.) at ₹3.75 Lakhs.',
       'Merit and SEE-based scholarship slabs offer tuition waivers up to 100% (95%+), 50% (90–95%), 25% (80–90%), 15% (70–80%), and 10% (60–70%), plus a 10% first-year Early Bird scheme.'
     ],
     coursesList: [
@@ -1367,7 +1445,18 @@ export const INDORE_INSTITUTES: Institute[] = [
       {
         name: 'Master of Business Administration [MBA]',
         duration: '2 Years',
-        fees: '₹1.60 Lakhs - ₹6.00 Lakhs (Total Tuition)',
+        fees: '₹90,000–₹2,50,000/year (Session 2027–28 across 6 tiers; excl. mandatory exam/enrollment/uniform & optional hostel/bus)',
+        academicYear: 'Session 2027–28 (Updated 23/11/26)',
+        programmeLevel: 'PG',
+        sourceStatus: 'verified',
+        feeHistory: [
+          {
+            fee: '₹90,000–₹2,50,000/year (Session 2027–28; annual revision possible)',
+            description: 'Six official annual MBA fee tiers: Applied / Agri Business Management ₹90,000/yr; Dual Specialization (Marketing/HRM/Finance/Event/Operation/IT) & Sustainability Management ₹1,10,000/yr; Hospital Administration ₹1,25,000/yr; Business Administration (Sunstone) & Banking & Finance (College Dekho) ₹1,60,000/yr; Logistics & Supply Chain (Diorama) & AI (Diorama) ₹2,00,000/yr; SAGE Global Honors MBA (FinTech & Digital Finance, Business Analytics & AI, Business Development & Start-up Management) ₹2,50,000/yr. Mandatory add-ons: ₹1,600 one-time reg., ₹1,500 one-time enrollment, ₹3,000/sem exam fee, ₹5,500 tentative uniform. Optional: Bus ₹17,000/yr (0–7 km) or ₹22,000/yr (>7 km); Hostel ₹80,000–₹1,30,000/yr + ₹5,000 caution (2026–27 hostel ref.). Fees subject to university revision; 2-year total not fixed.',
+            academicYear: '2027–28',
+            sourceStatus: 'verified'
+          }
+        ],
         specializations: [
           'Marketing Management',
           'Finance Management',
@@ -1526,14 +1615,25 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'UGC Recognized Deemed-to-be-University, AICTE, BCI & PCI Approved',
     selectionCriteria: 'Entrance-based. MBA via NMAT by GMAC + Competency Assessment + Personal Interview. B.Tech / B.Pharm via NMIMS-CET. BBA / B.Com via NPAT. BA LLB / BBA LLB (Hons.) via NMIMS LAT or CLAT.',
     updates: [
-      'Published annual/first-year fee benchmarks list MBA at ₹9.50–10.00 Lakhs/year, B.Tech at ₹2.25 Lakhs/year, BBA at ₹2.75 Lakhs/year, B.Com at ₹1.50 Lakhs/year, B.Pharm at ₹1.77 Lakhs/year, and BA LLB / BBA LLB at ₹2.00 Lakhs/year.',
+      'Published annual/first-year fee benchmarks list MBA at ₹10,00,000/year (NMAT-2026 reference; 2027–28 offer-letter dependent), B.Tech at ₹2.25 Lakhs/year, BBA at ₹2.75 Lakhs/year, B.Com at ₹1.50 Lakhs/year, B.Pharm at ₹1.77 Lakhs/year, and BA LLB / BBA LLB at ₹2.00 Lakhs/year.',
       'NMAT 2026 testing window is active for the upcoming MBA intake cycle, alongside admissions across STME, SPTM, Commerce, and Law.'
     ],
     coursesList: [
       {
         name: 'Master of Business Administration [MBA]',
         duration: '2 Years',
-        fees: '₹9.50 Lakhs - ₹10.00 Lakhs (Annual Fees)',
+        fees: '₹10,00,000/year (NMAT-2026 Reference; 2027–28 final fee offer-letter dependent)',
+        academicYear: 'NMAT-2026 Reference (Batch 2027; 2027–28 offer-letter dependent)',
+        programmeLevel: 'PG',
+        sourceStatus: 'verified',
+        feeHistory: [
+          {
+            fee: '₹10,00,000/year (NMAT-2026 Reference)',
+            description: 'NMAT-2026 Management Admission Handout information-only benchmark for MBA Indore; final academic year 2027–28 fees are intimated in the admission offer letter. Excludes ₹3,000 non-refundable registration fee. Hostel is compulsory for non-local Indore campus students (hostel tariff unverified).',
+            academicYear: '2026–28 Info / Batch 2027',
+            sourceStatus: 'verified'
+          }
+        ],
         specializations: [
           'Finance',
           'Marketing',
@@ -1553,7 +1653,10 @@ export const INDORE_INSTITUTES: Institute[] = [
       {
         name: 'MBA Tech (B.Tech + MBA Integrated)',
         duration: '5 Years',
-        fees: '₹2.85 Lakhs - ₹3.00 Lakhs (Annual Fees)',
+        fees: '₹3.00 Lakhs/year (Computer Engineering; NCET 2026–27 reference; excl. compulsory non-local hostel)',
+        academicYear: '2026–27 (NCET-2027 Reference)',
+        programmeLevel: 'UG',
+        sourceStatus: 'verified',
         specializations: ['Computer Engineering']
       },
       {
@@ -1579,7 +1682,10 @@ export const INDORE_INSTITUTES: Institute[] = [
       {
         name: 'MBA Pharma Tech (B.Pharm + MBA Integrated)',
         duration: '5 Years',
-        fees: 'Varies'
+        fees: '₹2.75 Lakhs/year (NCET 2026–27 reference; excl. compulsory non-local hostel)',
+        academicYear: '2026–27 (NCET-2027 Reference)',
+        programmeLevel: 'UG',
+        sourceStatus: 'verified'
       }
     ],
     placements: {
@@ -2538,7 +2644,32 @@ export const INDORE_INSTITUTES: Institute[] = [
       {
         name: 'Master of Business Administration [MBA]',
         duration: '2 Years',
-        fees: '₹1,50,000 (1st Year Fees; varies by track)',
+        fees: 'AFRC MP: ₹95,000/sem (₹1,90,000/year; ₹3,80,000 Total) • Deemed Univ. PG Campus: ₹1,25,000/sem (₹2,50,000/year; ₹5,00,000 Total MBA Only; excl. ₹3,000 reg., hostel/mess & unresolved charges)',
+        academicYear: '2025–26 & 2026–27 (AFRC MP) / PG Campus Circular (Deemed Univ.)',
+        programmeLevel: 'PG',
+        sourceStatus: 'verified',
+        feeHistory: [
+          {
+            fee: '₹1,25,000/sem (₹2,50,000/year; ₹5,00,000 Total MBA Only)',
+            description: 'PIMR (Deemed to be University) PG Campus Admission Process circular (MBA Only; excludes ₹3,000 non-refundable registration fee and hostel/mess ₹10,000/month onwards; caution/exam charges unresolved). Framework applies under Deemed University PG Campus admissions.',
+            academicYear: 'Deemed University PG Campus Circular (batch header not printed on fee sheet)',
+            sourceStatus: 'verified'
+          },
+          {
+            fee: '₹95,000/sem (₹1,90,000/year; ₹3,80,000 Total)',
+            description: 'AFRC MP statutory regulated MBA fee across Scheme 54 PIMR units [3750], [3823], [3825]–[3828]. Distinct regulatory framework from Deemed University PG Campus circular.',
+            academicYear: '2026–27',
+            sourceUrl: 'https://web.afrcmp.org/feesinformation/frm_showinstitutes.aspx',
+            sourceStatus: 'verified'
+          },
+          {
+            fee: '₹95,000/sem (₹1,90,000/year; ₹3,80,000 Total)',
+            description: 'AFRC MP statutory regulated MBA fee across Scheme 54 PIMR units [3750], [3823], [3825]–[3828]. Distinct regulatory framework from Deemed University PG Campus circular.',
+            academicYear: '2025–26',
+            sourceUrl: 'https://web.afrcmp.org/feesinformation/frm_showinstitutes.aspx',
+            sourceStatus: 'verified'
+          }
+        ],
         specializations: [
           'Full-Time (Core / Dual Specialization)',
           'Marketing Management',
@@ -3815,7 +3946,27 @@ export const INDORE_INSTITUTES: Institute[] = [
       {
         name: 'Master of Business Administration [MBA]',
         duration: '2 Years',
-        fees: '₹1,38,000/year (₹2,76,000 Total Regulated Fee; ₹69,000/sem)',
+        fees: '₹69,000/sem (₹1,38,000/year; ₹2,76,000 Total Regulated Fee for Main/IB; FA: ₹68,000/sem; Sanwer Campus: ₹29,000/sem; excl. unresolved non-tuition charges)',
+        academicYear: '2026–27',
+        programmeLevel: 'PG',
+        sourceUrl: 'https://web.afrcmp.org/feesinformation/frm_showinstitutes.aspx',
+        sourceStatus: 'verified',
+        feeHistory: [
+          {
+            fee: '₹69,000/sem (₹1,38,000/year; ₹2,76,000 Total Regulated Fee)',
+            description: 'AFRC MP regulated fee for IPS Academy IBMR Rajendra Nagar Main MBA [3715] & MBA (IB) [5806]; MBA (Financial Administration) [5806] is ₹68,000/sem (₹2,72,000 total); Sanwer Campus [4431] MBA is ₹29,000/sem (₹1,16,000 total). University exam, enrollment, caution, and hostel charges unresolved.',
+            academicYear: '2026–27',
+            sourceUrl: 'https://web.afrcmp.org/feesinformation/frm_showinstitutes.aspx',
+            sourceStatus: 'verified'
+          },
+          {
+            fee: '₹69,000/sem (₹1,38,000/year; ₹2,76,000 Total Regulated Fee)',
+            description: 'AFRC MP regulated fee for IPS Academy IBMR Rajendra Nagar Main MBA [3715] & MBA (IB) [5806]; MBA (Financial Administration) [5806] is ₹68,000/sem; Sanwer Campus [4431] MBA is ₹29,000/sem.',
+            academicYear: '2025–26',
+            sourceUrl: 'https://web.afrcmp.org/feesinformation/frm_showinstitutes.aspx',
+            sourceStatus: 'verified'
+          }
+        ],
         specializations: [
           'Core (Dual Specialization: Marketing, Finance, HRM, Productions/Operations, Systems/IT, Data Analytics)',
           'Marketing Management',
@@ -3910,7 +4061,18 @@ export const INDORE_INSTITUTES: Institute[] = [
       {
         name: 'Master of Business Administration [MBA]',
         duration: '2 Years',
-        fees: '₹81,004/year (₹1,62,008 2-Yr Brochure Fee; varies)',
+        fees: '₹81,004/year (₹1,62,008 2-Yr Brochure Fee across 5 tracks; Public Health ₹90,580/year; excl. service/alumni/caution/hostel)',
+        academicYear: '2026–27',
+        programmeLevel: 'PG',
+        sourceStatus: 'verified',
+        feeHistory: [
+          {
+            fee: '₹81,004/year (E-Commerce, FA, HR, Marketing, Hospital Admin) • ₹90,580/year (MBA Public Health)',
+            description: 'DAVV CUET (PG) 2026–27 Admission Information Brochure. Excludes Student Services Fee (₹3,950 Boys / ₹3,730 Girls Odd Sem; ₹3,500 Boys / ₹3,280 Girls Even Sem), ₹4,000 refundable caution money, ₹500 one-time alumni fee, ₹1,600 counseling/portal fee, and optional ₹22,500 hostel room rent + ₹3,000 hostel caution.',
+            academicYear: '2026–27',
+            sourceStatus: 'verified'
+          }
+        ],
         specializations: [
           'Full Time',
           'Financial Administration',
@@ -3923,6 +4085,15 @@ export const INDORE_INSTITUTES: Institute[] = [
         ]
       },
       {
+        name: 'MBA (Public Health)',
+        duration: '2 Years',
+        fees: '₹90,580/year (2026–27 CUET-PG Brochure; excl. service, alumni, caution & hostel charges)',
+        academicYear: '2026–27',
+        programmeLevel: 'PG',
+        sourceStatus: 'verified',
+        specializations: ['Public Health']
+      },
+      {
         name: 'MBA (Executive)',
         duration: '2 Years',
         fees: 'Varies'
@@ -3930,7 +4101,18 @@ export const INDORE_INSTITUTES: Institute[] = [
       {
         name: 'Integrated MBA',
         duration: '5 Years',
-        fees: '₹85,000 (1st Year Benchmark; varies)',
+        fees: '₹69,636/year (2025–26 CUET-UG Brochure; 2026–27 fee unverified; excl. ₹5,500/yr exam & service fees)',
+        academicYear: '2025–26 (2026–27 Unverified)',
+        programmeLevel: 'UG',
+        sourceStatus: 'pending-direct-source',
+        feeHistory: [
+          {
+            fee: '₹69,636/year',
+            description: 'DAVV CUET (UG) 2025–26 Information Brochure fee for IMS Integrated MBA (E-Commerce & Hospital Administration; excl. ₹5,500/yr exam fee, Student Services fee, ₹4,000 caution, and ₹500 alumni fee). 2026–27 fee unverified.',
+            academicYear: '2025–26',
+            sourceStatus: 'verified'
+          }
+        ],
         specializations: ['E-Commerce', 'Hospital Administration']
       },
       {
@@ -4334,6 +4516,17 @@ export const INDORE_INSTITUTES: Institute[] = [
         name: 'Post Graduate Diploma in Management [PGDM] (AIU Recognised Equivalent to MBA)',
         duration: '2 Years',
         fees: '₹6,80,000 (Year 1; ₹13,50,000 Total 2-Yr Fee)',
+        academicYear: 'Batch 2027–29 (AY 2027–28 & AY 2028–29)',
+        programmeLevel: 'PG',
+        sourceStatus: 'verified',
+        feeHistory: [
+          {
+            fee: '₹6,80,000 (Year 1) • ₹6,70,000 (Year 2) • ₹13,50,000 Total',
+            description: 'Official PGDM 2027–29 fee structure (AIU-recognized MBA equivalent; NBA accredited). Excludes ₹15,000 refundable course security deposit and optional hostel (AC Double ₹1,15,000/year + ₹10,000 security + GST in 2026–27 schedule; mess separate).',
+            academicYear: '2027–29',
+            sourceStatus: 'verified'
+          }
+        ],
         specializations: [
           'Finance',
           'Marketing',

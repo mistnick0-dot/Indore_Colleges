@@ -4,8 +4,10 @@ import {StaticRouter} from 'react-router-dom';
 import App, {
   COLLEGE_JSON_LD_ID,
   ENGINEERING_JSON_LD_ID,
+  MBA_JSON_LD_ID,
   getCollegeJsonLd,
   getEngineeringCategoryJsonLd,
+  getMbaCategoryJsonLd,
   getPageSeo,
   PageSeo,
   serializeJsonLd,
@@ -64,6 +66,9 @@ export function renderPage(url: string, institutes: Institute[] = INDORE_INSTITU
   } else if (url === '/explore/engineering' && seo) {
     jsonLd = serializeJsonLd(getEngineeringCategoryJsonLd(institutes, seo.description));
     jsonLdId = ENGINEERING_JSON_LD_ID;
+  } else if (url === '/explore/mba' && seo) {
+    jsonLd = serializeJsonLd(getMbaCategoryJsonLd(institutes, seo.description));
+    jsonLdId = MBA_JSON_LD_ID;
   }
 
   return {
