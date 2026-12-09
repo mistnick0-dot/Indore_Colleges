@@ -134,116 +134,16 @@ const TOP_10_IDS_BY_STREAM: Record<string, string[]> = {
 };
 
 const MBA_FEE_DISPLAY_BY_ID: Record<string, string> = {
-  'iim-indore': '₹12.00 Lakhs (1st Year Course Fee) • ₹24.12 Lakhs Total Course Fee',
-  'symbiosis-university': '₹6.55 Lakhs/year (Pending direct verification)',
-  'nmims-indore': '₹10,00,000/year (NMAT-2026 reference; 2027–28 final fee offer-letter dependent; excl. ₹3,000 reg. & compulsory non-local hostel)',
-  'pimr': 'AFRC MP (2025–27): ₹95,000/sem (₹1,90,000/year; ₹3,80,000 total) • Deemed Univ. PG Campus: ₹1,25,000/sem (₹2,50,000/year; ₹5,00,000 total MBA Only; excl. ₹3,000 reg., hostel/mess & unresolved caution/exam fees)',
-  'malwa-group-of-institutes': '₹52,600/year (₹26,300/sem; ₹1,05,200 Total 2-Yr Tuition; 2025–27 AFRC/Mandatory Disclosure; optional transport ₹9,500/year; excl. exam fees)',
-  'acropolis': '₹79,500/year (₹39,750/sem; ₹1.59 Lakhs Total 2-Yr Tuition; 2025–26 & 2026–27 AFRC; excl. unresolved non-tuition charges)',
-  'sage-university': '₹90,000–₹2,50,000/year (Session 2027–28 across 6 tiers; excl. ₹3,000/sem exam, enrollment, uniform & optional hostel/bus; annual revision possible)',
-  'ims-davv': '₹81,004/year (₹1,62,008 2-Yr for 5 tracks; MBA Public Health: ₹90,580/year; Integrated MBA: ₹69,636/year in 2025–26, 2026–27 unverified; excl. service/alumni/caution/hostel charges)',
-  'jaipuria-indore': 'PGDM (AIU-recognized MBA equivalent • Batch 2027–29): ₹6.80 Lakhs (Yr 1) • ₹13.50 Lakhs Total (2-Yr; excl. ₹15,000 security & optional hostel)',
-  'ips-ibmr': '₹69,000/sem (₹1,38,000/year; ₹2,76,000 Total Regulated Fee for Main/IB; 2025–27 AFRC; FA: ₹68,000/sem; Sanwer: ₹29,000/sem; excl. unresolved non-tuition charges)',
-};
-
-type MbaFeeFrameworkItem = {
-  label: string;
-  fee: string;
-  details: string;
-};
-
-type MbaCardFeePresentation = {
-  primaryFee: string;
-  primaryBadge?: string;
-  secondaryLine?: string;
-  frameworks?: MbaFeeFrameworkItem[];
-  detailsSummary?: string;
-  detailsNote?: string;
-};
-
-const MBA_FEE_PRESENTATION_BY_ID: Record<string, MbaCardFeePresentation> = {
-  'iim-indore': {
-    primaryFee: '₹12.00 Lakhs (1st Year Course Fee)',
-    secondaryLine: '₹24.12 Lakhs Total Course Fee',
-  },
-  'symbiosis-university': {
-    primaryFee: '₹6.55 Lakhs/year',
-    primaryBadge: 'Pending direct verification',
-  },
-  'nmims-indore': {
-    primaryFee: '₹10,00,000/year',
-    primaryBadge: 'NMAT-2026 Reference • Offer-Letter Dependent (2027–28)',
-    secondaryLine: 'Annual Reference Fee • 2027–28 final fee confirmed in admission offer letter',
-    detailsSummary: 'Policy, integrated MBA & exclusions',
-    detailsNote:
-      'Published NMAT-2026 reference fee is ₹10,00,000/year; final 2027–28 tuition is stated in the offer letter. Excludes ₹3,000 non-refundable registration fee. Hostel is compulsory for non-local Indore students (tariff unverified). Integrated tracks (NCET 2026–27): MBA Tech CSE ₹3.00 Lakhs/year; B.Pharm + MBA ₹2.75 Lakhs/year.',
-  },
-  'pimr': {
-    primaryFee: 'Dual Admission / Regulatory Frameworks',
-    frameworks: [
-      {
-        label: 'AFRC MP (2025–27)',
-        fee: '₹1,90,000/year',
-        details: '₹95,000/sem • ₹3,80,000 total',
-      },
-      {
-        label: 'Deemed Univ. PG Campus',
-        fee: '₹2,50,000/year',
-        details: '₹1,25,000/sem • ₹5,00,000 total (MBA Only)',
-      },
-    ],
-    detailsSummary: 'Framework notes & exclusions',
-    detailsNote:
-      'AFRC MP and Deemed University PG Campus are separate admission/regulatory frameworks. Deemed University PG Campus total excludes ₹3,000 non-refundable registration fee, hostel/mess (₹10,000+/month), and unresolved caution/exam fees.',
-  },
-  'malwa-group-of-institutes': {
-    primaryFee: '₹52,600/year',
-    primaryBadge: '2025–27 AFRC / Mandatory Disclosure',
-    secondaryLine: '₹26,300/sem • ₹1,05,200 Total 2-Yr Tuition',
-    detailsSummary: 'Optional transport & exclusions',
-    detailsNote:
-      'Optional transport: ₹9,500/year separate (₹62,100/year if opted). Excludes university exam fees; hostel N.A.',
-  },
-  'acropolis': {
-    primaryFee: '₹79,500/year',
-    primaryBadge: '2025–26 & 2026–27 AFRC',
-    secondaryLine: '₹39,750/sem • ₹1.59 Lakhs Total 2-Yr Tuition',
-    detailsSummary: 'Exclusions',
-    detailsNote:
-      'Excludes unresolved non-tuition university, enrollment, exam, caution, and bus charges.',
-  },
-  'sage-university': {
-    primaryFee: '₹90,000–₹2,50,000/year',
-    primaryBadge: 'Session 2027–28 • 6 Specialization Tiers',
-    secondaryLine: 'Annual Tuition (varies by specialization; subject to university revision)',
-    detailsSummary: '6 specialization tiers & additional charges',
-    detailsNote:
-      'Annual tiers: Applied / Agri Business ₹90,000; Dual Specialization / Sustainability ₹1,10,000; Hospital Admin ₹1,25,000; Sunstone / College Dekho ₹1,60,000; Diorama LSCM / AI ₹2,00,000; SAGE Global Honors MBA ₹2,50,000. Mandatory add-ons: ₹1,600 reg., ₹1,500 enrollment, ₹3,000/sem exam, ₹5,500 tentative uniform. Optional: Bus ₹17,000–₹22,000/yr; Hostel ₹80,000–₹1,30,000/yr + ₹5,000 caution (2026–27 ref.).',
-  },
-  'ims-davv': {
-    primaryFee: '₹81,004/year',
-    primaryBadge: '2026–27 DAVV CUET-PG Brochure',
-    secondaryLine: '₹1,62,008 (2-Yr across 5 tracks) • MBA Public Health: ₹90,580/year',
-    detailsSummary: 'Track breakdown, Integrated MBA & exclusions',
-    detailsNote:
-      '₹81,004/year covers E-Commerce, Financial Admin, HR, Marketing & Hospital Admin; MBA Public Health is ₹90,580/year (2026–27). 5-Yr Integrated MBA was ₹69,636/year in 2025–26 (2026–27 fee unverified). Excludes Student Services (₹7,450/yr boys; ₹7,010/yr girls), ₹4,000 caution, ₹500 alumni, and optional ₹22,500 hostel room rent.',
-  },
-  'jaipuria-indore': {
-    primaryBadge: 'PGDM (AIU-recognized MBA equivalent)',
-    primaryFee: '₹6.80 Lakhs (Yr 1)',
-    secondaryLine: '₹13.50 Lakhs Total (2-Yr • Batch 2027–29)',
-    detailsSummary: 'Security deposit & hostel',
-    detailsNote:
-      'Year 1: ₹6,80,000; Year 2: ₹6,70,000 (Batch 2027–29). Excludes ₹15,000 refundable security deposit and optional hostel charges (AC Double ₹1,15,000/yr + GST in 2026–27 schedule).',
-  },
-  'ips-ibmr': {
-    primaryFee: '₹1,38,000/year',
-    primaryBadge: 'Main Indore MBA / IB • 2025–27 AFRC',
-    secondaryLine: '₹69,000/sem • ₹2,76,000 Total Regulated Fee • FA: ₹68,000/sem • Sanwer: ₹29,000/sem',
-    detailsSummary: 'Track totals & exclusions',
-    detailsNote:
-      'MBA Financial Administration: ₹68,000/sem (₹1,36,000/year; ₹2,72,000 total). Sanwer Campus MBA: ₹29,000/sem (₹58,000/year; ₹1,16,000 total). Excludes unresolved university exam, enrollment, caution, and hostel charges.',
-  },
+  'iim-indore': '₹12.00L/year',
+  'symbiosis-university': '₹6.55L/year (Pending Verification)',
+  'nmims-indore': '₹10.00L/year (Ref.)',
+  'pimr': '₹1.90L/yr (AFRC) | ₹2.50L/yr (Deemed)',
+  'malwa-group-of-institutes': '₹52.6k/year',
+  'acropolis': '₹79.5k/year',
+  'sage-university': '₹90k–₹2.50L/year',
+  'ims-davv': '₹81,004/year',
+  'jaipuria-indore': '₹6.80L/year (PGDM Yr 1)',
+  'ips-ibmr': '₹1.38L/year',
 };
 
 export function getMbaCardFeeLabel(institute: Institute): string {
@@ -268,31 +168,6 @@ export function getMbaCardFeeLabel(institute: Institute): string {
   return academicYear && !rawCourseFee.includes(academicYear)
     ? `${rawCourseFee} (${academicYear})`
     : rawCourseFee;
-}
-
-function getMbaCardFeePresentation(institute: Institute): MbaCardFeePresentation {
-  const mbaCourse = (institute.coursesList || []).find(course =>
-    /\b(mba|pgdm|pgp\/mba)\b/i.test(course.name) && !/integrated|tech|executive/i.test(course.name)
-  ) || (institute.coursesList || []).find(course => /\b(mba|pgdm|pgp)\b/i.test(course.name));
-
-  if (!mbaCourse) {
-    return { primaryFee: 'MBA fee not listed' };
-  }
-
-  const rawCourseFee = normalizeSeoText(mbaCourse.fees);
-  if (!rawCourseFee || /^(varies|contact|not\s)/i.test(rawCourseFee)) {
-    return { primaryFee: 'MBA fee not listed' };
-  }
-
-  if (MBA_FEE_PRESENTATION_BY_ID[institute.id]) {
-    return MBA_FEE_PRESENTATION_BY_ID[institute.id];
-  }
-
-  const academicYear = normalizeSeoText(mbaCourse.academicYear);
-  return {
-    primaryFee: rawCourseFee,
-    primaryBadge: academicYear || undefined,
-  };
 }
 
 const HOMEPAGE_SEO = {
@@ -1141,20 +1016,15 @@ function ExploreRoute({
                       <div className="bg-white rounded-3xl border border-gray-200/60 shadow-sm overflow-hidden divide-y divide-gray-150">
                         {finalTop10.map((inst: Institute, index: number) => {
                           const rank = index + 1;
-                          const mbaFeeInfo = selectedStream === 'mba' ? getMbaCardFeePresentation(inst) : null;
                           return (
                             <motion.div
                               key={inst.id}
                               initial={false}
                               animate={{ opacity: 1, y: 0 }}
                               transition={{ delay: index * 0.04 }}
-                              className={`p-5 sm:p-6 flex flex-col sm:flex-row justify-between gap-4 hover:bg-red-50/5 transition duration-150 group ${
-                                selectedStream === 'mba' ? 'sm:items-start' : 'sm:items-center'
-                              }`}
+                              className="p-5 sm:p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4 hover:bg-red-50/5 transition duration-150 group"
                             >
-                              <div className={`flex items-start space-x-3.5 sm:space-x-4 ${
-                                selectedStream === 'mba' ? 'flex-1 min-w-0' : 'sm:items-center'
-                              }`}>
+                              <div className="flex items-start sm:items-center space-x-3.5 sm:space-x-4 flex-1 min-w-0">
                                 <div className={`h-11 w-11 rounded-xl flex items-center justify-center font-black text-sm shrink-0 border ${
                                   rank === 1 ? 'bg-amber-500/10 text-amber-600 border-amber-200' :
                                   rank === 2 ? 'bg-slate-400/10 text-slate-600 border-slate-200' :
@@ -1164,7 +1034,7 @@ function ExploreRoute({
                                   #{rank}
                                 </div>
 
-                                <div className={selectedStream === 'mba' ? 'space-y-1.5 flex-1 min-w-0' : 'space-y-1'}>
+                                <div className="space-y-1 flex-1 min-w-0">
                                   <div>
                                     <Link
                                       to={`/college/${inst.id}`}
@@ -1173,75 +1043,22 @@ function ExploreRoute({
                                       {inst.name}
                                     </Link>
                                   </div>
-                                  <div className={selectedStream === 'mba'
-                                    ? 'flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-gray-500 font-bold'
-                                    : 'flex items-center space-x-3 text-xs text-gray-400 font-bold'}>
+                                  <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-gray-400 font-bold">
                                     <span>📍 {inst.location}</span>
                                     <span>•</span>
                                     <span>⭐ {inst.rating} Rating</span>
-                                    {selectedStream !== 'mba' && inst.feePerAnnum && (
+                                    {selectedStream === 'mba' ? (
+                                      <>
+                                        <span>•</span>
+                                        <span>{getMbaCardFeeLabel(inst)}</span>
+                                      </>
+                                    ) : inst.feePerAnnum ? (
                                       <>
                                         <span>•</span>
                                         <span>₹{(inst.feePerAnnum / 1000).toFixed(0)}k/year</span>
                                       </>
-                                    )}
+                                    ) : null}
                                   </div>
-
-                                  {selectedStream === 'mba' && mbaFeeInfo && (
-                                    <div className="pt-1 space-y-1.5 max-w-2xl">
-                                      {mbaFeeInfo.frameworks ? (
-                                        <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
-                                          {mbaFeeInfo.frameworks.map(framework => (
-                                            <div
-                                              key={framework.label}
-                                              className="rounded-xl border border-gray-200/80 bg-gray-50/75 px-3 py-2"
-                                            >
-                                              <p className="text-[10px] font-bold uppercase tracking-wide text-gray-500">
-                                                {framework.label}
-                                              </p>
-                                              <p className="text-sm font-extrabold text-gray-900 mt-0.5">
-                                                {framework.fee}
-                                              </p>
-                                              <p className="text-[11px] font-medium text-gray-600 mt-0.5 leading-snug">
-                                                {framework.details}
-                                              </p>
-                                            </div>
-                                          ))}
-                                        </div>
-                                      ) : (
-                                        <div className="rounded-xl border border-gray-200/75 bg-gray-50/70 px-3 py-2">
-                                          <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
-                                            <span className="text-sm font-extrabold text-gray-900">
-                                              {mbaFeeInfo.primaryFee}
-                                            </span>
-                                            {mbaFeeInfo.primaryBadge && (
-                                              <span className="inline-flex items-center rounded-md bg-orange-50 px-2 py-0.5 text-[10px] font-bold text-orange-700 border border-orange-200/70">
-                                                {mbaFeeInfo.primaryBadge}
-                                              </span>
-                                            )}
-                                          </div>
-                                          {mbaFeeInfo.secondaryLine && (
-                                            <p className="text-xs font-medium text-gray-600 mt-0.5 leading-snug">
-                                              {mbaFeeInfo.secondaryLine}
-                                            </p>
-                                          )}
-                                        </div>
-                                      )}
-
-                                      {mbaFeeInfo.detailsNote && (
-                                        <details className="mba-fee-details group/fee">
-                                          <summary className="inline-flex items-center gap-1.5 text-[11px] font-bold text-orange-700 hover:text-orange-800 cursor-pointer list-none select-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-orange-500 rounded [&::-webkit-details-marker]:hidden">
-                                            <Plus className="h-3.5 w-3.5 group-open/fee:hidden" aria-hidden="true" />
-                                            <Minus className="hidden h-3.5 w-3.5 group-open/fee:block" aria-hidden="true" />
-                                            <span>{mbaFeeInfo.detailsSummary || 'Fee details & exclusions'}</span>
-                                          </summary>
-                                          <p className="mba-fee-details-body mt-1.5 rounded-lg border border-gray-200/80 bg-white px-2.5 py-2 text-[11px] leading-relaxed text-gray-600">
-                                            {mbaFeeInfo.detailsNote}
-                                          </p>
-                                        </details>
-                                      )}
-                                    </div>
-                                  )}
                                 </div>
                               </div>
 
