@@ -123,6 +123,130 @@ const SEARCHED_COURSE_TABS = [
 
 type SearchedCourseTab = (typeof SEARCHED_COURSE_TABS)[number]['id'];
 
+export const GOOGLE_LISTS_BY_TAB: Record<SearchedCourseTab, string[]> = {
+  'Engineering': [
+    'sgsits',
+    'iet-davv',
+    'acropolis',
+    'medi-caps-university',
+    'iist-indore',
+    'ips-engineering',
+    'skitm-indore',
+    'sage-university',
+    'nmims-stme',
+    'malwa-group-of-institutes'
+  ],
+  'BBA': [
+    'pimr',
+    'nmims-indore',
+    'symbiosis-university',
+    'ims-davv',
+    'ips-ibmr',
+    'sage-university',
+    'svvv-indore',
+    'medi-caps-university',
+    'malwa-group-of-institutes',
+    'jaipuria-indore'
+  ],
+  'MBA': [
+    'ims-davv',
+    'iips-davv',
+    'jaipuria-indore',
+    'pimr',
+    'nmims-indore',
+    'ips-ibmr',
+    'medi-caps-university',
+    'sage-university',
+    'acropolis',
+    'malwa-group-of-institutes'
+  ],
+  'BCA': [
+    'pimr',
+    'sage-university',
+    'davv',
+    'holkar-science',
+    'medi-caps-university',
+    'acropolis',
+    'chameli-devi',
+    'oriental-university',
+    'arihant-college',
+    'christian-eminent'
+  ],
+  'MCA': [
+    'davv',
+    'sgsits',
+    'chameli-devi',
+    'medi-caps-university',
+    'sage-university',
+    'acropolis',
+    'svim-indore',
+    'mrsc-indore',
+    'astral-institute',
+    'indore-mahavidyalaya'
+  ],
+  'Paramedical': [
+    'saims',
+    'mgm-allied-health-sciences',
+    'lnct-vidyapeeth-university',
+    'svvv-indore',
+    'malwanchal-university',
+    'renaissance-university',
+    'vikrant-group-of-institutions',
+    'medi-caps-university',
+    'malwa-institute-of-medicine',
+    'pratyansh-college-of-nursing-paramedical'
+  ],
+  'Pharmacy': [
+    'davv',
+    'sgsits',
+    'indore-institute-of-pharmacy',
+    'smriti-college-of-pharmacy',
+    'sage-university',
+    'medi-caps-university',
+    'sri-aurobindo-institute-of-pharmacy',
+    'acropolis-institute-of-pharmacy',
+    'modern-institute-of-pharmaceutical-sciences',
+    'oriental-university'
+  ],
+  'B.Com.': [
+    'pimr',
+    'ips-ibmr',
+    'sage-university',
+    'davv',
+    'nmims-indore',
+    'medi-caps-university',
+    'chameli-devi',
+    'renaissance-college',
+    'christian-eminent',
+    'pioneer-institute'
+  ],
+  'M.Com.': [
+    'davv',
+    'ips-ibmr',
+    'christian-eminent',
+    'scmkvm-indore',
+    'acropolis',
+    'svvv-indore',
+    'radiant-institute',
+    'gacc-indore',
+    'softvision-college',
+    'st-paul-institute-indore'
+  ],
+  'B.Sc.': ['ips-engineering', 'sage-university', 'davv', 'medi-caps-university', 'chameli-devi', 'svim-indore', 'gacc-indore', 'symbiosis-university', 'malwa-group-of-institutes', 'oriental-university'],
+  'Design': ['sage-university', 'davv', 'renaissance-college', 'oriental-university', 'symbiosis-university', 'sri-aurobindo-institute-of-technology', 'ips-engineering', 'iet-davv', 'svvv-indore'],
+  'Law': [
+    'iil-indore',
+    'davv',
+    'pimr',
+    'nmims-law',
+    'medi-caps-university',
+    'sage-university',
+    'renaissance-university',
+    'oriental-university',
+    'skitm-indore'
+  ]
+};
+
 const HOME_FAQS: ReadonlyArray<{ question: string; answer: string; link?: { to: string; label: string } }> = [
   {
     question: 'Which college has the highest package in Indore?',
@@ -146,6 +270,14 @@ const HOME_FAQS: ReadonlyArray<{ question: string; answer: string; link?: { to: 
     link: {
       to: '/explore/mba',
       label: 'Explore the Top MBA Colleges in Indore'
+    }
+  },
+  {
+    question: 'Which are the top MCA colleges and admission pathways in Indore?',
+    answer: 'Students looking for 2-year postgraduate MCA or 5-year Integrated MCA programmes in Indore can compare SGSITS, DAVV (SCSIT via MP DTE counselling), IIPS-DAVV (5-year Integrated MCA via CUET-UG), Acropolis, Medi-Caps University, SVIMS, and SAGE University by programme format, tuition vs mandatory charges, and admission criteria.',
+    link: {
+      to: '/explore/mca',
+      label: 'Explore the Best MCA Colleges in Indore'
     }
   },
   {
@@ -790,131 +922,6 @@ export default function Home({
 
           {/* College Cards Grid / Split into Google Rating & Indore Colleges Rating categories */}
           {(() => {
-            // Category 01: Top 10 by Google Ratings & Search Reviews
-            const GOOGLE_LISTS_BY_TAB: Record<SearchedCourseTab, string[]> = {
-              'Engineering': [
-                'sgsits',
-                'iet-davv',
-                'acropolis',
-                'medi-caps-university',
-                'iist-indore',
-                'ips-engineering',
-                'skitm-indore',
-                'sage-university',
-                'nmims-stme',
-                'malwa-group-of-institutes'
-              ],
-              'BBA': [
-                'pimr',
-                'nmims-indore',
-                'symbiosis-university',
-                'ims-davv',
-                'ips-ibmr',
-                'sage-university',
-                'svvv-indore',
-                'medi-caps-university',
-                'malwa-group-of-institutes',
-                'jaipuria-indore'
-              ],
-              'MBA': [
-                'ims-davv',
-                'iips-davv',
-                'jaipuria-indore',
-                'pimr',
-                'nmims-indore',
-                'ips-ibmr',
-                'medi-caps-university',
-                'sage-university',
-                'acropolis',
-                'malwa-group-of-institutes'
-              ],
-              'BCA': [
-                'pimr',
-                'sage-university',
-                'davv',
-                'holkar-science',
-                'medi-caps-university',
-                'acropolis',
-                'chameli-devi',
-                'oriental-university',
-                'arihant-college',
-                'christian-eminent'
-              ],
-              'MCA': [
-                'davv',
-                'sgsits',
-                'ips-engineering',
-                'medi-caps-university',
-                'sage-university',
-                'acropolis',
-                'svim-indore',
-                'mrsc-indore',
-                'astral-institute',
-                'indore-mahavidyalaya'
-              ],
-              'Paramedical': [
-                'saims',
-                'mgm-allied-health-sciences',
-                'lnct-vidyapeeth-university',
-                'svvv-indore',
-                'malwanchal-university',
-                'renaissance-university',
-                'vikrant-group-of-institutions',
-                'medi-caps-university',
-                'malwa-institute-of-medicine',
-                'pratyansh-college-of-nursing-paramedical'
-              ],
-              'Pharmacy': [
-                'davv',
-                'sgsits',
-                'indore-institute-of-pharmacy',
-                'smriti-college-of-pharmacy',
-                'sage-university',
-                'medi-caps-university',
-                'sri-aurobindo-institute-of-pharmacy',
-                'acropolis-institute-of-pharmacy',
-                'modern-institute-of-pharmaceutical-sciences',
-                'oriental-university'
-              ],
-              'B.Com.': [
-                'pimr',
-                'ips-ibmr',
-                'sage-university',
-                'davv',
-                'nmims-indore',
-                'medi-caps-university',
-                'chameli-devi',
-                'renaissance-college',
-                'christian-eminent',
-                'pioneer-institute'
-              ],
-              'M.Com.': [
-                'davv',
-                'ips-ibmr',
-                'christian-eminent',
-                'scmkvm-indore',
-                'acropolis',
-                'svvv-indore',
-                'radiant-institute',
-                'gacc-indore',
-                'softvision-college',
-                'st-paul-institute-indore'
-              ],
-              'B.Sc.': ['ips-engineering', 'sage-university', 'davv', 'medi-caps-university', 'chameli-devi', 'svim-indore', 'gacc-indore', 'symbiosis-university', 'malwa-group-of-institutes', 'oriental-university'],
-              'Design': ['sage-university', 'davv', 'renaissance-college', 'oriental-university', 'symbiosis-university', 'sri-aurobindo-institute-of-technology', 'ips-engineering', 'iet-davv', 'svvv-indore'],
-              'Law': [
-                'iil-indore',
-                'davv',
-                'pimr',
-                'nmims-law',
-                'medi-caps-university',
-                'sage-university',
-                'renaissance-university',
-                'oriental-university',
-                'skitm-indore'
-              ]
-            };
-
             // Category 02: Top 10 evaluated by Indore Colleges Academic & Placement Merit
             const INDORE_LISTS_BY_TAB: Record<SearchedCourseTab, string[]> = {
               'Engineering': ['iist-indore', 'acropolis', 'medi-caps-university', 'skitm-indore', 'malwa-group-of-institutes', 'lncts-indore', 'symbiosis-university', 'chameli-devi', 'piemr-indore', 'sri-aurobindo-institute-of-technology'],
@@ -1368,6 +1375,18 @@ export default function Home({
                     </div>
                   </div>
                 </motion.div>
+
+                {activeSearchedTab === 'MCA' && (
+                  <div className="mt-6 text-center">
+                    <Link
+                      to="/explore/mca"
+                      className="inline-flex items-center gap-2 rounded-xl border border-cyan-200 bg-cyan-50/70 px-5 py-2.5 text-xs sm:text-sm font-extrabold text-cyan-900 transition hover:bg-cyan-600 hover:text-white"
+                    >
+                      <span>Compare All MCA Colleges &amp; Fees in Indore</span>
+                      <ArrowUpRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                )}
 
                 {/* Inline College Inquiry Form */}
                 <section

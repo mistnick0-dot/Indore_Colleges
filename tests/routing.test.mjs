@@ -5,7 +5,15 @@ import {readFile, access} from 'node:fs/promises';
 import {after, before, test} from 'node:test';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import path from 'node:path';
-import {getPageSeo, updateRobotsMeta} from '../frontend/src/App.tsx';
+import {
+  getMbaCardFeeLabel,
+  getMcaCardFeeLabel,
+  getMcaCategoryJsonLd,
+  getPageSeo,
+  MCA_JSON_LD_ID,
+  updateRobotsMeta,
+} from '../frontend/src/App.tsx';
+import {GOOGLE_LISTS_BY_TAB} from '../frontend/src/components/Home.tsx';
 import {INDORE_INSTITUTES, INDORE_LOCALITY_GROUPS} from '../frontend/src/data/indoreData.ts';
 import {mergePartnerInstitute} from '../backend/partnerMerge.ts';
 import {
@@ -808,4 +816,215 @@ test('partner merge protects curated SGSITS fields while allowing other partner 
   assert.equal(mergedOther.description, otherPartner.description);
   assert.equal(mergedOther.rating, otherPartner.rating);
   assert.equal(mergedOther.feePerAnnum, otherPartner.feePerAnnum);
+});
+
+test('MCA fee helper and prerendered /explore/mca cards display isolated verified labels without regressions', async () => {
+  const expectedMcaIds = [
+    'sgsits',
+    'acropolis',
+    'medi-caps-university',
+    'iips-davv',
+    'davv',
+    'svim-indore',
+    'sage-university',
+    'chameli-devi',
+    'oriental-university',
+    'gujarati-professional',
+  ];
+  const expectedLabels = {
+    'sgsits': '₹1.24L Yr 1 (MCA All-In; Tuition ₹75k/yr)',
+    'acropolis': '₹59k/year (MCA Tuition) | 5-Yr Int. ₹73k/yr',
+    'medi-caps-university': '₹1.10L/year* (2024–25 Order; 2026–27 Pending)',
+    'iips-davv': '₹86.5k/year (5-Yr Integrated; No 2-Yr MCA)',
+    'davv': '₹73.7k/year (MCA Acad.+Dev., 2026–27)',
+    'svim-indore': '₹55k/year (MCA Tuition; 5-Yr Int. Pending)',
+    'sage-university': '₹70k–₹90k/year (MCA Tuition, 2027–28)',
+    'chameli-devi': '₹40k/year (MCA Tuition)',
+    'oriental-university': '₹60k/year (2026–27 Tentative Tuition)',
+    'gujarati-professional': '₹40k/year (MCA Tuition)',
+  };
+
+  for (const id of expectedMcaIds) {
+    const institute = INDORE_INSTITUTES.find(item => item.id === id);
+    assert.ok(institute, `Missing institute ${id}`);
+    assert.equal(getMcaCardFeeLabel(institute), expectedLabels[id]);
+  }
+
+  // Fallback helper never falls back to shared feePerAnnum
+  const pendingMock = {
+    ...partnerFixture('mock-pending-mca'),
+    feePerAnnum: 999000,
+    coursesList: [{name: 'Master of Computer Applications [MCA]', duration: '2 Years', fees: 'Varies'}],
+  };
+  assert.equal(getMcaCardFeeLabel(pendingMock), 'Fee verification pending');
+
+  const noMcaMock = {
+    ...partnerFixture('mock-no-mca'),
+    feePerAnnum: 888000,
+    coursesList: [{name: 'Master of Business Administration [MBA]', duration: '2 Years', fees: '₹1,00,000/year'}],
+  };
+  assert.equal(getMcaCardFeeLabel(noMcaMock), 'Fee verification pending');
+
+  const integratedOnlyMock = {
+    ...partnerFixture('mock-int-mca'),
+    feePerAnnum: 777000,
+    coursesList: [{name: 'Integrated MCA', duration: '5 Years', fees: '₹50,000/year', academicYear: '2026–27'}],
+  };
+  assert.equal(getMcaCardFeeLabel(integratedOnlyMock), '₹50,000/year (2026–27) (5-Yr Integrated Only)');
+
+  const mcaHtml = await readPrerenderedHtml('/explore/mca');
+  const mcaCardHrefs = [...mcaHtml.matchAll(/<a\b[^>]*>/gi)]
+    .map(m => m[0])
+    .filter(tag => tag.includes('font-extrabold') && tag.includes('/college/'))
+    .map(tag => tag.match(/href="([^"]+)"/)?.[1]);
+  assert.deepEqual(mcaCardHrefs, expectedMcaIds.map(id => `/college/${id}`));
+
+  for (const id of expectedMcaIds) {
+    assert.ok(mcaHtml.includes(expectedLabels[id]), `Expected label for ${id} in /explore/mca HTML`);
+  }
+  const stripComments = html => html.replace(/<!--[\s\S]*?-->/g, '');
+  const cleanMcaHtml = stripComments(mcaHtml);
+  for (const staleLabel of ['₹95k/year', '₹234k/year', '₹68k/year', '₹45k/year', '₹60k/year</span>', '₹125k/year', '₹78k/year', '₹100k/year', '₹48k/year', '₹2.77 Lakhs', '₹1,07,000']) {
+    assert.doesNotMatch(cleanMcaHtml, new RegExp(staleLabel.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')));
+  }
+  const mainMcaHtml = mcaHtml.split('<footer')[0];
+  for (const sourceDomain of ['afrcmp.org', 'sgsits.ac.in', 'aitr.ac.in', 'medicaps.ac.in', 'iips.edu.in', 'dauniv.ac.in', 'svimi.org', 'cdgi.edu.in', 'oui.edu.in', 'srgpgpi.in']) {
+    assert.doesNotMatch(mainMcaHtml, new RegExp(sourceDomain.replace('.', '\\.'), 'i'));
+  }
+
+  // Verify DAVV and SVIMS admission text fixes
+  const davvRecord = INDORE_INSTITUTES.find(item => item.id === 'davv');
+  assert.doesNotMatch(davvRecord.selectionCriteria || '', /CUET-PG[^.]*\bMCA\b/i);
+  assert.match(davvRecord.selectionCriteria || '', /MCA[\s\S]*MP DTE/i);
+
+  const svimsRecord = INDORE_INSTITUTES.find(item => item.id === 'svim-indore');
+  assert.doesNotMatch(svimsRecord.selectionCriteria || '', /CMAT[\s\S]*for MBA & MCA/i);
+  assert.match(svimsRecord.selectionCriteria || '', /CMAT not applicable.*MCA/i);
+
+  // Engineering, MBA and BBA regression checks (strip React SSR hydration comments)
+  const engHtml = stripComments(await readPrerenderedHtml('/explore/engineering'));
+  assert.ok(engHtml.includes('₹62k/year') && engHtml.includes('₹76k/year') && engHtml.includes('₹234k/year'));
+
+  const bbaHtml = stripComments(await readPrerenderedHtml('/explore/bba'));
+  assert.ok(bbaHtml.includes('₹1200k/year') && bbaHtml.includes('₹75k/year') && bbaHtml.includes('₹81k/year'));
+
+  const mbaHtml = stripComments(await readPrerenderedHtml('/explore/mba'));
+  const iim = INDORE_INSTITUTES.find(item => item.id === 'iim-indore');
+  assert.ok(iim && mbaHtml.includes(getMbaCardFeeLabel(iim)));
+});
+
+test('MCA category SEO, structured data, breadcrumbs, guide content, internal links, and homepage tab integrity', async () => {
+  const mcaHtml = await readPrerenderedHtml('/explore/mca');
+  const seo = getHtmlSeo(mcaHtml, '/explore/mca');
+  assert.equal(seo.title, 'Best MCA Colleges in Indore 2026 | Fees & Admission');
+  assert.equal(
+    seo.description,
+    'Compare the best MCA colleges in Indore by course fees, admission process, eligibility, specializations, course duration and placement information.',
+  );
+  assert.equal(seo.canonical, 'https://indorecolleges.in/explore/mca');
+  assert.equal(seo.robots, 'index, follow');
+
+  // Exactly one H1
+  const h1Matches = [...mcaHtml.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+  assert.equal(h1Matches.length, 1, 'MCA page must have exactly one H1');
+  assert.equal(h1Matches[0][1].replace(/<[^>]+>/g, '').trim(), 'Best MCA Colleges in Indore');
+
+  // Breadcrumb nav and crawlable stream links
+  const breadcrumbMatch = mcaHtml.match(/<nav\b[^>]*aria-label="Breadcrumb"[^>]*>([\s\S]*?)<\/nav>/i);
+  assert.ok(breadcrumbMatch, 'MCA page must render visible Breadcrumb nav');
+  assert.ok(breadcrumbMatch[1].includes('href="/"'));
+  assert.ok(breadcrumbMatch[1].includes('href="/explore"'));
+  assert.match(breadcrumbMatch[1], /MCA/);
+  assert.match(mcaHtml, /<a\b[^>]*id="btn-back-to-streams"[^>]*href="\/explore"/i);
+  assert.match(mcaHtml, /<a\b[^>]*id="link-all-streams"[^>]*href="\/explore"/i);
+
+  // Category JSON-LD validation (CollectionPage + BreadcrumbList + ItemList, no FAQPage, no duplicate blocks)
+  const schemaScripts = [...mcaHtml.matchAll(/<script\b([^>]*)type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+  const mcaCategoryScripts = schemaScripts.filter(([, attrs]) => attrs.includes(`id="${MCA_JSON_LD_ID}"`));
+  assert.equal(mcaCategoryScripts.length, 1, 'MCA page must contain exactly one mca-category-seo-jsonld script');
+  assert.equal(schemaScripts.length, 2, 'MCA page must contain only sitewide JSON-LD and MCA category JSON-LD');
+
+  const expectedMcaIds = [
+    'sgsits',
+    'acropolis',
+    'medi-caps-university',
+    'iips-davv',
+    'davv',
+    'svim-indore',
+    'sage-university',
+    'chameli-devi',
+    'oriental-university',
+    'gujarati-professional',
+  ];
+  const mcaGraph = JSON.parse(mcaCategoryScripts[0][2])['@graph'];
+  assert.equal(mcaGraph.filter(entity => entity['@type'] === 'FAQPage').length, 0, 'Do not emit FAQPage schema');
+  const collectionPage = mcaGraph.find(entity => entity['@type'] === 'CollectionPage');
+  const breadcrumbList = mcaGraph.find(entity => entity['@type'] === 'BreadcrumbList');
+  const itemList = mcaGraph.find(entity => entity['@type'] === 'ItemList');
+  assert.ok(collectionPage && breadcrumbList && itemList);
+  assert.equal(collectionPage.url, 'https://indorecolleges.in/explore/mca');
+  assert.equal(breadcrumbList.itemListElement.length, 3);
+  assert.equal(itemList.numberOfItems, 10);
+  assert.deepEqual(
+    itemList.itemListElement.map(item => [item.position, item.url]),
+    expectedMcaIds.map((id, index) => [index + 1, `https://indorecolleges.in/college/${id}`]),
+  );
+  assert.deepEqual(
+    getMcaCategoryJsonLd(INDORE_INSTITUTES, seo.description),
+    JSON.parse(mcaCategoryScripts[0][2]),
+  );
+
+  // No MCA schema leakage to unrelated routes
+  for (const otherRoute of ['/', '/explore/engineering', '/explore/mba', '/explore/bba', '/college/sgsits']) {
+    const otherHtml = await readPrerenderedHtml(otherRoute);
+    assert.ok(!otherHtml.includes(MCA_JSON_LD_ID), `No MCA schema leakage on ${otherRoute}`);
+  }
+
+  // Prerendered MCA guide (<details> collapsed by default + 8 items + internal links)
+  assert.match(mcaHtml, /<h2\b[^>]*id="mca-guide-heading"[^>]*>MCA Colleges in Indore – Information Guide<\/h2>/i);
+  const detailsMatches = [...mcaHtml.matchAll(/<details\b([^>]*)class="mca-faq-item group"[^>]*>/gi)];
+  assert.equal(detailsMatches.length, 8, 'MCA guide must have 8 <details> sections in prerendered HTML');
+  for (const match of detailsMatches) {
+    assert.doesNotMatch(match[1], /\bopen\b/i, 'MCA guide <details> items must be collapsed by default');
+  }
+  assert.match(mcaHtml, /MP DTE centralized online off-campus counselling \(not CUET-PG or DAVV-CET\)/i);
+  assert.match(mcaHtml, /CUET-UG \(Group C/i);
+  assert.match(mcaHtml, /Software Developer/);
+
+  const mcaInternalHrefs = getInternalAnchorHrefs(mcaHtml);
+  for (const target of ['/explore/bca', '/explore/mba', '/useful-information#mca-career-specializations-admissions', '/reviews/pg-college']) {
+    assert.ok(mcaInternalHrefs.includes(target), `MCA page must link to ${target}`);
+  }
+
+  // Internal links into /explore/mca from priority prerendered routes
+  for (const feederRoute of [
+    '/',
+    '/explore',
+    '/explore/bca',
+    '/useful-information',
+    '/blogs/pg-college',
+    '/reviews/pg-college',
+    '/college/sgsits',
+    '/college/iips-davv',
+    '/college/davv',
+  ]) {
+    const feederHtml = await readPrerenderedHtml(feederRoute);
+    assert.ok(
+      getInternalAnchorHrefs(feederHtml).includes('/explore/mca'),
+      `${feederRoute} must include a crawlable link to /explore/mca`,
+    );
+  }
+
+  // Homepage MCA search-tab consistency (no ips-engineering; all 10 entries support MCA)
+  assert.equal(GOOGLE_LISTS_BY_TAB.MCA.length, 10);
+  assert.equal(new Set(GOOGLE_LISTS_BY_TAB.MCA).size, 10);
+  assert.ok(!GOOGLE_LISTS_BY_TAB.MCA.includes('ips-engineering'), 'ips-engineering does not offer MCA');
+  for (const id of GOOGLE_LISTS_BY_TAB.MCA) {
+    const institute = INDORE_INSTITUTES.find(item => item.id === id);
+    assert.ok(institute, `Missing homepage MCA tab institute ${id}`);
+    assert.ok(
+      (institute.coursesList || []).some(course => /\bmca\b/i.test(course.name)),
+      `Homepage MCA tab institute ${id} must list an MCA course`,
+    );
+  }
 });

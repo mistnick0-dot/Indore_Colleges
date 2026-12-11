@@ -5,9 +5,11 @@ import App, {
   COLLEGE_JSON_LD_ID,
   ENGINEERING_JSON_LD_ID,
   MBA_JSON_LD_ID,
+  MCA_JSON_LD_ID,
   getCollegeJsonLd,
   getEngineeringCategoryJsonLd,
   getMbaCategoryJsonLd,
+  getMcaCategoryJsonLd,
   getPageSeo,
   PageSeo,
   serializeJsonLd,
@@ -69,6 +71,9 @@ export function renderPage(url: string, institutes: Institute[] = INDORE_INSTITU
   } else if (url === '/explore/mba' && seo) {
     jsonLd = serializeJsonLd(getMbaCategoryJsonLd(institutes, seo.description));
     jsonLdId = MBA_JSON_LD_ID;
+  } else if (url === '/explore/mca' && seo) {
+    jsonLd = serializeJsonLd(getMcaCategoryJsonLd(institutes, seo.description));
+    jsonLdId = MCA_JSON_LD_ID;
   }
 
   return {

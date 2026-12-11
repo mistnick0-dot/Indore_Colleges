@@ -66,8 +66,8 @@ const CATEGORY_SEO: Record<string, CategorySeo> = {
     description: 'Explore BCA colleges in Indore with course, fee and admission information. Compare BCA options and find colleges matching your goals.'
   },
   mca: {
-    title: 'MCA Colleges in Indore | Courses, Fees & Admission',
-    description: 'Explore MCA colleges in Indore with courses, fees and admission details. Compare computer application postgraduate institutes matching your goals.'
+    title: 'Best MCA Colleges in Indore 2026 | Fees & Admission',
+    description: 'Compare the best MCA colleges in Indore by course fees, admission process, eligibility, specializations, course duration and placement information.'
   },
   mba: {
     title: 'Best MBA Colleges in Indore 2026 | Fees & Admission',
@@ -170,6 +170,59 @@ export function getMbaCardFeeLabel(institute: Institute): string {
     : rawCourseFee;
 }
 
+const MCA_FEE_DISPLAY_BY_ID: Record<string, string> = {
+  'sgsits': '₹1.24L Yr 1 (MCA All-In; Tuition ₹75k/yr)',
+  'acropolis': '₹59k/year (MCA Tuition) | 5-Yr Int. ₹73k/yr',
+  'medi-caps-university': '₹1.10L/year* (2024–25 Order; 2026–27 Pending)',
+  'iips-davv': '₹86.5k/year (5-Yr Integrated; No 2-Yr MCA)',
+  'davv': '₹73.7k/year (MCA Acad.+Dev., 2026–27)',
+  'svim-indore': '₹55k/year (MCA Tuition; 5-Yr Int. Pending)',
+  'sage-university': '₹70k–₹90k/year (MCA Tuition, 2027–28)',
+  'chameli-devi': '₹40k/year (MCA Tuition)',
+  'oriental-university': '₹60k/year (2026–27 Tentative Tuition)',
+  'gujarati-professional': '₹40k/year (MCA Tuition)',
+};
+
+export function getMcaCardFeeLabel(institute: Institute): string {
+  const courses = institute.coursesList || [];
+  const integratedMcaCourse = courses.find(course =>
+    /(integrated.*mca|mca.*integrated|bca\s*\+\s*mca)/i.test(course.name)
+  );
+  const standardMcaCourse = courses.find(course =>
+    /\bmca\b/i.test(course.name) && !/integrated|bca\s*\+\s*mca/i.test(course.name)
+  );
+  const primaryCourse = standardMcaCourse || integratedMcaCourse;
+
+  if (!primaryCourse) {
+    return 'Fee verification pending';
+  }
+
+  const rawFee = normalizeSeoText(primaryCourse.fees);
+  const isPendingPlaceholder = !rawFee || /^(varies|fee verification pending|pending|contact|not\s|tbd|unknown)/i.test(rawFee);
+  if (isPendingPlaceholder) {
+    return 'Fee verification pending';
+  }
+
+  if (MCA_FEE_DISPLAY_BY_ID[institute.id]) {
+    return MCA_FEE_DISPLAY_BY_ID[institute.id];
+  }
+
+  const academicYear = normalizeSeoText(primaryCourse.academicYear);
+  const withYear = academicYear && !rawFee.includes(academicYear)
+    ? `${rawFee} (${academicYear})`
+    : rawFee;
+
+  if (primaryCourse.sourceStatus === 'pending-direct-source') {
+    return /pending/i.test(withYear) ? withYear : `${withYear} (Pending Verification)`;
+  }
+
+  if (!standardMcaCourse && integratedMcaCourse) {
+    return /(integrated|no 2-yr)/i.test(withYear) ? withYear : `${withYear} (5-Yr Integrated Only)`;
+  }
+
+  return withYear;
+}
+
 const HOMEPAGE_SEO = {
   title: 'Best Colleges in Indore | Compare Courses & Fees',
   description: 'Explore the best colleges in Indore for Engineering, MBA, BBA, BCA, Medical and more. Compare courses, fees, placements and admission details.',
@@ -183,6 +236,7 @@ const SEO_ORIGIN = 'https://indorecolleges.in';
 export const COLLEGE_JSON_LD_ID = 'college-profile-seo-jsonld';
 export const ENGINEERING_JSON_LD_ID = 'engineering-category-seo-jsonld';
 export const MBA_JSON_LD_ID = 'mba-category-seo-jsonld';
+export const MCA_JSON_LD_ID = 'mca-category-seo-jsonld';
 
 export type PageSeo = {
   title: string;
@@ -320,7 +374,7 @@ export function getCollegeJsonLd(college: Institute, canonical: string, descript
 }
 
 function getCategoryJsonLd(
-  streamKey: 'engineering' | 'mba',
+  streamKey: 'engineering' | 'mba' | 'mca',
   pageName: string,
   breadcrumbName: string,
   institutes: Institute[],
@@ -393,6 +447,16 @@ export function getMbaCategoryJsonLd(institutes: Institute[], description: strin
   );
 }
 
+export function getMcaCategoryJsonLd(institutes: Institute[], description: string) {
+  return getCategoryJsonLd(
+    'mca',
+    'Best MCA Colleges in Indore',
+    'MCA',
+    institutes,
+    description,
+  );
+}
+
 function upsertJsonLdScript(id: string, data: Record<string, unknown>) {
   const existingScripts = Array.from(document.head.querySelectorAll<HTMLScriptElement>(`script#${id}`));
   let script = existingScripts[0];
@@ -410,7 +474,7 @@ function removeJsonLdScript(id: string) {
   document.head.querySelectorAll(`script#${id}`).forEach(script => script.remove());
 }
 
-const ROUTE_JSON_LD_IDS = [COLLEGE_JSON_LD_ID, ENGINEERING_JSON_LD_ID, MBA_JSON_LD_ID];
+const ROUTE_JSON_LD_IDS = [COLLEGE_JSON_LD_ID, ENGINEERING_JSON_LD_ID, MBA_JSON_LD_ID, MCA_JSON_LD_ID];
 
 function clearOtherRouteJsonLdScripts(activeId?: string) {
   ROUTE_JSON_LD_IDS.forEach(id => {
@@ -439,6 +503,9 @@ export function syncRouteJsonLd(pathname: string, institutes: Institute[], seo: 
   } else if (pathname === '/explore/mba') {
     clearOtherRouteJsonLdScripts(MBA_JSON_LD_ID);
     upsertJsonLdScript(MBA_JSON_LD_ID, getMbaCategoryJsonLd(institutes, seo.description));
+  } else if (pathname === '/explore/mca') {
+    clearOtherRouteJsonLdScripts(MCA_JSON_LD_ID);
+    upsertJsonLdScript(MCA_JSON_LD_ID, getMcaCategoryJsonLd(institutes, seo.description));
   } else {
     clearOtherRouteJsonLdScripts();
   }
@@ -922,7 +989,7 @@ function ExploreRoute({
               <StreamSelector onSelectStream={stream => setSelectedStream(stream)} />
             ) : (
               <div className="space-y-6">
-                {(selectedStream === 'engineering' || selectedStream === 'mba') && (
+                {(selectedStream === 'engineering' || selectedStream === 'mba' || selectedStream === 'mca') && (
                   <nav aria-label="Breadcrumb" className="text-xs sm:text-sm font-medium text-gray-500">
                     <ol className="flex flex-wrap items-center gap-1.5">
                       <li>
@@ -950,7 +1017,7 @@ function ExploreRoute({
 
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-2xl border border-gray-200/60 shadow-xs">
                   <div className="flex items-center space-x-4">
-                    {selectedStream === 'mba' ? (
+                    {(selectedStream === 'mba' || selectedStream === 'mca') ? (
                       <Link
                         id="btn-back-to-streams"
                         to="/explore"
@@ -980,11 +1047,13 @@ function ExploreRoute({
                           ? 'Best Engineering & B.Tech Colleges in Indore'
                           : selectedStream === 'mba'
                             ? 'Best MBA Colleges in Indore'
-                            : `Top 10 ${STREAM_DISPLAY_NAMES[selectedStream] || selectedStream} Colleges in Indore`}
+                            : selectedStream === 'mca'
+                              ? 'Best MCA Colleges in Indore'
+                              : `Top 10 ${STREAM_DISPLAY_NAMES[selectedStream] || selectedStream} Colleges in Indore`}
                       </h1>
                     </div>
                   </div>
-                  {(selectedStream === 'engineering' || selectedStream === 'mba') ? (
+                  {(selectedStream === 'engineering' || selectedStream === 'mba' || selectedStream === 'mca') ? (
                     <Link
                       id="link-all-streams"
                       to="/explore"
@@ -1051,6 +1120,11 @@ function ExploreRoute({
                                       <>
                                         <span>•</span>
                                         <span>{getMbaCardFeeLabel(inst)}</span>
+                                      </>
+                                    ) : selectedStream === 'mca' ? (
+                                      <>
+                                        <span>•</span>
+                                        <span>{getMcaCardFeeLabel(inst)}</span>
                                       </>
                                     ) : inst.feePerAnnum ? (
                                       <>
@@ -1368,6 +1442,171 @@ function ExploreRoute({
                       ))}
                     </div>
                   </section>
+                )}
+
+                {selectedStream === 'mca' && (
+                  <section
+                    id="mca-information-guide"
+                    aria-labelledby="mca-guide-heading"
+                    className="max-w-4xl mx-auto w-full rounded-2xl border border-gray-200/70 bg-white p-5 sm:p-6 shadow-xs space-y-4"
+                  >
+                    <h2
+                      id="mca-guide-heading"
+                      className="text-base sm:text-lg font-extrabold text-gray-900"
+                    >
+                      MCA Colleges in Indore – Information Guide
+                    </h2>
+
+                    <div className="divide-y divide-gray-200 overflow-hidden rounded-xl border border-gray-200/80 bg-white">
+                      {[
+                        {
+                          question: 'How should students choose an MCA college in Indore?',
+                          answer: (
+                            <p>
+                              Compare MCA colleges in Indore across programme format (2-year postgraduate MCA vs 5-year Integrated MCA), practical software curriculum and specializations, the exact admission route, tuition versus mandatory academic/examination fees and optional hostel or transport expenses, lab and computing infrastructure, institutional approvals or accreditations (such as AICTE, UGC, NAAC, NBA, RGPV, or DAVV affiliation where applicable), and transparent MCA-specific internship and placement disclosures. Featured campuses span Vallabh Nagar, Bypass Road (Manglia), Rau, Takshashila Campus, Gumasta Nagar, Khandwa Road, Sanwer Road, and Bombay Hospital Road.
+                            </p>
+                          ),
+                        },
+                        {
+                          question: 'What are the MCA eligibility criteria in Indore?',
+                          answer: (
+                            <p>
+                              Eligibility rules depend on the programme duration and admitting institution and are not identical across all colleges. For 2-year MCA tracks, institutes generally require a bachelor&apos;s degree in Computer Applications or a related field, or graduation with Mathematics at 10+2 or graduation level (for instance, Chameli Devi lists BCA, B.Sc. CS/IT, B.E./B.Tech. CSE/IT, or graduation with Mathematics at 10+2 or UG; Medi-Caps University lists graduation preferably with Mathematics at 10+2 or graduation level; and Oriental University specifies a mandatory Semester 1 bridge course for non-CS and non-Math B.Sc./B.Com./B.A. entrants). Separately, 5-year Integrated MCA after Class 12 follows 10+2 requirements—IIPS-DAVV specifies 10+2 PCM with at least 50% marks and CUET-UG Group C subjects. Always confirm minimum percentage and subject requirements with the college before applying.
+                            </p>
+                          ),
+                        },
+                        {
+                          question: 'What is the MCA admission process in Indore?',
+                          answer: (
+                            <div className="space-y-2.5">
+                              <p>
+                                Admission routes differ between state-university departments, MP DTE counselling colleges, and private universities. For 2-year MCA at Devi Ahilya Vishwavidyalaya (DAVV SCSIT), admission is conducted strictly through MP DTE centralized online off-campus counselling (not CUET-PG or DAVV-CET). At IIPS-DAVV, the 5-year Integrated MCA admits students after Class 12 via CUET-UG (Group C: English, Physics, Chemistry, and Mathematics) followed by DAVV centralized counselling.
+                              </p>
+                              <p>
+                                Among government-aided and RGPV-affiliated institutions, SGSITS lists MCA admissions via NIMCET / MP DTE, while Acropolis, SVIMS (where CMAT does not apply to MCA), Chameli Devi (100% MP DTE counselling with no management quota), and Gujarati Professional admit 2-year MCA candidates through MP DTE centralized counselling based on qualifying graduation merit or applicable NIMCET norms. Private universities follow their own admission processes alongside qualifying merit—SAGE University uses the SAGE Entrance Exam (SEE) or applicable exams/merit, Oriental University admits through qualifying exam merit or applicable tests, and Medi-Caps University admits based on graduation eligibility and university norms.
+                              </p>
+                            </div>
+                          ),
+                        },
+                        {
+                          question: 'MCA course duration: what is the difference between 2-year MCA and 5-year Integrated MCA?',
+                          answer: (
+                            <p>
+                              Nine of the ten featured institutions—SGSITS, Acropolis, Medi-Caps University, DAVV (SCSIT), SVIMS, SAGE University, Chameli Devi, Oriental University, and Gujarati Professional—offer a 2-year postgraduate Master of Computer Applications (MCA) programme after graduation. In contrast, 5-year Integrated MCA programmes begin after Class 12: IIPS-DAVV offers only a 5-year Integrated (B.C.A. + M.C.A.) dual degree with an exit option and does not offer a 2-year standalone MCA. Only Acropolis (5-year BCA + MCA Integrated alongside 2-year MCA) and SVIMS (separate 5-year Integrated MCA alongside 2-year MCA) list both formats in this directory.
+                            </p>
+                          ),
+                        },
+                        {
+                          question: 'What are the MCA fees in Indore and what additional charges apply?',
+                          answer: (
+                            <div className="space-y-2.5">
+                              <p>
+                                Students should never treat tuition alone as an all-inclusive cost, and should separate mandatory academic/development, examination, and university fees from refundable caution deposits and optional hostel or transport expenses. Under mandatory academic and university fee structures, SGSITS lists ₹75,000/year tuition (₹37,500/sem; ₹1,50,000 2-year tuition) and ₹1,23,550 Year 1 / ₹1,21,950 Year 2 mandatory academic totals (₹2,45,500 2-year total, caution and hostel pending verification); DAVV SCSIT lists ₹73,700/year academic and development fees (₹36,850/sem; ₹91,150 Boys / ₹90,710 Girls Year 1 all-in and ₹1,77,800 Boys / ₹1,76,920 Girls 2-year all-in for Batch 2026–28, hostel extra); and IIPS-DAVV lists ₹86,500/year for its 5-year Integrated MCA in 2026–27 (₹98,450 Boys / ₹98,010 Girls Year 1 all-in, hostel extra).
+                              </p>
+                              <p>
+                                Among AFRC-regulated and private university tuition schedules, Acropolis lists ₹59,000/year tuition for 2-year MCA (₹1,18,000 total) and ₹73,000/year for 5-year Integrated MCA (₹3,65,000 total, excluding RGPV/exam, caution, bus, and hostel charges); SVIMS lists ₹55,000/year tuition for 2-year MCA (₹1,10,000 total + ₹1,500 refundable caution, with 5-year Integrated MCA fee verification pending); Chameli Devi and Gujarati Professional list ₹40,000/year statutory tuition (₹80,000 2-year total, non-tuition RGPV/exam and caution charges pending verification); SAGE University lists ₹70,000/year (Core MCA) and ₹90,000/year (MCA AI &amp; ML powered by Samatrix) for Session 2027–28 excluding mandatory registration, enrollment, exam, uniform, and optional bus/hostel charges; Oriental University lists ₹60,000/year tentative 2026–27 tuition (₹1,20,000 2-year tentative sum excluding ₹2,500 registration and other charges); and Medi-Caps University retains a historical 2024–25 MPPURC baseline of ₹1,10,000/year* with 2026–27 fees pending direct verification.
+                              </p>
+                            </div>
+                          ),
+                        },
+                        {
+                          question: 'Which MCA specializations are offered by colleges in Indore?',
+                          answer: (
+                            <div className="space-y-2.5">
+                              <p>
+                                Most listed campuses offer Core / General Master of Computer Applications tracks focused on software development, algorithms, databases, and enterprise computing. Where specialized MCA tracks are recorded in our course data, Medi-Caps University lists General, Artificial Intelligence, and Data Science; SAGE University lists Core MCA and Artificial Intelligence &amp; Machine Learning (powered by Samatrix); and Oriental University lists Core, Artificial Intelligence &amp; Machine Learning, and Full Stack Development (Partnered CD). Track availability depends on each institution.
+                              </p>
+                              <p>
+                                Explore related tech curriculum and career guides in{' '}
+                                <Link
+                                  to="/useful-information#mca-career-specializations-admissions"
+                                  className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                                >
+                                  MCA Admissions, Specializations &amp; Career Paths
+                                </Link>
+                                .
+                              </p>
+                            </div>
+                          ),
+                        },
+                        {
+                          question: 'What are the MCA placement prospects and career opportunities?',
+                          answer: (
+                            <div className="space-y-2.5">
+                              <p>
+                                Graduates from MCA and Integrated MCA programmes typically prepare for technical roles such as Software Developer, Full Stack Developer, Backend Developer, Database Administrator, Systems Analyst, and—where specialized—Data Science or AI/ML-oriented engineering roles. Because featured profiles on this directory currently display institute-wide or multi-stream placement highlights (spanning B.Tech, MBA, and other programmes) rather than verified MCA-only placement rates or salary averages, applicants should confirm MCA-batch recruiter mixes, median vs average packages, and the exact reporting year directly with each college.
+                              </p>
+                              <p>
+                                You can also explore student and institutional perspectives in{' '}
+                                <Link
+                                  to="/reviews/pg-college"
+                                  className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                                >
+                                  PG College Reviews
+                                </Link>
+                                .
+                              </p>
+                            </div>
+                          ),
+                        },
+                        {
+                          question: 'How does MCA compare with BCA and other postgraduate options like MBA?',
+                          answer: (
+                            <div className="space-y-2.5">
+                              <p>
+                                BCA is an undergraduate degree typically pursued after Class 12, and MCA serves as its natural postgraduate progression for deeper software engineering, architecture, database systems, and applied computing study. Applicants comparing technical computing vs business management after graduation can also weigh MCA against a postgraduate MBA (or explore 5-year Integrated MCA right after school if they want a continuous computing track).
+                              </p>
+                              <p>
+                                Starting after Class 12 or comparing management tracks? Browse{' '}
+                                <Link
+                                  to="/explore/bca"
+                                  className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                                >
+                                  BCA Colleges in Indore
+                                </Link>{' '}
+                                or compare{' '}
+                                <Link
+                                  to="/explore/mba"
+                                  className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                                >
+                                  MBA Colleges in Indore
+                                </Link>
+                                .
+                              </p>
+                            </div>
+                          ),
+                        },
+                      ].map(item => (
+                        <details key={item.question} className="mca-faq-item group">
+                          <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 sm:px-5 sm:py-4 text-left transition-colors hover:bg-orange-50/40 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-orange-500 [&::-webkit-details-marker]:hidden">
+                            <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-open:text-orange-600 transition-colors">
+                              {item.question}
+                            </h3>
+                            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-orange-600 transition-colors group-hover:border-orange-500 group-hover:bg-orange-500 group-hover:text-white">
+                              <Plus className="h-4 w-4 group-open:hidden" aria-hidden="true" />
+                              <Minus className="hidden h-4 w-4 group-open:block" aria-hidden="true" />
+                            </span>
+                          </summary>
+                          <div className="mca-faq-answer border-t border-gray-100 px-4 pb-4 pt-3 sm:px-5 text-xs sm:text-sm leading-relaxed text-gray-600">
+                            {item.answer}
+                          </div>
+                        </details>
+                      ))}
+                    </div>
+                  </section>
+                )}
+
+                {selectedStream === 'bca' && (
+                  <div className="max-w-4xl mx-auto w-full rounded-2xl border border-gray-200/70 bg-white px-5 py-4 text-xs sm:text-sm text-gray-600 shadow-xs text-center">
+                    Planning postgraduate computer applications after BCA? Compare 2-year and 5-year pathways in our{' '}
+                    <Link
+                      to="/explore/mca"
+                      className="font-semibold text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                    >
+                      Best MCA Colleges in Indore
+                    </Link>{' '}
+                    directory.
+                  </div>
                 )}
               </div>
             )}

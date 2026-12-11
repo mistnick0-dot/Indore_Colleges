@@ -95,6 +95,20 @@ const USEFUL_TOPICS: UsefulTopicSection[] = [
     ],
     exploreLink: '/explore',
     exploreLabel: 'Browse Indore Colleges Directory'
+  },
+  {
+    id: 'mca-career-specializations-admissions',
+    tag: 'MCA & PG Tech',
+    question: 'MCA Admissions, Specializations & Career Paths',
+    highlights: [
+      'Indore offers both 2-year postgraduate MCA programmes (after graduation) and 5-year Integrated MCA tracks (after Class 12, such as IIPS-DAVV via CUET-UG and Acropolis BCA + MCA Integrated).',
+      'Admission routes vary by institution: DAVV (SCSIT) 2-year MCA and AICTE/RGPV-affiliated colleges admit via MP DTE centralized counselling, while private universities follow university entrance or qualifying merit tracks.',
+      'Specializations recorded across Indore MCA campuses include Core/General MCA, Artificial Intelligence & Machine Learning, Data Science, and Full Stack Development.',
+      'Graduates commonly target roles such as Software Developer, Full Stack Developer, Backend Developer, Database Administrator, and Systems Analyst.',
+      'Compare tuition fees against mandatory academic, examination, and registration charges, and confirm MCA-specific placement reports directly with each campus.'
+    ],
+    exploreLink: '/explore/mca',
+    exploreLabel: 'Explore MCA Colleges in Indore'
   }
 ];
 

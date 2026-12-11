@@ -582,6 +582,31 @@ export default function ReviewsHierarchyTable() {
                 .
               </motion.p>
             )}
+
+            {activeCategory === 'PG College' && (
+              <motion.p
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.14 }}
+                className="relative mt-6 text-center text-sm text-slate-600"
+              >
+                Compare postgraduate course structures, admission pathways, and fee schedules:{' '}
+                <Link
+                  to="/explore/mca"
+                  className="font-semibold text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                >
+                  Explore MCA Colleges in Indore
+                </Link>{' '}
+                and{' '}
+                <Link
+                  to="/explore/mba"
+                  className="font-semibold text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                >
+                  Compare MBA Colleges in Indore
+                </Link>
+                .
+              </motion.p>
+            )}
           </div>
           </motion.div>
           )}

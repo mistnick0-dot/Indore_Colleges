@@ -630,7 +630,18 @@ export const INDORE_INSTITUTES: Institute[] = [
       {
         name: 'Master of Computer Applications [MCA]',
         duration: '2 Years',
-        fees: 'Varies'
+        fees: '₹1,23,550 Year 1 / ₹1,21,950 Year 2 All-In Mandatory Academic (₹2,45,500 2-Yr Total; Tuition ₹37,500/sem or ₹75,000/year; 2026–27 Self Finance; caution & hostel pending verification)',
+        academicYear: '2026–27',
+        programmeLevel: 'PG',
+        sourceStatus: 'verified',
+        feeHistory: [
+          {
+            fee: '₹63,175 (S1) / ₹60,375 (S2) / ₹60,925 (S3) / ₹61,025 (S4) — ₹2,45,500 Total Mandatory Academic (Tuition: ₹37,500/sem or ₹75,000/year)',
+            description: 'SGSITS 2026–27 MCA (Self Finance) circular: Year 1 mandatory academic total ₹1,23,550 (₹62,175 payable in Sem 1 after ₹1,000 DTE deposit adjustment), Year 2 mandatory academic total ₹1,21,950. Mandatory recurring non-tuition charges (Misc., Inst. Devp., Incidental, Exam, Building Devp., Lab Maint., Parking) and one-time RGPV/exam/enrollment/degree heads account for ₹95,500 over 2 years alongside ₹1,50,000 tuition. Refundable caution deposit, optional hostel rent/mess, and official NIMCET vs graduation seat split remain pending direct verification.',
+            academicYear: '2026–27',
+            sourceStatus: 'verified'
+          }
+        ]
       },
       {
         name: 'Master of Business Administration [MBA]',
@@ -758,10 +769,10 @@ export const INDORE_INSTITUTES: Institute[] = [
     address: 'Nalanda Campus, R. N. T. Marg, Indore - 452001, Madhya Pradesh, India',
     nearestAirport: 'Devi Ahilya Bai Holkar Airport (approx 6 km)',
     approval: 'UGC Recognized State Public University, Approved by AICTE, NCTE, BCI & PCI, NAAC A+ Grade',
-    selectionCriteria: 'Entrance-based. CUET-UG score for undergraduate B.A., B.Sc., B.Com., BBA, BCA, B.Pharma. CUET-PG score or DAVV-CET for professional MBA, MCA, LL.M, B.Ed. programs. JEE Main / MP DTE for B.Tech.',
+    selectionCriteria: 'Entrance-based. CUET-UG score for undergraduate B.A., B.Sc., B.Com., BBA, BCA, B.Pharma. CUET-PG score or DAVV-CET for professional MBA, LL.M, and B.Ed. programs. 2-year MCA (SCSIT) admits strictly via MP DTE counseling (not CUET-PG). JEE Main / MP DTE for B.Tech.',
     updates: [
       'Ranked in the 151–200 band in the Overall category in NIRF Rankings 2025.',
-      'UG and PG admissions across DAVV teaching departments follow CUET-UG / CUET-PG / DAVV-CET and MP state counseling schedules.'
+      'UG and PG admissions across DAVV teaching departments follow CUET-UG / CUET-PG / DAVV-CET schedules, while 2-year MCA (SCSIT) admits through MP DTE centralized counseling.'
     ],
     coursesList: [
       {
@@ -802,7 +813,18 @@ export const INDORE_INSTITUTES: Institute[] = [
       {
         name: 'Master of Computer Applications [MCA]',
         duration: '2 Years',
-        fees: '₹86,500 (1st Year Fees)'
+        fees: '₹73,700/year Academic+Dev (₹36,850/sem; Yr 1 All-In ₹91,150 Boys / ₹90,710 Girls; 2-Yr All-In ₹1,77,800 Boys / ₹1,76,920 Girls; Batch 2026–28; hostel extra)',
+        academicYear: '2026–27 (Batch 2026–28)',
+        programmeLevel: 'PG',
+        sourceStatus: 'verified',
+        feeHistory: [
+          {
+            fee: '₹36,850/sem Acad.+Dev (₹73,700/year) • Sem Totals: ₹48,050/₹47,830 (S1), ₹43,100/₹42,880 (S2 & S4), ₹43,550/₹43,330 (S3)',
+            description: 'SCSIT DAVV 2026–27 circular for MCA (DTE) 2 Years (120 seats; MP DTE admission, not CUET-PG): ₹25,300/sem Academic + ₹11,550/sem Development & Maintenance + ₹2,750/sem Exam + Students Services (₹3,950 Boys / ₹3,730 Girls Odd Sem; ₹3,500 Boys / ₹3,280 Girls Even Sem) + one-time ₹4,000 refundable caution & ₹500 alumni fee. Year 1 all-in: ₹91,150 Boys / ₹90,710 Girls; Year 2: ₹86,650 Boys / ₹86,210 Girls; 2-year all-in total: ₹1,77,800 Boys / ₹1,76,920 Girls. Foreign Nationals: US$ 3,500/yr + US$ 500 caution + US$ 100 alumni. Separate DAVV hostel room rent ₹24,750/yr + ₹3,000 caution (mess extra).',
+            academicYear: '2026–27',
+            sourceStatus: 'verified'
+          }
+        ]
       }
     ],
     placements: {
@@ -879,9 +901,9 @@ export const INDORE_INSTITUTES: Institute[] = [
     affiliations: ['RGPV'],
     regulatoryApprovals: ['AICTE'],
     accreditations: ['NBA (CSE, ME, ECE)'],
-    selectionCriteria: 'Entrance-based. B.E./B.Tech admissions via JEE Main score and MP DTE Counseling. MBA admissions via CMAT / MP DTE counseling. M.Tech via GATE / DTE counseling.',
+    selectionCriteria: 'Entrance-based. B.E./B.Tech admissions via JEE Main score and MP DTE Counseling. MBA admissions via CMAT / MP DTE counseling. MCA admissions via MP DTE counseling (grad merit / NIMCET norms as applicable). M.Tech via GATE / DTE counseling.',
     updates: [
-      '2026 published total tuition estimates list B.Tech at ~₹3.04 Lakhs (~₹76,000/year), MBA at ~₹1.59 Lakhs total, and MCA at ~₹1.18 Lakhs total.',
+      'AFRC MP 2025–26 & 2026–27 statutory orders list MBA at ₹1,59,000 total tuition (₹79,500/yr), 2-year MCA at ₹1,18,000 total tuition (₹59,000/yr), and 5-year Integrated MCA at ₹3,65,000 total tuition (₹73,000/yr); published B.Tech estimates list ~₹3.04 Lakhs (~₹76,000/year).',
       'MP DTE counseling and institute admission windows cover B.Tech, M.Tech, MBA, MCA, Integrated MCA, and Polytechnic programs.'
     ],
     coursesList: [
@@ -940,12 +962,46 @@ export const INDORE_INSTITUTES: Institute[] = [
       {
         name: 'Master of Computer Applications [MCA]',
         duration: '2 Years',
-        fees: '₹1.18 Lakhs Total Tuition (2026 estimate)'
+        fees: '₹59,000/year Tuition (₹29,500/sem; ₹1,18,000 Total 2-Yr Tuition; 2025–26 & 2026–27 AFRC; excl. unresolved RGPV/exam, caution & bus/hostel charges)',
+        academicYear: '2026–27',
+        programmeLevel: 'PG',
+        sourceStatus: 'verified',
+        feeHistory: [
+          {
+            fee: '₹29,500/sem (₹59,000/year; ₹1,18,000 Total Tuition)',
+            description: 'AFRC MP regulated 2-year MCA tuition for AITR (identical for 2025–26 & 2026–27). Non-tuition RGPV university, exam, caution, hostel, and optional bus charges remain pending direct verification.',
+            academicYear: '2026–27',
+            sourceStatus: 'verified'
+          },
+          {
+            fee: '₹29,500/sem (₹59,000/year; ₹1,18,000 Total Tuition)',
+            description: 'AFRC MP regulated 2-year MCA tuition for AITR (2025–26). Non-tuition RGPV, exam, caution, bus, and hostel charges pending verification.',
+            academicYear: '2025–26',
+            sourceStatus: 'verified'
+          }
+        ]
       },
       {
         name: 'BCA + MCA Integrated',
         duration: '5 Years',
-        fees: '₹3.65 Lakhs Total Tuition (2026 estimate)'
+        fees: '₹73,000/year Tuition (₹36,500/sem; ₹3,65,000 Total 5-Yr Tuition; 2025–26 & 2026–27 AFRC; excl. unresolved RGPV/exam & bus/hostel charges)',
+        academicYear: '2026–27',
+        programmeLevel: 'UG',
+        sourceStatus: 'verified',
+        feeHistory: [
+          {
+            fee: '₹36,500/sem (₹73,000/year; ₹3,65,000 Total Tuition)',
+            description: 'AFRC MP regulated 5-year MCA (Integrated System) tuition for AITR (identical for 2025–26 & 2026–27). Non-tuition university, exam, caution, bus, and hostel charges remain pending direct verification.',
+            academicYear: '2026–27',
+            sourceStatus: 'verified'
+          },
+          {
+            fee: '₹36,500/sem (₹73,000/year; ₹3,65,000 Total Tuition)',
+            description: 'AFRC MP regulated 5-year MCA (Integrated System) tuition for AITR (2025–26).',
+            academicYear: '2025–26',
+            sourceStatus: 'verified'
+          }
+        ]
       },
       {
         name: 'Diploma in Engineering (Polytechnic)',
@@ -1421,7 +1477,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'UGC Recognized Private University, AICTE, BCI & PCI Approved, NAAC A+ Accredited',
     selectionCriteria: 'Entrance-based and merit-based. Admission via SAGE Entrance Exam (SEE), JEE Main / national exams (as applicable), or qualifying board/degree merit.',
     updates: [
-      'Published fee benchmarks list B.Tech at ₹2.40–10.00 Lakhs (total tuition), MBA (Session 2027–28) at ₹90,000–₹2,50,000/year, B.Pharm at ₹3.30–4.80 Lakhs, and BA LLB / BBA LLB (Hons.) at ₹3.75 Lakhs.',
+      'Published fee benchmarks list B.Tech at ₹2.40–10.00 Lakhs (total tuition), MBA (Session 2027–28) at ₹90,000–₹2,50,000/year, MCA (Session 2027–28) at ₹70,000/year (Core) and ₹90,000/year (AI&ML Samatrix), B.Pharm at ₹3.30–4.80 Lakhs, and BA LLB / BBA LLB (Hons.) at ₹3.75 Lakhs.',
       'Merit and SEE-based scholarship slabs offer tuition waivers up to 100% (95%+), 50% (90–95%), 25% (80–90%), 15% (70–80%), and 10% (60–70%), plus a 10% first-year Early Bird scheme.'
     ],
     coursesList: [
@@ -1494,8 +1550,19 @@ export const INDORE_INSTITUTES: Institute[] = [
       {
         name: 'Master of Computer Applications [MCA]',
         duration: '2 Years',
-        fees: 'Varies',
-        specializations: ['Artificial Intelligence & Machine Learning']
+        fees: '₹70,000/year (MCA) • ₹90,000/year (MCA AI&ML – Samatrix) (Session 2027–28 Tuition; excl. mandatory exam/reg/enrollment/uniform & optional hostel/bus)',
+        academicYear: 'Session 2027–28 (Updated 23/11/26)',
+        programmeLevel: 'PG',
+        sourceStatus: 'verified',
+        feeHistory: [
+          {
+            fee: '₹70,000/year (MCA) • ₹90,000/year (MCA AI&ML powered by Samatrix)',
+            description: 'SAGE University Indore Session 2027–28 official MCA tuition under Institute of Computer Application. Excludes mandatory charges: ₹1,600 one-time registration, ₹1,500 one-time enrollment, ₹3,000/sem exam fee (₹6,000/yr), and ₹5,500 tentative uniform. Optional transport: ₹17,000/yr (0–7 km) or ₹22,000/yr (>7 km). Optional hostel (2026–27 reference): ₹80,000–₹1,30,000/yr + ₹5,000 caution (2027–28 hostel pending update). Annual revision footnote applies; 2-year total not fixed.',
+            academicYear: '2027–28',
+            sourceStatus: 'verified'
+          }
+        ],
+        specializations: ['Core MCA', 'Artificial Intelligence & Machine Learning (Powered by Samatrix)']
       },
       {
         name: 'Master of Technology [M.Tech]',
@@ -1934,10 +2001,10 @@ export const INDORE_INSTITUTES: Institute[] = [
     address: 'Opp. Reoti Range, Gate No. 1, Jakhya, Sanwer Road, Indore, Madhya Pradesh, India',
     nearestAirport: 'Devi Ahilya Bai Holkar Airport (approx 12 km)',
     approval: 'UGC Recognized Private University (Section 2(f)); AICTE / PCI / BCI / NCTE program approvals as applicable',
-    selectionCriteria: 'Entrance-based and merit-based admission via national/state tests (JEE Main, CAT, MAT, XAT, CMAT, CLAT, GPAT, as applicable) or qualifying exam merit.',
+    selectionCriteria: 'Entrance-based and merit-based admission via national/state tests (JEE Main, CAT, MAT, XAT, CMAT, CLAT, GPAT, as applicable) or qualifying exam merit (mandatory Sem 1 bridge course for non-CS/non-Math B.Sc./B.Com./B.A. MCA entrants).',
     updates: [
       'Admissions 2026–27 are open across UG, PG, diploma, and doctoral programs (admission helpline: 0731-3565036 / 93436-96063 to 67).',
-      'Published 2026–27 tuition benchmarks list B.Tech at ₹1.20–4.00 Lakhs total tuition (₹1,00,000/year for B.Tech CSE), MBA at ₹90,000–1.80 Lakhs total tuition, and B.Pharm at ₹2.30–3.60 Lakhs total tuition.'
+      'Published 2026–27 tuition benchmarks list B.Tech at ₹1.20–4.00 Lakhs total tuition (₹1,00,000/year for B.Tech CSE), MBA at ₹90,000–1.80 Lakhs total tuition, MCA at ₹60,000/year tentative tuition (₹1,20,000 2-year sum excl. ₹2,500 reg. & exam fees), and B.Pharm at ₹2.30–3.60 Lakhs total tuition.'
     ],
     coursesList: [
       {
@@ -2033,11 +2100,22 @@ export const INDORE_INSTITUTES: Institute[] = [
       {
         name: 'Master of Computer Applications [MCA]',
         duration: '2 Years',
-        fees: '₹1.23 Lakhs (Total Fees)',
+        fees: '₹60,000/year Tentative Tuition (₹1,20,000 2-Yr Sum; Session 2026–27; excl. ₹2,500 reg., unquantified exam/other fees & optional transport/hostel)',
+        academicYear: '2026–27 (Tentative)',
+        programmeLevel: 'PG',
+        sourceStatus: 'verified',
+        feeHistory: [
+          {
+            fee: '₹60,000/year Tentative STD Tuition (₹1,20,000 2-Yr Tentative Sum)',
+            description: 'Oriental University Session 2026–27 circular for MCA Core/AI&ML and MCA Partnered CD (Full Stack Development) (60 approved seats). Excludes ₹2,500 one-time non-refundable registration and unquantified enrollment, exam, semester registration, T&P, uniform, sports, and gym charges. Optional transport: ₹15,000/yr (Indore) or ₹17,000/yr (Ujjain, Depalpur, Dewas). Optional hostel: ₹70,000 (triple) / ₹75,000 (double) / ₹80,000 (individual) per year + GST on mess. Qualifying Sem 1 bridge course mandatory for non-Math/non-CS B.Sc./B.Com./B.A. entrants.',
+            academicYear: '2026–27',
+            sourceStatus: 'verified'
+          }
+        ],
         specializations: [
-          'Plain',
+          'Core',
           'Artificial Intelligence & Machine Learning',
-          'Full Stack Development'
+          'Full Stack Development (Partnered CD)'
         ]
       },
       {
@@ -2174,7 +2252,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'Private University (UGC Recognized; AICTE / PCI / regulatory program approvals as applicable)',
     affiliations: ['Medi-Caps University (Private University)'],
     regulatoryApprovals: ['UGC', 'AICTE', 'PCI'],
-    selectionCriteria: 'B.Tech: Passed 10+2 with Physics & Mathematics compulsory plus Chemistry/CS/Electronics/IT/Biology/IP/Biotechnology/Technical Vocational/Agriculture/Engineering Graphics/Business Studies/Entrepreneurship; minimum 45% aggregate (General) / 40% (SC/ST/OBC of MP). Admission via JEE Main, MU-SAT / MLAT, or 10+2 merit.',
+    selectionCriteria: 'B.Tech: Passed 10+2 with Physics & Mathematics compulsory plus Chemistry/CS/Electronics/IT/Biology/IP/Biotechnology/Technical Vocational/Agriculture/Engineering Graphics/Business Studies/Entrepreneurship; minimum 45% aggregate (General) / 40% (SC/ST/OBC of MP). Admission via JEE Main, MU-SAT / MLAT, or 10+2 merit. MCA: Graduation degree (e.g., B.E./B.Tech./B.Sc./B.Com./B.A./B.Voc.) preferably with Mathematics at 10+2 or graduation level.',
     updates: [
       'Official contact channels on medicaps.ac.in list admission@medicaps.ac.in, info@medicaps.ac.in, 0731-3111500 / 0731-3111501, and admission line +91 7969024444.',
       '2026 published fee schedules list B.Tech CSE at ~₹9.37 Lakhs total (₹2,34,250/year), MBA at ₹3.97–6.67 Lakhs total for core/specialized tracks, B.Pharm at ₹7.37 Lakhs total, and BCA at ₹3.17 Lakhs total.'
@@ -2246,7 +2324,18 @@ export const INDORE_INSTITUTES: Institute[] = [
       {
         name: 'Master of Computer Applications [MCA]',
         duration: '2 Years',
-        fees: '₹2.77 Lakhs (Total Fees)',
+        fees: '₹1,10,000/year* (2024–25 MPPURC Baseline: ₹93,500 tuition + ₹16,500 dev/misc; 2026–27 Fee Pending Direct Verification)',
+        academicYear: '2024–25 Baseline (2026–27 Unverified)',
+        programmeLevel: 'PG',
+        sourceStatus: 'pending-direct-source',
+        feeHistory: [
+          {
+            fee: '₹1,10,000/year* (MPPURC 2024–25 Approved Order; 2026–27 Pending Direct Verification)',
+            description: 'MPPURC Bhopal order dated 05/09/2024 approved ₹1,10,000/year (85% tuition ₹93,500 + 15% dev/misc ₹16,500) for MCA under Engineering for 2024–25. Current 2026–27 MCA fee schedule and unverified higher total estimates (including ₹2.77 Lakhs) are not published on official university pages and remain pending direct verification. Hostel charges also pending current-session confirmation.',
+            academicYear: '2024–25',
+            sourceStatus: 'pending-direct-source'
+          }
+        ],
         specializations: ['General', 'Artificial Intelligence', 'Data Science']
       },
       {
@@ -2984,7 +3073,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     affiliations: ['RGPV'],
     regulatoryApprovals: ['AICTE', 'PCI', 'BCI'],
     accreditations: ['NAAC Grade A+ (CGPA 3.39)', 'NBA (applicable programs)'],
-    selectionCriteria: 'B.Tech: Passed 10+2 (Class XII) with Physics, Chemistry & Mathematics (PCM) and minimum 45% marks (General) / 40% (SC/ST/OBC of MP); admission via JEE Main rank through MP DTE Online Off-Campus Counseling (plus Diploma/B.Sc. lateral entry). MBA/Pharmacy via CMAT / GPAT & counseling norms.',
+    selectionCriteria: 'B.Tech: Passed 10+2 (Class XII) with Physics, Chemistry & Mathematics (PCM) and minimum 45% marks (General) / 40% (SC/ST/OBC of MP); admission via JEE Main rank through MP DTE Online Off-Campus Counseling (plus Diploma/B.Sc. lateral entry). MCA: 100% MP DTE Counseling (no management quota) with BCA/B.Sc.(CS/IT)/B.E./B.Tech.(CSE/IT) or graduation with Mathematics at 10+2 or UG. MBA/Pharmacy via CMAT / GPAT & counseling norms.',
     updates: [
       'Official contact channels on cdgi.edu.in list info@cdgi.edu.in, admission@cdgi.edu.in, +91 731 4243600, and +91 9981651000 / 9981621000.',
       'CDGI holds NAAC A+ accreditation (CGPA 3.39) and offers UG, PG, and diploma programs across engineering, pharmacy, management, commerce, computer applications, and law.'
@@ -3019,7 +3108,24 @@ export const INDORE_INSTITUTES: Institute[] = [
       {
         name: 'Master of Computer Applications [MCA]',
         duration: '2 Years',
-        fees: 'Varies'
+        fees: '₹40,000/year Tuition (₹20,000/sem; ₹80,000 Total 2-Yr Tuition; 2025–26 & 2026–27 AFRC; excl. unresolved RGPV/exam & bus/hostel charges)',
+        academicYear: '2026–27',
+        programmeLevel: 'PG',
+        sourceStatus: 'verified',
+        feeHistory: [
+          {
+            fee: '₹20,000/sem (₹40,000/year; ₹80,000 Total Tuition)',
+            description: 'AFRC MP regulated MCA tuition for CDGI (identical across 2025–26 & 2026–27). Excludes unresolved RGPV university/exam/caution charges and optional bus/hostel fees. Note: AICTE Mandatory Disclosure (30/01/2026) records 120 MCA seats while college MCA admission page states 180 seats (intake discrepancy unresolved).',
+            academicYear: '2026–27',
+            sourceStatus: 'verified'
+          },
+          {
+            fee: '₹20,000/sem (₹40,000/year; ₹80,000 Total Tuition)',
+            description: 'AFRC MP regulated MCA tuition for CDGI (2025–26).',
+            academicYear: '2025–26',
+            sourceStatus: 'verified'
+          }
+        ]
       },
       {
         name: 'Bachelor of Business Administration [BBA]',
@@ -4193,10 +4299,10 @@ export const INDORE_INSTITUTES: Institute[] = [
     address: 'Scheme No. 71, Gumasta Nagar, Indore - 452009, Madhya Pradesh, India',
     nearestAirport: 'Devi Ahilya Bai Holkar Airport (approx 7 km)',
     approval: 'UGC Autonomous Institute, AICTE Approved, NAAC Grade A Accredited, Affiliated to DAVV Indore & RGPV Bhopal',
-    selectionCriteria: 'Entrance-based and merit-based admission via CMAT / MP DTE centralized counseling (for MBA & MCA) and MP Higher Education / qualifying 10+2 merit (for BBA, BCA & B.Sc.).',
+    selectionCriteria: 'Entrance-based and merit-based admission via CMAT / MP DTE centralized counseling (for MBA), MP DTE centralized online off-campus counseling based on qualifying graduation merit / NIMCET norms as applicable (CMAT not applicable; for MCA), and MP Higher Education / qualifying 10+2 merit (for BBA, BCA & B.Sc.).',
     updates: [
       'Official contact channels on svimi.org list svimi@svimi.org, admission@svimi.org, director@svimi.org, toll-free 18002332601, phone +91-731-2780011 / 2789925, and admission inquiry numbers 9329912587 (UG), 9329912582 (MBA), and 9329912586 (MCA).',
-      'Mandatory disclosure & 2026 fee schedules list annual tuition around ₹60,000–₹86,000/year for MBA (Dual Specialization: ₹86,000/yr; Financial Admin: ₹72,500–₹81,000/yr; Marketing Mgmt: ₹60,000/yr), ₹55,000–₹55,500/year for MCA, ₹60,000–₹75,000/year for BBA, and ₹40,000–₹40,500/year for BCA, B.Sc., and M.Sc. (CS).'
+      'Mandatory disclosure & 2026–27 AFRC/SVIMS fee schedules list annual tuition around ₹60,000–₹86,000/year for MBA (Dual Specialization: ₹86,000/yr; Financial Admin: ₹72,500–₹81,000/yr; Marketing Mgmt: ₹60,000/yr), ₹55,000/year (₹27,500/sem; ₹1,10,000 total + ₹1,500 refundable caution) for 2-year MCA, ₹60,000–₹75,000/year for BBA, and ₹40,000–₹40,500/year for BCA, B.Sc., and M.Sc. (CS); 5-year Integrated MCA (60 seats) fee is pending verification.'
     ],
     coursesList: [
       {
@@ -4214,7 +4320,34 @@ export const INDORE_INSTITUTES: Institute[] = [
       {
         name: 'Master of Computer Applications [MCA]',
         duration: '2 Years',
-        fees: '₹55,000 - ₹55,500/year (₹1.10L–1.11L Total)'
+        fees: '₹55,000/year Tuition (₹27,500/sem; ₹1,10,000 2-Yr Total; 2025–26 & 2026–27 AFRC/SVIMS; + ₹1,500 refundable caution; excl. separate RGPV/hostel charges)',
+        academicYear: '2026–27',
+        programmeLevel: 'PG',
+        sourceStatus: 'verified',
+        feeHistory: [
+          {
+            fee: '₹27,500/sem (₹55,000/year; ₹1,10,000 Total) + ₹1,500 Caution Money',
+            description: 'AFRC MP statutory order and SVIMS official fee schedule (identical across 2025–26 & 2026–27) for 2-year MCA (120 seats, RGPV-affiliated). Admission via MP DTE counseling (grad merit/NIMCET; CMAT not applicable). Separate 5-year Integrated MCA (60 seats) fee & hostel exact rupee charges remain pending direct verification.',
+            academicYear: '2026–27',
+            sourceStatus: 'verified'
+          }
+        ]
+      },
+      {
+        name: 'Integrated MCA (5-Year Integrated)',
+        duration: '5 Years',
+        fees: 'Fee verification pending (AICTE-approved 60 seats)',
+        academicYear: '2025–26 Intake Verified; Fee Pending',
+        programmeLevel: 'UG',
+        sourceStatus: 'pending-direct-source',
+        feeHistory: [
+          {
+            fee: 'Pending Direct Verification',
+            description: 'AICTE EoA 2024–25 & 2025–26 in SVIMS Mandatory Disclosure confirms 60 seats for 5-year MCA (Integrated) affiliated to RGPV; official fee figure not listed on SVIMS fee-structure page.',
+            academicYear: '2025–26',
+            sourceStatus: 'pending-direct-source'
+          }
+        ]
       },
       {
         name: 'Bachelor of Business Administration [BBA]',
@@ -4393,10 +4526,10 @@ export const INDORE_INSTITUTES: Institute[] = [
     address: 'Takshashila Campus, Khandwa Road, Indore - 452001, Madhya Pradesh, India',
     nearestAirport: 'Devi Ahilya Bai Holkar Airport (approx 10 km)',
     approval: 'UGC Recognized University Teaching Department (DAVV), AICTE Approved Programs, NAAC A+ Accredited University',
-    selectionCriteria: 'Entrance-based admission via CUET-UG (for Integrated MBA, Integrated MCA, Integrated M.Tech, and B.Com. Hons.) and CUET-PG (for 2-year MBA programs) followed by DAVV centralized counseling.',
+    selectionCriteria: 'Entrance-based admission via CUET-UG (for Integrated MBA, 5-year Integrated MCA [Group C: English, Physics, Chemistry & Mathematics], Integrated M.Tech, and B.Com. Hons.) and CUET-PG (for 2-year MBA programs) followed by DAVV centralized counseling.',
     updates: [
       'Official contact channels on dauniv.ac.in/iips and iips.edu.in list director@iips.edu.in, 0731-2527532, Dr. Yamini Karmarkar as Director (yamini.karmarkar@iips.edu.in, +91 9826022674), and Mr. Y. S. Bawal as Administrative Officer (+91-9285000362).',
-      'Published DAVV CUET brochures list programme tuition fees around ₹68,200/year (₹1,36,400 total for 2-year MBA tracks), ₹44,550/semester (₹89,100/year) for 5-year Integrated MCA / Integrated M.Tech / Integrated MBA, and ₹28,050/semester (₹56,100/year) for B.Com. (Hons.), plus semester service/exam/caution/alumni charges.'
+      'Published DAVV CUET brochures list programme tuition fees around ₹68,200/year (₹1,36,400 total for 2-year MBA tracks), ₹86,500/year for 2026–27 5-year Integrated MCA (90 seats; no 2-year standalone MCA; Yr 1 all-in ₹98,450 Boys / ₹98,010 Girls incl. services, caution & alumni), ₹44,550/semester (₹89,100/year) for Integrated M.Tech / Integrated MBA, and ₹28,050/semester (₹56,100/year) for B.Com. (Hons.), plus semester service/exam/caution/alumni charges.'
     ],
     coursesList: [
       {
@@ -4405,9 +4538,20 @@ export const INDORE_INSTITUTES: Institute[] = [
         fees: '₹89,100/year (₹44,550/semester; varies)'
       },
       {
-        name: 'Integrated MCA',
+        name: 'Integrated MCA (5-Year BCA + MCA Integrated Only)',
         duration: '5 Years',
-        fees: '₹89,100/year (₹44,550/semester; varies)'
+        fees: '₹86,500/year Programme Fee (2026–27 CUET-UG; Yr 1 All-In ₹98,450 Boys / ₹98,010 Girls; not a 2-yr standalone MCA)',
+        academicYear: '2026–27',
+        programmeLevel: 'UG',
+        sourceStatus: 'verified',
+        feeHistory: [
+          {
+            fee: '₹86,500/year Programme Fee (Yr 1 All-In: ₹98,450 Boys / ₹98,010 Girls; Yr 2–5: ₹93,950 B / ₹93,510 G)',
+            description: 'DAVV CUET-UG 2026–27 brochure for M.C.A. (B.C.A.+ M.C.A.) Integrated Dual Degree (90 seats, CUET-UG Group C: English, Physics, Chemistry & Mathematics; 10+2 PCM min 50%; with exit option; no 2-year standalone MCA offered at IIPS). Programme fee covers academic, dev & exam fees; adds Student Services (₹7,450 B / ₹7,010 G per yr), one-time ₹4,000 refundable caution & ₹500 alumni fee. Continuing IC-2025 cohort Sem III Jul–Dec 2026 notice: ₹51,250 B / ₹51,030 G per sem. DAVV hostel extra (₹24,750/yr room rent + ₹3,000 caution). Subject to university revision.',
+            academicYear: '2026–27',
+            sourceStatus: 'verified'
+          }
+        ]
       },
       {
         name: 'Integrated M.Tech',
@@ -6162,10 +6306,10 @@ export const INDORE_INSTITUTES: Institute[] = [
     address: 'Scheme No. 54, Near Bombay Hospital, A.B. Road, Indore - 452010, Madhya Pradesh, India',
     nearestAirport: 'Devi Ahilya Bai Holkar Airport (approx 14 km)',
     approval: 'AICTE Approved; Affiliated to Devi Ahilya Vishwavidyalaya (DAVV) and RGPV Bhopal (as applicable)',
-    selectionCriteria: 'Merit-based and entrance/counseling admission (such as CMAT / MP DTE counseling for MBA and qualifying exam merit for UG/PG programs) as per university and state norms.',
+    selectionCriteria: 'Merit-based and entrance/counseling admission (CMAT / MP DTE counseling for MBA, MP DTE online off-campus counseling based on qualifying graduation merit / NIMCET norms for MCA, and qualifying exam merit for UG programs) as per university and state norms.',
     updates: [
       'Official contact details on srgpgpi.in/contact-us list Scheme No. 54, Near Bombay Hospital, A.B. Road, Indore - 452010, phone 0731-2556030, mobile 9630451460, and email srgpgpi@gmail.com; admissions are open for the 2026–27 session.',
-      'Published fee figures vary across portals and courses (such as ~₹55,000/year or ~₹70,000 total for MBA tracks, ~₹1.07 Lakhs total for MCA, ~₹1.17 Lakhs total or ₹48,000/year for BBA, ~₹84,420 total or ₹42,000/year for BCA, and ~₹45,000 total for B.Com.); confirm exact current session fees directly with the institute.'
+      'Published fee figures include AFRC MP 2025–26 & 2026–27 statutory MCA tuition of ₹40,000/year (₹20,000/semester; ₹80,000 2-year total excl. RGPV/exam charges), alongside portal figures around ~₹55,000/year or ~₹70,000 total for MBA tracks, ~₹1.17 Lakhs total or ₹48,000/year for BBA, ~₹84,420 total or ₹42,000/year for BCA, and ~₹45,000 total for B.Com.; confirm exact current session charges directly with the institute.'
     ],
     coursesList: [
       {
@@ -6177,7 +6321,24 @@ export const INDORE_INSTITUTES: Institute[] = [
       {
         name: 'Master of Computer Applications [MCA]',
         duration: '2 Years',
-        fees: '₹1,07,000 Total Portal Benchmark (varies)'
+        fees: '₹40,000/year Tuition (₹20,000/sem; ₹80,000 Total 2-Yr Tuition; 2025–26 & 2026–27 AFRC; excl. unresolved RGPV/exam & caution charges)',
+        academicYear: '2026–27',
+        programmeLevel: 'PG',
+        sourceStatus: 'verified',
+        feeHistory: [
+          {
+            fee: '₹20,000/sem (₹40,000/year; ₹80,000 Total Tuition)',
+            description: 'AFRC MP regulated MCA tuition for SRGPGPI (identical across 2025–26 & 2026–27; 60 seats, RGPV-affiliated). Admission via MP DTE online off-campus counseling. Non-tuition RGPV university, exam, and caution charges remain pending direct verification (replaces unverified ₹1,07,000 third-party benchmark).',
+            academicYear: '2026–27',
+            sourceStatus: 'verified'
+          },
+          {
+            fee: '₹20,000/sem (₹40,000/year; ₹80,000 Total Tuition)',
+            description: 'AFRC MP regulated MCA tuition for SRGPGPI (2025–26).',
+            academicYear: '2025–26',
+            sourceStatus: 'verified'
+          }
+        ]
       },
       {
         name: 'Bachelor of Business Administration [BBA]',

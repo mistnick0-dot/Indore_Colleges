@@ -1,5 +1,6 @@
 
 import React, { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { Institute } from '../types';
 import {
   ArrowLeft, 
@@ -439,6 +440,19 @@ export default function CollegeDetailPage({
                     </motion.div>
                   ))}
                 </div>
+
+                {institute.coursesList.some(course => /\bmca\b/i.test(course.name)) && (
+                  <p className="border-t border-slate-100 pt-4 text-center text-xs sm:text-sm text-slate-600">
+                    Comparing Master of Computer Applications programmes across campuses?{' '}
+                    <Link
+                      to="/explore/mca"
+                      className="font-semibold text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                    >
+                      Compare Best MCA Colleges in Indore
+                    </Link>
+                    .
+                  </p>
+                )}
               </section>
             )}
 
