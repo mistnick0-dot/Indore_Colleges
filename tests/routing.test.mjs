@@ -6,10 +6,16 @@ import {after, before, test} from 'node:test';
 import {fileURLToPath, pathToFileURL} from 'node:url';
 import path from 'node:path';
 import {
+  getBbaCardFeeLabel,
+  getBbaCategoryJsonLd,
   getMbaCardFeeLabel,
+  getMbaCategoryJsonLd,
   getMcaCardFeeLabel,
   getMcaCategoryJsonLd,
   getPageSeo,
+  normalizeRoutePathname,
+  BBA_JSON_LD_ID,
+  MBA_JSON_LD_ID,
   MCA_JSON_LD_ID,
   updateRobotsMeta,
 } from '../frontend/src/App.tsx';
@@ -906,11 +912,198 @@ test('MCA fee helper and prerendered /explore/mca cards display isolated verifie
   assert.ok(engHtml.includes('₹62k/year') && engHtml.includes('₹76k/year') && engHtml.includes('₹234k/year'));
 
   const bbaHtml = stripComments(await readPrerenderedHtml('/explore/bba'));
-  assert.ok(bbaHtml.includes('₹1200k/year') && bbaHtml.includes('₹75k/year') && bbaHtml.includes('₹81k/year'));
+  assert.ok(bbaHtml.includes('BBA fee verification pending'));
+  assert.ok(bbaHtml.includes('BBA fee: ₹2.60 Lakhs - ₹2.75 Lakhs (Per Year)'));
+  assert.ok(!bbaHtml.includes('₹1200k/year') && !bbaHtml.includes('₹75k/year') && !bbaHtml.includes('₹81k/year'));
+  assert.equal(getBbaCardFeeLabel({
+    ...partnerFixture('mock-no-bba'),
+    feePerAnnum: 777000,
+  }), 'BBA fee verification pending');
+  assert.equal(getBbaCardFeeLabel({
+    ...partnerFixture('mock-pending-bba'),
+    coursesList: [{
+      name: 'Bachelor of Business Administration [BBA]',
+      fees: '₹1,00,000/year',
+      sourceStatus: 'pending-direct-source',
+    }],
+  }), 'BBA fee: ₹1,00,000/year (Pending Verification)');
 
   const mbaHtml = stripComments(await readPrerenderedHtml('/explore/mba'));
-  const iim = INDORE_INSTITUTES.find(item => item.id === 'iim-indore');
-  assert.ok(iim && mbaHtml.includes(getMbaCardFeeLabel(iim)));
+  const symbiosis = INDORE_INSTITUTES.find(item => item.id === 'symbiosis-university');
+  assert.ok(symbiosis && mbaHtml.includes(getMbaCardFeeLabel(symbiosis)));
+  assert.ok(!mbaHtml.includes('Indian Institute of Management (IIM) Indore'));
+});
+
+test('BBA category SEO, structured data, content, links, and fixed listing order', async () => {
+  const bbaHtml = await readPrerenderedHtml('/explore/bba');
+  const seo = getHtmlSeo(bbaHtml, '/explore/bba');
+  assert.equal(seo.title, 'Best BBA Colleges in Indore 2026 | Fees & Admission');
+  assert.equal(
+    seo.description,
+    'Explore the best BBA colleges in Indore. Compare courses, available fees, eligibility, admission processes, specializations and placement information.',
+  );
+  assert.equal(seo.canonical, 'https://indorecolleges.in/explore/bba');
+  assert.equal(seo.robots, 'index, follow');
+  assert.equal(seo.ogTitle, seo.title);
+  assert.equal(seo.ogDescription, seo.description);
+  assert.equal(seo.ogUrl, seo.canonical);
+  assert.equal(seo.twitterTitle, seo.title);
+  assert.equal(seo.twitterDescription, seo.description);
+  assert.equal(seo.twitterUrl, seo.canonical);
+  assert.ok(getSitemapPaths().includes('/explore/bba'));
+
+  const h1Matches = [...bbaHtml.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+  assert.equal(h1Matches.length, 1, 'BBA page must have exactly one H1');
+  assert.equal(h1Matches[0][1].replace(/<[^>]+>/g, '').trim(), 'Best BBA Colleges in Indore');
+
+  const expectedBbaIds = [
+    'symbiosis-university',
+    'nmims-indore',
+    'pimr',
+    'malwa-group-of-institutes',
+    'acropolis',
+    'sage-university',
+    'ims-davv',
+    'jaipuria-indore',
+    'ips-ibmr',
+    'gacc-indore',
+  ];
+  const visibleProfileHrefs = [...bbaHtml.matchAll(/<a\b([^>]*)href="([^"]*)"([^>]*)>([\s\S]*?)<\/a>/gi)]
+    .filter(([, beforeHref, , afterHref]) => `${beforeHref}${afterHref}`.includes('text-left font-extrabold'))
+    .map(([, , href]) => href);
+  assert.deepEqual(visibleProfileHrefs, expectedBbaIds.map(id => `/college/${id}`));
+  for (const id of expectedBbaIds) {
+    const institute = INDORE_INSTITUTES.find(item => item.id === id);
+    const instituteWideFee = `₹${(institute.feePerAnnum / 1000).toFixed(0)}k/year`;
+    assert.ok(!bbaHtml.includes(instituteWideFee), `BBA list must not show institute-wide fee for ${id}`);
+  }
+
+  const breadcrumbMatch = bbaHtml.match(/<nav\b[^>]*aria-label="Breadcrumb"[^>]*>([\s\S]*?)<\/nav>/i);
+  assert.ok(breadcrumbMatch, 'BBA page must render visible Breadcrumb nav');
+  assert.ok(breadcrumbMatch[1].includes('href="/"'));
+  assert.ok(breadcrumbMatch[1].includes('href="/explore"'));
+  assert.match(breadcrumbMatch[1], /BBA/);
+
+  const schemaScripts = [...bbaHtml.matchAll(/<script\b([^>]*)type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+  for (const [, , json] of schemaScripts) {
+    assert.doesNotThrow(() => JSON.parse(json), 'Every BBA page JSON-LD script must contain valid JSON');
+  }
+  const categoryScripts = schemaScripts.filter(([, attrs]) => attrs.includes(`id="${BBA_JSON_LD_ID}"`));
+  assert.equal(categoryScripts.length, 1, 'BBA page must contain exactly one BBA category JSON-LD script');
+  assert.equal(schemaScripts.length, 2, 'BBA page must contain only sitewide JSON-LD and BBA category JSON-LD');
+  const bbaJsonLd = JSON.parse(categoryScripts[0][2]);
+  const bbaGraph = bbaJsonLd['@graph'];
+  assert.equal(bbaGraph.filter(entity => entity['@type'] === 'FAQPage').length, 0);
+  const collectionPage = bbaGraph.find(entity => entity['@type'] === 'CollectionPage');
+  const breadcrumbList = bbaGraph.find(entity => entity['@type'] === 'BreadcrumbList');
+  const itemList = bbaGraph.find(entity => entity['@type'] === 'ItemList');
+  assert.ok(collectionPage && breadcrumbList && itemList);
+  assert.equal(collectionPage.url, 'https://indorecolleges.in/explore/bba');
+  assert.equal(breadcrumbList.itemListElement.length, 3);
+  assert.equal(itemList.numberOfItems, 10);
+  assert.deepEqual(
+    itemList.itemListElement.map(item => [item.position, item.name, item.url]),
+    expectedBbaIds.map((id, index) => [
+      index + 1,
+      INDORE_INSTITUTES.find(institute => institute.id === id).name,
+      `https://indorecolleges.in/college/${id}`,
+    ]),
+  );
+  assert.deepEqual(getBbaCategoryJsonLd(INDORE_INSTITUTES, seo.description), bbaJsonLd);
+  const gacc = INDORE_INSTITUTES.find(institute => institute.id === 'gacc-indore');
+  assert.ok(gacc);
+  assert.ok(gacc.coursesList.some(course => /\bBBA\b/i.test(course.name)), 'The new #10 college must list BBA');
+  assert.ok(gacc.coursesList.some(course => /\bMBA\b/i.test(course.name)), 'The new #10 college must list MBA');
+
+  assert.ok(
+    bbaHtml.indexOf('text-left font-extrabold') < bbaHtml.indexOf('Students comparing top BBA colleges in Indore'),
+    'BBA guidance must appear after the college listing, not below the main heading',
+  );
+  assert.match(bbaHtml, /BBA Colleges in Indore – Information Guide/i);
+  const bbaFaqMatches = [...bbaHtml.matchAll(/<details\b([^>]*)class="bba-faq-item group"[^>]*>/gi)];
+  assert.equal(bbaFaqMatches.length, 6, 'BBA guide must use six Engineering-style FAQ sections');
+  for (const match of bbaFaqMatches) {
+    assert.doesNotMatch(match[1], /\bopen\b/i, 'BBA FAQ sections must be collapsed by default');
+  }
+  assert.match(bbaHtml, /Students comparing top BBA colleges in Indore/i);
+  assert.match(bbaHtml, /BBA durations recorded in the listed profiles range from 3 years to 3–4 years/i);
+  assert.match(bbaHtml, /NPAT for NMIMS BBA and 10\+2 merit for IPS Academy IBMR/i);
+  assert.match(bbaHtml, /compare BBA fees in Indore/i);
+  assert.match(bbaHtml, /private, government and university-based options/i);
+  assert.match(bbaHtml, /institute-wide placement figures do not necessarily represent BBA results/i);
+  const bbaHrefs = getInternalAnchorHrefs(bbaHtml);
+  for (const target of [
+    '/',
+    '/explore',
+    '/explore/engineering',
+    '/explore/mba',
+    '/explore/mca',
+    '/explore/bca',
+    '/useful-information#trending-bba-mba-branches',
+    '/useful-information#top-entrance-exams-after-12th',
+    ...expectedBbaIds.map(id => `/college/${id}`),
+  ]) {
+    assert.ok(bbaHrefs.includes(target), `BBA page must link to ${target}`);
+  }
+  const backToStreamsLink = bbaHtml.match(/<a\b[^>]*id="btn-back-to-streams"[^>]*>/i);
+  assert.ok(backToStreamsLink, 'BBA back-to-streams control must be a crawlable <a> link');
+  assert.match(backToStreamsLink[0], /href="\/explore"/i);
+  assert.match(backToStreamsLink[0], /aria-label="Back to Streams"/i);
+  const engHtml = await readPrerenderedHtml('/explore/engineering');
+  assert.match(engHtml, /<button\b[^>]*id="btn-back-to-streams"/i, 'Engineering back-to-streams control must remain unchanged');
+
+  // Trailing-slash SEO normalization (getPageSeo, renderPage, and production HTTP server)
+  assert.equal(normalizeRoutePathname('/explore/bba/'), '/explore/bba');
+  assert.equal(normalizeRoutePathname('/'), '/');
+  assert.deepEqual(
+    getPageSeo('/explore/bba/', INDORE_INSTITUTES),
+    getPageSeo('/explore/bba', INDORE_INSTITUTES),
+  );
+  assert.deepEqual(
+    getPageSeo('/explore/mba/', INDORE_INSTITUTES),
+    getPageSeo('/explore/mba', INDORE_INSTITUTES),
+  );
+  assert.deepEqual(
+    getPageSeo('/explore/engineering/', INDORE_INSTITUTES),
+    getPageSeo('/explore/engineering', INDORE_INSTITUTES),
+  );
+  assert.deepEqual(
+    getPageSeo('/college/pimr/', INDORE_INSTITUTES),
+    getPageSeo('/college/pimr', INDORE_INSTITUTES),
+  );
+  assert.equal(getPageSeo('/register/', INDORE_INSTITUTES)?.robots, 'noindex, follow');
+  assert.equal(getPageSeo('/does-not-exist/', INDORE_INSTITUTES), null);
+  assert.equal(getPageSeo('/explore/unknown-category/', INDORE_INSTITUTES), null);
+
+  const bbaTrailingSsr = renderPage('/explore/bba/');
+  assert.deepEqual(bbaTrailingSsr.seo, getPageSeo('/explore/bba', INDORE_INSTITUTES));
+  assert.equal(bbaTrailingSsr.jsonLdId, BBA_JSON_LD_ID);
+  assert.deepEqual(JSON.parse(bbaTrailingSsr.jsonLd), bbaJsonLd);
+
+  const directBbaResponse = await fetch(`${baseUrl}/explore/bba`, {redirect: 'manual'});
+  assert.equal(directBbaResponse.status, 200, 'Clean /explore/bba must return 200 without trailing-slash redirect');
+  const trailingBbaResponse = await fetch(`${baseUrl}/explore/bba/?utm=audit`, {redirect: 'manual'});
+  assert.equal(trailingBbaResponse.status, 308, 'Trailing-slash /explore/bba/ must redirect 308 to clean canonical path');
+  assert.equal(trailingBbaResponse.headers.get('location'), '/explore/bba?utm=audit');
+  const unknownTrailingResponse = await fetch(`${baseUrl}/does-not-exist/`);
+  assert.equal(unknownTrailingResponse.status, 404, 'Unknown trailing-slash route must still resolve to 404');
+
+  const mbaHtml = await readPrerenderedHtml('/explore/mba');
+  const visibleMbaHrefs = [...mbaHtml.matchAll(/<a\b([^>]*)href="([^"]*)"([^>]*)>([\s\S]*?)<\/a>/gi)]
+    .filter(([, beforeHref, , afterHref]) => `${beforeHref}${afterHref}`.includes('text-left font-extrabold'))
+    .map(([, , href]) => href);
+  assert.deepEqual(visibleMbaHrefs, expectedBbaIds.map(id => `/college/${id}`));
+  assert.ok(!visibleMbaHrefs.includes('/college/iim-indore'));
+  const mbaSchemaScript = [...mbaHtml.matchAll(/<script\b([^>]*)type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)]
+    .find(([, attrs]) => attrs.includes(`id="${MBA_JSON_LD_ID}"`));
+  assert.ok(mbaSchemaScript, 'MBA page must contain its category JSON-LD');
+  const mbaJsonLd = JSON.parse(mbaSchemaScript[2]);
+  const mbaItemList = mbaJsonLd['@graph'].find(entity => entity['@type'] === 'ItemList');
+  assert.deepEqual(
+    mbaItemList.itemListElement.map(item => item.url),
+    expectedBbaIds.map(id => `https://indorecolleges.in/college/${id}`),
+  );
+  assert.deepEqual(getMbaCategoryJsonLd(INDORE_INSTITUTES, getPageSeo('/explore/mba', INDORE_INSTITUTES).description), mbaJsonLd);
 });
 
 test('MCA category SEO, structured data, breadcrumbs, guide content, internal links, and homepage tab integrity', async () => {

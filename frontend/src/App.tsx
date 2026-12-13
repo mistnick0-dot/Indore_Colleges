@@ -58,8 +58,8 @@ const CATEGORY_SEO: Record<string, CategorySeo> = {
     description: 'Compare top Engineering & B.Tech colleges in Indore by annual fees, JEE Main / MP DTE admission process, specializations, approvals & placements.'
   },
   bba: {
-    title: 'BBA Colleges in Indore | Courses, Fees & Admission',
-    description: 'Explore BBA colleges in Indore and compare courses, fees, admission details and college information to find suitable BBA options.'
+    title: 'Best BBA Colleges in Indore 2026 | Fees & Admission',
+    description: 'Explore the best BBA colleges in Indore. Compare courses, available fees, eligibility, admission processes, specializations and placement information.'
   },
   bca: {
     title: 'BCA Colleges in Indore | Courses, Fees & Admission',
@@ -120,8 +120,8 @@ const STREAM_DISPLAY_NAMES: Record<string, string> = {
 
 const TOP_10_IDS_BY_STREAM: Record<string, string[]> = {
   engineering: ['iist-indore', 'acropolis', 'medi-caps-university', 'skitm-indore', 'malwa-group-of-institutes', 'lncts-indore', 'symbiosis-university', 'chameli-devi', 'piemr-indore', 'sri-aurobindo-institute-of-technology'],
-  bba: ['iim-indore', 'symbiosis-university', 'nmims-indore', 'pimr', 'malwa-group-of-institutes', 'acropolis', 'sage-university', 'ims-davv', 'jaipuria-indore', 'ips-ibmr'],
-  mba: ['iim-indore', 'symbiosis-university', 'nmims-indore', 'pimr', 'malwa-group-of-institutes', 'acropolis', 'sage-university', 'ims-davv', 'jaipuria-indore', 'ips-ibmr'],
+  bba: ['symbiosis-university', 'nmims-indore', 'pimr', 'malwa-group-of-institutes', 'acropolis', 'sage-university', 'ims-davv', 'jaipuria-indore', 'ips-ibmr', 'gacc-indore'],
+  mba: ['symbiosis-university', 'nmims-indore', 'pimr', 'malwa-group-of-institutes', 'acropolis', 'sage-university', 'ims-davv', 'jaipuria-indore', 'ips-ibmr', 'gacc-indore'],
   bca: ['holkar-science', 'acropolis', 'medi-caps-university', 'softvision-college', 'sage-university', 'pioneer-institute', 'christian-eminent', 'gacc-indore', 'apj-kalam-univ', 'svvv-indore'],
   mca: ['sgsits', 'acropolis', 'medi-caps-university', 'iips-davv', 'davv', 'svim-indore', 'sage-university', 'chameli-devi', 'oriental-university', 'gujarati-professional'],
   paramedical: ['mgm-medical', 'saims', 'index-medical', 'shubhdeep-ayurved', 'sri-aurobindo-institute-of-technology', 'holkar-science', 'sage-university', 'oriental-university', 'malwa-group-of-institutes', 'apj-kalam-univ'],
@@ -168,6 +168,27 @@ export function getMbaCardFeeLabel(institute: Institute): string {
   return academicYear && !rawCourseFee.includes(academicYear)
     ? `${rawCourseFee} (${academicYear})`
     : rawCourseFee;
+}
+
+export function getBbaCardFeeLabel(institute: Institute): string {
+  const bbaCourse = (institute.coursesList || []).find(course =>
+    /\bbba\b/i.test(course.name) && !/\bbba\s*llb\b/i.test(course.name)
+  );
+  const rawFee = normalizeSeoText(bbaCourse?.fees);
+
+  if (!bbaCourse || !rawFee || /^(varies|fee verification pending|pending|contact|not\s|tbd|unknown)/i.test(rawFee)) {
+    return 'BBA fee verification pending';
+  }
+
+  const academicYear = normalizeSeoText(bbaCourse.academicYear);
+  const withYear = academicYear && !rawFee.includes(academicYear)
+    ? `${rawFee} (${academicYear})`
+    : rawFee;
+  const verificationNote = bbaCourse.sourceStatus === 'pending-direct-source'
+    ? ' (Pending Verification)'
+    : '';
+
+  return `BBA fee: ${withYear}${verificationNote}`;
 }
 
 const MCA_FEE_DISPLAY_BY_ID: Record<string, string> = {
@@ -235,6 +256,7 @@ const HOMEPAGE_SEO = {
 const SEO_ORIGIN = 'https://indorecolleges.in';
 export const COLLEGE_JSON_LD_ID = 'college-profile-seo-jsonld';
 export const ENGINEERING_JSON_LD_ID = 'engineering-category-seo-jsonld';
+export const BBA_JSON_LD_ID = 'bba-category-seo-jsonld';
 export const MBA_JSON_LD_ID = 'mba-category-seo-jsonld';
 export const MCA_JSON_LD_ID = 'mca-category-seo-jsonld';
 
@@ -374,7 +396,7 @@ export function getCollegeJsonLd(college: Institute, canonical: string, descript
 }
 
 function getCategoryJsonLd(
-  streamKey: 'engineering' | 'mba' | 'mca',
+  streamKey: 'engineering' | 'bba' | 'mba' | 'mca',
   pageName: string,
   breadcrumbName: string,
   institutes: Institute[],
@@ -437,6 +459,16 @@ export function getEngineeringCategoryJsonLd(institutes: Institute[], descriptio
   );
 }
 
+export function getBbaCategoryJsonLd(institutes: Institute[], description: string) {
+  return getCategoryJsonLd(
+    'bba',
+    'Best BBA Colleges in Indore',
+    'BBA',
+    institutes,
+    description,
+  );
+}
+
 export function getMbaCategoryJsonLd(institutes: Institute[], description: string) {
   return getCategoryJsonLd(
     'mba',
@@ -474,7 +506,7 @@ function removeJsonLdScript(id: string) {
   document.head.querySelectorAll(`script#${id}`).forEach(script => script.remove());
 }
 
-const ROUTE_JSON_LD_IDS = [COLLEGE_JSON_LD_ID, ENGINEERING_JSON_LD_ID, MBA_JSON_LD_ID, MCA_JSON_LD_ID];
+const ROUTE_JSON_LD_IDS = [COLLEGE_JSON_LD_ID, ENGINEERING_JSON_LD_ID, BBA_JSON_LD_ID, MBA_JSON_LD_ID, MCA_JSON_LD_ID];
 
 function clearOtherRouteJsonLdScripts(activeId?: string) {
   ROUTE_JSON_LD_IDS.forEach(id => {
@@ -484,26 +516,36 @@ function clearOtherRouteJsonLdScripts(activeId?: string) {
   });
 }
 
+export function normalizeRoutePathname(pathname: string): string {
+  if (!pathname) return '/';
+  const withoutTrailingSlashes = pathname.replace(/\/+$/, '');
+  return withoutTrailingSlashes || '/';
+}
+
 export function syncRouteJsonLd(pathname: string, institutes: Institute[], seo: PageSeo | null) {
   if (!seo) {
     clearOtherRouteJsonLdScripts();
     return;
   }
 
-  const college = pathname.startsWith('/college/')
-    ? institutes.find(institute => institute.id === pathname.slice('/college/'.length))
+  const normalizedPath = normalizeRoutePathname(pathname);
+  const college = normalizedPath.startsWith('/college/')
+    ? institutes.find(institute => institute.id === normalizedPath.slice('/college/'.length))
     : undefined;
 
   if (college) {
     clearOtherRouteJsonLdScripts(COLLEGE_JSON_LD_ID);
     upsertJsonLdScript(COLLEGE_JSON_LD_ID, getCollegeJsonLd(college, seo.canonical, seo.description, seo.image));
-  } else if (pathname === '/explore/engineering') {
+  } else if (normalizedPath === '/explore/engineering') {
     clearOtherRouteJsonLdScripts(ENGINEERING_JSON_LD_ID);
     upsertJsonLdScript(ENGINEERING_JSON_LD_ID, getEngineeringCategoryJsonLd(institutes, seo.description));
-  } else if (pathname === '/explore/mba') {
+  } else if (normalizedPath === '/explore/bba') {
+    clearOtherRouteJsonLdScripts(BBA_JSON_LD_ID);
+    upsertJsonLdScript(BBA_JSON_LD_ID, getBbaCategoryJsonLd(institutes, seo.description));
+  } else if (normalizedPath === '/explore/mba') {
     clearOtherRouteJsonLdScripts(MBA_JSON_LD_ID);
     upsertJsonLdScript(MBA_JSON_LD_ID, getMbaCategoryJsonLd(institutes, seo.description));
-  } else if (pathname === '/explore/mca') {
+  } else if (normalizedPath === '/explore/mca') {
     clearOtherRouteJsonLdScripts(MCA_JSON_LD_ID);
     upsertJsonLdScript(MCA_JSON_LD_ID, getMcaCategoryJsonLd(institutes, seo.description));
   } else {
@@ -512,17 +554,18 @@ export function syncRouteJsonLd(pathname: string, institutes: Institute[], seo: 
 }
 
 export function getPageSeo(pathname: string, institutes: Institute[]): PageSeo | null {
-  const streamParam = pathname.startsWith('/explore/')
-    ? pathname.slice('/explore/'.length)
+  const normalizedPath = normalizeRoutePathname(pathname);
+  const streamParam = normalizedPath.startsWith('/explore/')
+    ? normalizedPath.slice('/explore/'.length)
     : '';
   const categorySeo = streamParam ? CATEGORY_SEO[streamParam] : undefined;
-  const collegeId = pathname.startsWith('/college/')
-    ? pathname.slice('/college/'.length)
+  const collegeId = normalizedPath.startsWith('/college/')
+    ? normalizedPath.slice('/college/'.length)
     : '';
   const college = collegeId ? institutes.find(institute => institute.id === collegeId) : undefined;
-  const isCollegePath = pathname.startsWith('/college/');
-  const localitySlug = pathname.startsWith('/locality/')
-    ? pathname.slice('/locality/'.length)
+  const isCollegePath = normalizedPath.startsWith('/college/');
+  const localitySlug = normalizedPath.startsWith('/locality/')
+    ? normalizedPath.slice('/locality/'.length)
     : '';
   const localityGroup = localitySlug
     ? INDORE_LOCALITY_GROUPS.find(group =>
@@ -544,7 +587,7 @@ export function getPageSeo(pathname: string, institutes: Institute[]): PageSeo |
     '/college-portal',
     '/admin-panel',
   ]);
-  const editorialParts = pathname.match(/^\/(reviews|blogs)\/([^/]+)(?:\/([^/]+))?$/);
+  const editorialParts = normalizedPath.match(/^\/(reviews|blogs)\/([^/]+)(?:\/([^/]+))?$/);
   const editorialCategory = editorialParts
     ? CATEGORIES_LIST.find(category =>
       category.id.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') === editorialParts[2]
@@ -578,9 +621,9 @@ export function getPageSeo(pathname: string, institutes: Institute[]): PageSeo |
 
   if (
     (isCollegePath && !college)
-    || (pathname.startsWith('/explore/') && !categorySeo)
-    || (pathname.startsWith('/locality/') && !localityGroup)
-    || (!college && !categorySeo && !publicRoutePaths.has(pathname) && !isEditorialDetail && !isKnownLocality)
+    || (normalizedPath.startsWith('/explore/') && !categorySeo)
+    || (normalizedPath.startsWith('/locality/') && !localityGroup)
+    || (!college && !categorySeo && !publicRoutePaths.has(normalizedPath) && !isEditorialDetail && !isKnownLocality)
   ) {
     return null;
   }
@@ -593,29 +636,29 @@ export function getPageSeo(pathname: string, institutes: Institute[]): PageSeo |
       ? editorialTitle
       : (() => {
     let title = HOMEPAGE_SEO.title;
-    if (pathname === '/explore') {
+    if (normalizedPath === '/explore') {
       title = "Explore Top Colleges & Universities in Indore | Indore Colleges";
-    } else if (pathname.startsWith('/explore/')) {
+    } else if (normalizedPath.startsWith('/explore/')) {
       title = `Top ${streamParam.toUpperCase()} Colleges in Indore 2026 - Admissions & Fees | Indore Colleges`;
-    } else if (pathname === '/register') {
+    } else if (normalizedPath === '/register') {
       title = "Direct College & School Application | Indore Colleges";
-    } else if (pathname === '/dashboard') {
+    } else if (normalizedPath === '/dashboard') {
       title = "Counselling Dashboard & Lead Status | Indore Colleges";
-    } else if (pathname === '/reviews') {
+    } else if (normalizedPath === '/reviews') {
       title = 'College Reviews in Indore | Student & College Perspectives | Indore Colleges';
-    } else if (pathname === '/blogs') {
+    } else if (normalizedPath === '/blogs') {
       title = "Admission Guides & Education Blogs | Indore Colleges";
-    } else if (pathname === '/about') {
+    } else if (normalizedPath === '/about') {
       title = "About Indore Colleges - MP's #1 Education Portal";
-    } else if (pathname === '/careers') {
+    } else if (normalizedPath === '/careers') {
       title = "Join Our Team - Careers | Indore Colleges";
-    } else if (pathname === '/contact') {
+    } else if (normalizedPath === '/contact') {
       title = "Contact Us & Support | Indore Colleges";
-    } else if (pathname === '/useful-information') {
+    } else if (normalizedPath === '/useful-information') {
       title = "Useful Information: Engineering, MBA, BBA, Paramedical & Certifications | Indore Colleges";
-    } else if (pathname === '/college-portal') {
+    } else if (normalizedPath === '/college-portal') {
       title = "College Partner Registration Portal | Indore Colleges";
-    } else if (pathname === '/admin-panel') {
+    } else if (normalizedPath === '/admin-panel') {
       title = "Admin Control Portal | Indore Colleges";
     }
     return title;
@@ -638,11 +681,11 @@ export function getPageSeo(pathname: string, institutes: Institute[]): PageSeo |
     : isCategoryPage
     ? `${SEO_ORIGIN}/explore/${streamParam}`
     : (localityGroup || isEditorialPage)
-    ? `${SEO_ORIGIN}${pathname}`
-    : publicPagePaths.has(pathname)
-    ? `${SEO_ORIGIN}${pathname}`
+    ? `${SEO_ORIGIN}${normalizedPath}`
+    : publicPagePaths.has(normalizedPath)
+    ? `${SEO_ORIGIN}${normalizedPath}`
     : HOMEPAGE_SEO.canonical;
-  const socialUrl = college || isCategoryPage || localityGroup || isEditorialPage || publicPagePaths.has(pathname)
+  const socialUrl = college || isCategoryPage || localityGroup || isEditorialPage || publicPagePaths.has(normalizedPath)
     ? canonical
     : HOMEPAGE_SEO.socialUrl;
   const description = college
@@ -651,10 +694,10 @@ export function getPageSeo(pathname: string, institutes: Institute[]): PageSeo |
       ? localityDescription
       : isEditorialPage
       ? editorialDescription
-      : routeDescriptions[pathname] || HOMEPAGE_SEO.description);
+      : routeDescriptions[normalizedPath] || HOMEPAGE_SEO.description);
   const ogDescription = college
     ? description
-    : categorySeo?.description || (localityGroup || isEditorialPage || routeDescriptions[pathname]
+    : categorySeo?.description || (localityGroup || isEditorialPage || routeDescriptions[normalizedPath]
       ? description
       : HOMEPAGE_SEO.ogDescription);
   const image = college ? getAbsoluteSeoImage(college.image) : HOMEPAGE_SEO.image;
@@ -666,7 +709,7 @@ export function getPageSeo(pathname: string, institutes: Institute[]): PageSeo |
     socialUrl,
     ogDescription,
     image,
-    robots: noindexPaths.has(pathname) ? 'noindex, follow' : 'index, follow',
+    robots: noindexPaths.has(normalizedPath) ? 'noindex, follow' : 'index, follow',
   };
 }
 
@@ -989,7 +1032,7 @@ function ExploreRoute({
               <StreamSelector onSelectStream={stream => setSelectedStream(stream)} />
             ) : (
               <div className="space-y-6">
-                {(selectedStream === 'engineering' || selectedStream === 'mba' || selectedStream === 'mca') && (
+                {(selectedStream === 'engineering' || selectedStream === 'bba' || selectedStream === 'mba' || selectedStream === 'mca') && (
                   <nav aria-label="Breadcrumb" className="text-xs sm:text-sm font-medium text-gray-500">
                     <ol className="flex flex-wrap items-center gap-1.5">
                       <li>
@@ -1017,7 +1060,7 @@ function ExploreRoute({
 
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-2xl border border-gray-200/60 shadow-xs">
                   <div className="flex items-center space-x-4">
-                    {(selectedStream === 'mba' || selectedStream === 'mca') ? (
+                    {(selectedStream === 'bba' || selectedStream === 'mba' || selectedStream === 'mca') ? (
                       <Link
                         id="btn-back-to-streams"
                         to="/explore"
@@ -1045,6 +1088,8 @@ function ExploreRoute({
                       <h1 className="text-xl sm:text-2xl font-black text-gray-900 mt-1 flex items-center gap-2">
                         {selectedStream === 'engineering'
                           ? 'Best Engineering & B.Tech Colleges in Indore'
+                          : selectedStream === 'bba'
+                            ? 'Best BBA Colleges in Indore'
                           : selectedStream === 'mba'
                             ? 'Best MBA Colleges in Indore'
                             : selectedStream === 'mca'
@@ -1053,7 +1098,7 @@ function ExploreRoute({
                       </h1>
                     </div>
                   </div>
-                  {(selectedStream === 'engineering' || selectedStream === 'mba' || selectedStream === 'mca') ? (
+                  {(selectedStream === 'engineering' || selectedStream === 'bba' || selectedStream === 'mba' || selectedStream === 'mca') ? (
                     <Link
                       id="link-all-streams"
                       to="/explore"
@@ -1121,6 +1166,11 @@ function ExploreRoute({
                                         <span>•</span>
                                         <span>{getMbaCardFeeLabel(inst)}</span>
                                       </>
+                                    ) : selectedStream === 'bba' ? (
+                                      <>
+                                        <span>•</span>
+                                        <span>{getBbaCardFeeLabel(inst)}</span>
+                                      </>
                                     ) : selectedStream === 'mca' ? (
                                       <>
                                         <span>•</span>
@@ -1157,6 +1207,137 @@ function ExploreRoute({
                     );
                   })()}
                 </div>
+
+                {selectedStream === 'bba' && (
+                  <section
+                    id="bba-information-guide"
+                    aria-labelledby="bba-guide-heading"
+                    className="max-w-4xl mx-auto w-full rounded-2xl border border-gray-200/70 bg-white p-5 sm:p-6 shadow-xs space-y-4"
+                  >
+                    <h2 id="bba-guide-heading" className="text-base sm:text-lg font-extrabold text-gray-900">
+                      BBA Colleges in Indore – Information Guide
+                    </h2>
+                    <div className="divide-y divide-gray-200 overflow-hidden rounded-xl border border-gray-200/80 bg-white">
+                      <details className="bba-faq-item group">
+                        <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 sm:px-5 sm:py-4 text-left transition-colors hover:bg-orange-50/40 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-orange-500 [&::-webkit-details-marker]:hidden">
+                          <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-open:text-orange-600 transition-colors">
+                            How should students compare BBA colleges in Indore?
+                          </h3>
+                          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-orange-600 transition-colors group-hover:border-orange-500 group-hover:bg-orange-500 group-hover:text-white">
+                            <Plus className="h-4 w-4 group-open:hidden" aria-hidden="true" />
+                            <Minus className="hidden h-4 w-4 group-open:block" aria-hidden="true" />
+                          </span>
+                        </summary>
+                        <div className="bba-faq-answer border-t border-gray-100 px-4 pb-4 pt-3 sm:px-5 text-xs sm:text-sm leading-relaxed text-gray-600">
+                          <p>
+                            Students comparing top BBA colleges in Indore can use this featured list to review the available course details, fees, admission information and specializations. Compare the specific programme, curriculum, duration, awarding university, affiliation, location and internship opportunities. Some profiles describe integrated management pathways rather than a standalone BBA, so verify the programme before shortlisting.
+                          </p>
+                        </div>
+                      </details>
+
+                      <details className="bba-faq-item group">
+                        <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 sm:px-5 sm:py-4 text-left transition-colors hover:bg-orange-50/40 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-orange-500 [&::-webkit-details-marker]:hidden">
+                          <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-open:text-orange-600 transition-colors">
+                            What is the BBA course duration and which specializations are listed?
+                          </h3>
+                          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-orange-600 transition-colors group-hover:border-orange-500 group-hover:bg-orange-500 group-hover:text-white">
+                            <Plus className="h-4 w-4 group-open:hidden" aria-hidden="true" />
+                            <Minus className="hidden h-4 w-4 group-open:block" aria-hidden="true" />
+                          </span>
+                        </summary>
+                        <div className="bba-faq-answer border-t border-gray-100 px-4 pb-4 pt-3 sm:px-5 text-xs sm:text-sm leading-relaxed text-gray-600">
+                          <p>
+                            BBA durations recorded in the listed profiles range from 3 years to 3–4 years, depending on the programme. Listed specializations include finance, marketing, business analytics, foreign trade and logistics; availability differs by institution and should be confirmed for the current course.
+                          </p>
+                        </div>
+                      </details>
+
+                      <details className="bba-faq-item group">
+                        <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 sm:px-5 sm:py-4 text-left transition-colors hover:bg-orange-50/40 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-orange-500 [&::-webkit-details-marker]:hidden">
+                          <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-open:text-orange-600 transition-colors">
+                            What are the BBA eligibility and admission routes in Indore?
+                          </h3>
+                          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-orange-600 transition-colors group-hover:border-orange-500 group-hover:bg-orange-500 group-hover:text-white">
+                            <Plus className="h-4 w-4 group-open:hidden" aria-hidden="true" />
+                            <Minus className="hidden h-4 w-4 group-open:block" aria-hidden="true" />
+                          </span>
+                        </summary>
+                        <div className="bba-faq-answer border-t border-gray-100 px-4 pb-4 pt-3 sm:px-5 text-xs sm:text-sm leading-relaxed text-gray-600">
+                          <p>
+                            Admission requirements vary by college and course. The directory lists NPAT for NMIMS BBA and 10+2 merit for IPS Academy IBMR undergraduate programmes. Confirm current eligibility, selection stages and dates with the institution before applying. For broader entrance-test context, read the{' '}
+                            <Link to="/useful-information#top-entrance-exams-after-12th" className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700">
+                              entrance exam guide for students after Class 12
+                            </Link>
+                            .
+                          </p>
+                        </div>
+                      </details>
+
+                      <details className="bba-faq-item group">
+                        <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 sm:px-5 sm:py-4 text-left transition-colors hover:bg-orange-50/40 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-orange-500 [&::-webkit-details-marker]:hidden">
+                          <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-open:text-orange-600 transition-colors">
+                            How can students compare BBA fees in Indore?
+                          </h3>
+                          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-orange-600 transition-colors group-hover:border-orange-500 group-hover:bg-orange-500 group-hover:text-white">
+                            <Plus className="h-4 w-4 group-open:hidden" aria-hidden="true" />
+                            <Minus className="hidden h-4 w-4 group-open:block" aria-hidden="true" />
+                          </span>
+                        </summary>
+                        <div className="bba-faq-answer border-t border-gray-100 px-4 pb-4 pt-3 sm:px-5 text-xs sm:text-sm leading-relaxed text-gray-600">
+                          <p>
+                            Use a BBA-specific course fee where a profile provides one, and distinguish annual or first-year tuition from the total course cost and additional charges. Where a BBA fee is not listed or needs verification, this list marks it pending instead of substituting a general institute fee. Confirm the current fee schedule directly with the college.
+                          </p>
+                        </div>
+                      </details>
+
+                      <details className="bba-faq-item group">
+                        <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 sm:px-5 sm:py-4 text-left transition-colors hover:bg-orange-50/40 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-orange-500 [&::-webkit-details-marker]:hidden">
+                          <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-open:text-orange-600 transition-colors">
+                            What careers and placement information should BBA students consider?
+                          </h3>
+                          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-orange-600 transition-colors group-hover:border-orange-500 group-hover:bg-orange-500 group-hover:text-white">
+                            <Plus className="h-4 w-4 group-open:hidden" aria-hidden="true" />
+                            <Minus className="hidden h-4 w-4 group-open:block" aria-hidden="true" />
+                          </span>
+                        </summary>
+                        <div className="bba-faq-answer border-t border-gray-100 px-4 pb-4 pt-3 sm:px-5 text-xs sm:text-sm leading-relaxed text-gray-600">
+                          <p>
+                            Business, marketing, finance, operations and people-focused roles are possible career directions after BBA, depending on a student’s skills and experience. Compare internships and ask colleges for BBA-specific placement outcomes and the reporting year; institute-wide placement figures do not necessarily represent BBA results.
+                          </p>
+                        </div>
+                      </details>
+
+                      <details className="bba-faq-item group">
+                        <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 sm:px-5 sm:py-4 text-left transition-colors hover:bg-orange-50/40 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-orange-500 [&::-webkit-details-marker]:hidden">
+                          <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-open:text-orange-600 transition-colors">
+                            How should students compare private, government and university-based options?
+                          </h3>
+                          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-orange-600 transition-colors group-hover:border-orange-500 group-hover:bg-orange-500 group-hover:text-white">
+                            <Plus className="h-4 w-4 group-open:hidden" aria-hidden="true" />
+                            <Minus className="hidden h-4 w-4 group-open:block" aria-hidden="true" />
+                          </span>
+                        </summary>
+                        <div className="bba-faq-answer border-t border-gray-100 px-4 pb-4 pt-3 sm:px-5 space-y-2.5 text-xs sm:text-sm leading-relaxed text-gray-600">
+                          <p>
+                            Check each profile’s stated institution type, awarding university, affiliation and BBA course details. A college’s broader status does not by itself confirm that it offers a standalone BBA; compare course-level fees and admission rules rather than assuming them from the institution type.
+                          </p>
+                          <p>
+                            Explore the{' '}
+                            <Link to="/useful-information#trending-bba-mba-branches" className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700">
+                              BBA and management specialization guide
+                            </Link>
+                            , then browse{' '}
+                            <Link to="/" className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700">Indore Colleges home</Link>,{' '}
+                            <Link to="/explore/engineering" className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700">Engineering colleges</Link>,{' '}
+                            <Link to="/explore/mba" className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700">MBA colleges</Link>,{' '}
+                            <Link to="/explore/mca" className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700">MCA colleges</Link> or{' '}
+                            <Link to="/explore/bca" className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700">BCA colleges</Link>.
+                          </p>
+                        </div>
+                      </details>
+                    </div>
+                  </section>
+                )}
 
                 {selectedStream === 'engineering' && (
                   <section
@@ -1717,15 +1898,16 @@ export default function App({ initialInstitutes = [] }: { initialInstitutes?: In
 
   // Derive activeTab from current route path
   const getActiveTabFromPath = (path: string): 'home' | 'explore' | 'register' | 'dashboard' | 'blogs' | 'about' | 'careers' | 'contact' | 'college-portal' | 'admin-panel' => {
-    if (path.startsWith('/explore') || path.startsWith('/college/')) return 'explore';
-    if (path === '/register') return 'register';
-    if (path === '/dashboard') return 'dashboard';
-    if (path.startsWith('/blogs') || path.startsWith('/reviews')) return 'blogs';
-    if (path === '/about') return 'about';
-    if (path === '/careers') return 'careers';
-    if (path === '/contact') return 'contact';
-    if (path === '/college-portal') return 'college-portal';
-    if (path === '/admin-panel') return 'admin-panel';
+    const normalizedPath = normalizeRoutePathname(path);
+    if (normalizedPath.startsWith('/explore') || normalizedPath.startsWith('/college/')) return 'explore';
+    if (normalizedPath === '/register') return 'register';
+    if (normalizedPath === '/dashboard') return 'dashboard';
+    if (normalizedPath.startsWith('/blogs') || normalizedPath.startsWith('/reviews')) return 'blogs';
+    if (normalizedPath === '/about') return 'about';
+    if (normalizedPath === '/careers') return 'careers';
+    if (normalizedPath === '/contact') return 'contact';
+    if (normalizedPath === '/college-portal') return 'college-portal';
+    if (normalizedPath === '/admin-panel') return 'admin-panel';
     return 'home';
   };
 

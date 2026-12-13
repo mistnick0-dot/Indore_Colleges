@@ -2628,9 +2628,33 @@ Instructions:
     app.use(vite.middlewares);
   } else if (process.env.NODE_ENV === 'production') {
     const distPath = path.join(process.cwd(), 'dist');
+    const resolvedDistPath = path.resolve(distPath);
     const notFoundPath = path.join(distPath, '404.html');
+    app.use((req, res, next) => {
+      if ((req.method === 'GET' || req.method === 'HEAD') && req.path.length > 1 && req.path.endsWith('/')) {
+        const cleanPath = `/${req.path.replace(/^\/+|\/+$/g, '')}`;
+        const queryIndex = req.originalUrl.indexOf('?');
+        const query = queryIndex >= 0 ? req.originalUrl.slice(queryIndex) : '';
+        return res.redirect(308, `${cleanPath}${query}`);
+      }
+      next();
+    });
     if (fs.existsSync(distPath)) {
-      app.use(express.static(distPath));
+      app.use(express.static(distPath, { redirect: false }));
+      app.use((req, res, next) => {
+        if (req.method !== 'GET' && req.method !== 'HEAD') {
+          return next();
+        }
+        const cleanRelative = req.path.replace(/^\/+|\/+$/g, '');
+        if (!cleanRelative) {
+          return next();
+        }
+        const candidateIndex = path.resolve(resolvedDistPath, cleanRelative, 'index.html');
+        if (candidateIndex.startsWith(`${resolvedDistPath}${path.sep}`) && fs.existsSync(candidateIndex)) {
+          return res.sendFile(candidateIndex);
+        }
+        return next();
+      });
     }
     app.use((_req, res) => {
       if (fs.existsSync(notFoundPath)) {

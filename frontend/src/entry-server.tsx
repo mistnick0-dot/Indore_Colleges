@@ -4,13 +4,16 @@ import {StaticRouter} from 'react-router-dom';
 import App, {
   COLLEGE_JSON_LD_ID,
   ENGINEERING_JSON_LD_ID,
+  BBA_JSON_LD_ID,
   MBA_JSON_LD_ID,
   MCA_JSON_LD_ID,
   getCollegeJsonLd,
   getEngineeringCategoryJsonLd,
+  getBbaCategoryJsonLd,
   getMbaCategoryJsonLd,
   getMcaCategoryJsonLd,
   getPageSeo,
+  normalizeRoutePathname,
   PageSeo,
   serializeJsonLd,
 } from './App';
@@ -49,6 +52,7 @@ export function getStaticEditorialRoutes(): string[] {
 }
 
 export function renderPage(url: string, institutes: Institute[] = INDORE_INSTITUTES): {appHtml: string; seo: PageSeo | null; jsonLd: string | null; jsonLdId: string | null} {
+  const normalizedUrl = normalizeRoutePathname(url);
   const appHtml = renderToString(
     <StrictMode>
       <StaticRouter location={url}>
@@ -56,8 +60,8 @@ export function renderPage(url: string, institutes: Institute[] = INDORE_INSTITU
       </StaticRouter>
     </StrictMode>,
   );
-  const seo = getPageSeo(url, institutes);
-  const collegeId = url.startsWith('/college/') ? url.slice('/college/'.length) : '';
+  const seo = getPageSeo(normalizedUrl, institutes);
+  const collegeId = normalizedUrl.startsWith('/college/') ? normalizedUrl.slice('/college/'.length) : '';
   const college = collegeId ? institutes.find(institute => institute.id === collegeId) : undefined;
   let jsonLd: string | null = null;
   let jsonLdId: string | null = null;
@@ -65,13 +69,16 @@ export function renderPage(url: string, institutes: Institute[] = INDORE_INSTITU
   if (college && seo) {
     jsonLd = serializeJsonLd(getCollegeJsonLd(college, seo.canonical, seo.description, seo.image));
     jsonLdId = COLLEGE_JSON_LD_ID;
-  } else if (url === '/explore/engineering' && seo) {
+  } else if (normalizedUrl === '/explore/engineering' && seo) {
     jsonLd = serializeJsonLd(getEngineeringCategoryJsonLd(institutes, seo.description));
     jsonLdId = ENGINEERING_JSON_LD_ID;
-  } else if (url === '/explore/mba' && seo) {
+  } else if (normalizedUrl === '/explore/bba' && seo) {
+    jsonLd = serializeJsonLd(getBbaCategoryJsonLd(institutes, seo.description));
+    jsonLdId = BBA_JSON_LD_ID;
+  } else if (normalizedUrl === '/explore/mba' && seo) {
     jsonLd = serializeJsonLd(getMbaCategoryJsonLd(institutes, seo.description));
     jsonLdId = MBA_JSON_LD_ID;
-  } else if (url === '/explore/mca' && seo) {
+  } else if (normalizedUrl === '/explore/mca' && seo) {
     jsonLd = serializeJsonLd(getMcaCategoryJsonLd(institutes, seo.description));
     jsonLdId = MCA_JSON_LD_ID;
   }
