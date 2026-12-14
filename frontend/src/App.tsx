@@ -283,6 +283,9 @@ function truncateSeoText(value: string, maxLength: number) {
 }
 
 function getCollegeSeoTitle(college: Institute) {
+  if (college.id === 'acropolis') {
+    return 'Acropolis Institute of Technology and Research Indore | Fees & Admission';
+  }
   const titleName = /\bindore\b/i.test(college.name) ? college.name : `${college.name} Indore`;
   const fullTitle = `${titleName} - Courses, Fees, Cutoff & Admission | Indore Colleges`;
   return fullTitle.length <= 120

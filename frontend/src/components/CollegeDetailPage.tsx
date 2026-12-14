@@ -36,6 +36,39 @@ function getYouTubeEmbedUrl(url?: string): string | null {
   return match?.[1] ? `https://www.youtube-nocookie.com/embed/${match[1]}?rel=0` : null;
 }
 
+function formatCourseFee(course: NonNullable<Institute['coursesList']>[number]): string {
+  const rawFee = course.fees?.trim();
+  if (!rawFee) return 'Fee not disclosed';
+
+  const academicYear = course.academicYear?.trim();
+  const hasPlaceholder = /^(varies|fee verification pending|pending|contact|not\s|tbd|unknown)/i.test(rawFee);
+  const withYear = academicYear && !hasPlaceholder && !rawFee.includes(academicYear)
+    ? `${rawFee} (${academicYear})`
+    : rawFee;
+
+  if (course.sourceStatus === 'pending-direct-source' && !/pending|unverified/i.test(withYear)) {
+    return `${withYear} (Pending Verification)`;
+  }
+
+  return withYear;
+}
+
+function getApprovalSummary(institute: Institute): string {
+  if (institute.approval?.trim()) return institute.approval.trim();
+
+  const parts = [
+    ...(institute.regulatoryApprovals || []),
+    ...(institute.accreditations || []),
+    ...(institute.affiliations || []),
+    ...(institute.approvals || []),
+    institute.boardOrAffiliation,
+  ]
+    .map(item => item?.trim())
+    .filter((item): item is string => Boolean(item));
+
+  return Array.from(new Set(parts)).join(', ');
+}
+
 export default function CollegeDetailPage({
   institute,
   onBack,
@@ -45,7 +78,7 @@ export default function CollegeDetailPage({
   isInCart,
   onToggleCart
 }: CollegeDetailPageProps) {
-  const [activeTab, setActiveTab] = useState<'overview' | 'courses' | 'placements' | 'cutoffs' | 'facilities' | 'faculty'>('overview');
+  const [hasHydrated, setHasHydrated] = useState(false);
   const [infoName, setInfoName] = useState('');
   const [infoEmail, setInfoEmail] = useState('');
   const [infoPhone, setInfoPhone] = useState('');
@@ -53,6 +86,10 @@ export default function CollegeDetailPage({
   const [infoSubmitting, setInfoSubmitting] = useState(false);
   const [infoSubmitted, setInfoSubmitted] = useState(false);
   const [infoError, setInfoError] = useState('');
+
+  useEffect(() => {
+    setHasHydrated(true);
+  }, []);
 
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -215,10 +252,21 @@ export default function CollegeDetailPage({
     return 'Merit / entrance process';
   };
   const admissionProcess = getAdmissionProcess();
+  const approvalSummary = getApprovalSummary(institute);
+  const collegeDescription = institute.description?.trim() || '';
+  const collegeAddress = institute.address?.trim() || '';
+  const nearestAirport = institute.nearestAirport?.trim() || '';
+  const selectionCriteria = institute.selectionCriteria?.trim() || '';
+  const validUpdates = (institute.updates || []).map(item => item?.trim()).filter((item): item is string => Boolean(item));
+  const hasOverviewDetails = Boolean(
+    collegeDescription || approvalSummary || selectionCriteria || collegeAddress || nearestAirport || validUpdates.length > 0
+  );
+  const validFacilities = (institute.facilities || []).map(item => item?.trim()).filter((item): item is string => Boolean(item));
+  const validScholarships = (institute.scholarships || []).filter(item => Boolean(item?.name?.trim()));
 
   return (
     <motion.div
-      initial={{ opacity: 0 }}
+      initial={false}
       animate={{ opacity: 1 }}
       exit={{ opacity: 0 }}
       transition={{ duration: 0.25 }}
@@ -387,6 +435,65 @@ export default function CollegeDetailPage({
               </button>
             </div>
 
+            {/* Section: Institutional Overview, Approvals & Campus Details */}
+            {hasOverviewDetails && (
+              <section id="sec-overview" className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-6">
+                <div>
+                  <h2 className="text-xl font-bold text-slate-900 text-center">
+                    About {institute.name}
+                  </h2>
+                </div>
+
+                {collegeDescription && (
+                  <p className="text-sm sm:text-base leading-relaxed text-slate-700">
+                    {collegeDescription}
+                  </p>
+                )}
+
+                {(approvalSummary || selectionCriteria || collegeAddress || nearestAirport) && (
+                  <dl className="grid gap-4 md:grid-cols-2">
+                    {approvalSummary && (
+                      <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+                        <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Approvals &amp; Accreditation</dt>
+                        <dd className="mt-1.5 text-sm leading-relaxed text-slate-800">{approvalSummary}</dd>
+                      </div>
+                    )}
+                    {selectionCriteria && (
+                      <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+                        <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Admission &amp; Selection Criteria</dt>
+                        <dd className="mt-1.5 text-sm leading-relaxed text-slate-800">{selectionCriteria}</dd>
+                      </div>
+                    )}
+                    {collegeAddress && (
+                      <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+                        <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Campus Address</dt>
+                        <dd className="mt-1.5 text-sm leading-relaxed text-slate-800">{collegeAddress}</dd>
+                      </div>
+                    )}
+                    {nearestAirport && (
+                      <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+                        <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Nearest Airport</dt>
+                        <dd className="mt-1.5 text-sm leading-relaxed text-slate-800">{nearestAirport}</dd>
+                      </div>
+                    )}
+                  </dl>
+                )}
+
+                {validUpdates.length > 0 && (
+                  <div className="border-t border-slate-100 pt-5 space-y-2.5">
+                    <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-700">
+                      Institutional &amp; Fee Notes
+                    </h3>
+                    <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700 marker:text-red-500">
+                      {validUpdates.map((update, idx) => (
+                        <li key={idx}>{update}</li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+              </section>
+            )}
+
             {/* Section: Academic Courses & Fee Structure */}
             {institute.coursesList && institute.coursesList.length > 0 && (
               <section id="sec-courses" className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-6">
@@ -398,27 +505,38 @@ export default function CollegeDetailPage({
                 </div>
 
                 <div className="grid gap-4 md:grid-cols-2">
-                  {institute.coursesList.map((course, idx) => (
+                  {institute.coursesList.map((course, idx) => {
+                    const shortCourseTitle = course.name.match(/\[([^\]]+)\]/)?.[1] || course.name;
+                    const fullCourseSubtitle = course.name.includes('[') ? course.name.replace(/\s*\[[^\]]+\]/, '').trim() : '';
+                    const courseFeeText = formatCourseFee(course);
+
+                    return (
                     <motion.div
                       key={idx}
-                      initial={{ opacity: 0, y: 24 }}
-                      whileInView={{ opacity: 1, y: 0 }}
-                      viewport={{ once: true, amount: 0.15 }}
-                      transition={{ duration: 0.45, delay: idx * 0.06, ease: 'easeOut' }}
+                      initial={false}
                       whileHover={{ y: -6, scale: 1.01 }}
+                      transition={{ duration: 0.25 }}
                       className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow duration-300 hover:border-red-200 hover:shadow-xl hover:shadow-slate-200/70"
                     >
                       <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-red-500 via-orange-400 to-amber-300 opacity-70 transition-opacity duration-300 group-hover:opacity-100" />
 
-                      <div className="flex items-start justify-center gap-4 text-center">
+                      <div className="flex flex-col items-center justify-center gap-1 text-center">
                         <h3 className="text-2xl font-extrabold leading-snug tracking-tight text-slate-950">
-                          {course.name.match(/\[([^\]]+)\]/)?.[1] || course.name}
+                          {shortCourseTitle}
                         </h3>
+                        {fullCourseSubtitle && (
+                          <p className="text-xs font-medium text-slate-500">{fullCourseSubtitle}</p>
+                        )}
                       </div>
 
-                      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-5 text-sm">
+                      <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4 text-sm">
                         <p className="font-medium text-slate-600">{course.duration || 'Duration not listed'}</p>
                         <p className="font-semibold text-emerald-700">Semester System</p>
+                      </div>
+
+                      <div className="mt-4 rounded-xl border border-slate-200/80 bg-slate-50/80 px-3.5 py-2.5 text-sm">
+                        <span className="block text-[11px] font-bold uppercase tracking-wider text-slate-500">Fee Structure</span>
+                        <span className="mt-1 block font-semibold leading-snug text-slate-900">{courseFeeText}</span>
                       </div>
 
                       <div className="mt-5">
@@ -438,7 +556,8 @@ export default function CollegeDetailPage({
                         )}
                       </div>
                     </motion.div>
-                  ))}
+                    );
+                  })}
                 </div>
 
                 {institute.coursesList.some(course => /\bmca\b/i.test(course.name)) && (
@@ -475,6 +594,10 @@ export default function CollegeDetailPage({
                     .filter((programme): programme is string => Boolean(programme))
                 )
               );
+              const placementRate = institute.placements.placementRate?.trim() || '';
+              const validRecruiters = (institute.placements.recruiters || [])
+                .map((recruiter) => recruiter?.trim())
+                .filter((recruiter): recruiter is string => Boolean(recruiter));
 
               return (
               <section id="sec-placements" className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-6">
@@ -525,6 +648,17 @@ export default function CollegeDetailPage({
                         labelClass: 'text-slate-500',
                         valueClass: 'text-slate-800',
                       },
+                      ...(placementRate
+                        ? [
+                            {
+                              label: 'Placement Rate',
+                              value: placementRate,
+                              cardClass: 'bg-amber-50 border border-amber-200/80',
+                              labelClass: 'text-amber-700',
+                              valueClass: 'text-amber-900',
+                            },
+                          ]
+                        : []),
                     ],
                   },
                   ...(institute.placements.studentReported &&
@@ -569,7 +703,7 @@ export default function CollegeDetailPage({
                       <span>{group.heading}</span>
                     </h3>
 
-                    <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <div className={`grid grid-cols-1 gap-4 ${group.items.length === 4 ? 'sm:grid-cols-2 lg:grid-cols-4' : 'sm:grid-cols-3'}`}>
                       {group.items.map((item) => (
                         <div key={item.label} className={`${item.cardClass} rounded-xl p-4 text-center`}>
                           <span className={`block text-[11px] font-bold uppercase tracking-wider ${item.labelClass}`}>
@@ -584,17 +718,67 @@ export default function CollegeDetailPage({
                   </div>
                 ))}
 
+                {validRecruiters.length > 0 && (
+                  <div className="border-t border-slate-100 pt-6 space-y-3">
+                    <h3 className="text-sm sm:text-base font-extrabold text-slate-800 flex items-center gap-2">
+                      <span className="inline-block h-2 w-2 rounded-full bg-slate-700" />
+                      <span>Recruiters</span>
+                    </h3>
+                    <ul className="flex flex-wrap gap-2">
+                      {validRecruiters.map((recruiter) => (
+                        <li
+                          key={recruiter}
+                          className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700"
+                        >
+                          {recruiter}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                )}
+
               </section>
               );
             })()}
 
+            {/* Section: Scholarships & Financial Aid */}
+            {validScholarships.length > 0 && (
+              <section id="sec-scholarships" className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-6">
+                <div>
+                  <h2 className="text-xl font-bold text-slate-900 text-center">
+                    Scholarships &amp; Financial Aid
+                  </h2>
+                </div>
+                <div className="grid gap-4 md:grid-cols-2">
+                  {validScholarships.map((scholarship, idx) => (
+                    <div
+                      key={`${scholarship.name}-${idx}`}
+                      className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 space-y-2"
+                    >
+                      <h3 className="text-base font-bold text-slate-900">{scholarship.name.trim()}</h3>
+                      {scholarship.criteria?.trim() && (
+                        <p className="text-sm text-slate-700">
+                          <span className="font-semibold text-slate-900">Eligibility / Criteria: </span>
+                          {scholarship.criteria.trim()}
+                        </p>
+                      )}
+                      {scholarship.benefits?.trim() && (
+                        <p className="text-sm text-slate-700">
+                          <span className="font-semibold text-slate-900">Benefits: </span>
+                          {scholarship.benefits.trim()}
+                        </p>
+                      )}
+                    </div>
+                  ))}
+                </div>
+              </section>
+            )}
+
             {/* Section: Campus Facilities */}
+            {validFacilities.length > 0 && (
             <motion.section
               id="sec-facilities"
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.45, ease: 'easeOut' }}
+              initial={false}
               className="space-y-6 rounded-2xl border border-orange-100/80 bg-gradient-to-br from-white via-orange-50/20 to-white p-6 shadow-xs sm:p-8"
             >
               <div>
@@ -607,40 +791,41 @@ export default function CollegeDetailPage({
               <div className="overflow-hidden rounded-2xl border border-slate-200 bg-slate-50/70 py-3">
                 <motion.div
                   className="flex w-max gap-3 px-3"
-                  animate={{ x: ['0%', '-50%'] }}
+                  animate={hasHydrated && validFacilities.length > 1 ? { x: ['0%', '-50%'] } : undefined}
                   transition={{ duration: 32, ease: 'linear', repeat: Infinity }}
                 >
-                  {[...institute.facilities, ...institute.facilities].map((fac, idx) => (
-                    <div
-                      key={`${fac}-${idx}`}
-                      className="relative h-60 w-72 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-900 shadow-sm sm:h-72 sm:w-80"
-                    >
-                      <img
-                        src={getFacilityImage(fac)}
-                        alt={`${fac} at ${institute.name}`}
-                        loading="eager"
-                        decoding="async"
-                        className="h-full w-full object-cover opacity-80 transition-transform duration-500 hover:scale-110"
-                        onError={(event) => {
-                          if (!event.currentTarget.src.endsWith('/bg2.jpeg')) {
-                            event.currentTarget.src = '/bg2.jpeg';
-                          }
-                        }}
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
-                      <span className="absolute inset-x-3 bottom-3 text-sm font-bold text-white">{fac}</span>
-                    </div>
-                  ))}
+                  {(hasHydrated && validFacilities.length > 1 ? [false, true] : [false]).flatMap((isDuplicate) =>
+                    validFacilities.map((fac, idx) => (
+                      <div
+                        key={`${fac}-${isDuplicate ? 'loop' : 'primary'}-${idx}`}
+                        aria-hidden={isDuplicate ? 'true' : undefined}
+                        className="relative h-60 w-72 shrink-0 overflow-hidden rounded-xl border border-slate-200 bg-slate-900 shadow-sm sm:h-72 sm:w-80"
+                      >
+                        <img
+                          src={getFacilityImage(fac)}
+                          alt={isDuplicate ? '' : `${fac} at ${institute.name}`}
+                          loading="eager"
+                          decoding="async"
+                          className="h-full w-full object-cover opacity-80 transition-transform duration-500 hover:scale-110"
+                          onError={(event) => {
+                            if (!event.currentTarget.src.endsWith('/bg2.jpeg')) {
+                              event.currentTarget.src = '/bg2.jpeg';
+                            }
+                          }}
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-t from-slate-950/85 via-slate-950/20 to-transparent" />
+                        <span className="absolute inset-x-3 bottom-3 text-sm font-bold text-white">{fac}</span>
+                      </div>
+                    ))
+                  )}
                 </motion.div>
               </div>
             </motion.section>
+            )}
 
             <motion.section
               id="sec-reviews"
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.45, ease: 'easeOut' }}
+              initial={false}
               className="rounded-2xl border border-orange-100/80 bg-gradient-to-br from-white via-orange-50/20 to-white p-6 shadow-xs sm:p-8"
             >
               <h2 className="mb-6 text-center text-xl font-bold text-slate-900">
@@ -747,10 +932,7 @@ export default function CollegeDetailPage({
             </motion.section>
 
             <motion.section
-              initial={{ opacity: 0, y: 18 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.12 }}
-              transition={{ duration: 0.45, ease: 'easeOut' }}
+              initial={false}
               className="rounded-2xl border border-orange-100/80 bg-gradient-to-br from-white via-orange-50/20 to-white p-6 shadow-xs sm:p-8"
             >
               <div className="mx-auto max-w-5xl">

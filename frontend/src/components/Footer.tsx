@@ -154,7 +154,7 @@ export default function Footer({
                 </a>
               </li>
               <li>
-                <a href="https://epravesh.mponline.gov.in/" target="_blank" rel="noopener noreferrer" className="hover:text-red-400 hover:underline transition flex items-center justify-between gap-2 group">
+                <a href="https://epravesh.highereducation.mp.gov.in/" target="_blank" rel="noopener noreferrer" className="hover:text-red-400 hover:underline transition flex items-center justify-between gap-2 group">
                   <span>MP E-Pravesh Portal</span>
                   <ExternalLink className="h-3 w-3 text-gray-500 group-hover:text-red-400 transition shrink-0" />
                 </a>
