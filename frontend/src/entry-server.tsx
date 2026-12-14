@@ -7,11 +7,13 @@ import App, {
   BBA_JSON_LD_ID,
   MBA_JSON_LD_ID,
   MCA_JSON_LD_ID,
+  BCA_JSON_LD_ID,
   getCollegeJsonLd,
   getEngineeringCategoryJsonLd,
   getBbaCategoryJsonLd,
   getMbaCategoryJsonLd,
   getMcaCategoryJsonLd,
+  getBcaCategoryJsonLd,
   getPageSeo,
   normalizeRoutePathname,
   PageSeo,
@@ -81,6 +83,9 @@ export function renderPage(url: string, institutes: Institute[] = INDORE_INSTITU
   } else if (normalizedUrl === '/explore/mca' && seo) {
     jsonLd = serializeJsonLd(getMcaCategoryJsonLd(institutes, seo.description));
     jsonLdId = MCA_JSON_LD_ID;
+  } else if (normalizedUrl === '/explore/bca' && seo) {
+    jsonLd = serializeJsonLd(getBcaCategoryJsonLd(institutes, seo.description));
+    jsonLdId = BCA_JSON_LD_ID;
   }
 
   return {

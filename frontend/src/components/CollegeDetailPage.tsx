@@ -15,6 +15,7 @@ import {
   Video,
   Download,
   Play,
+  ChevronDown,
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { INDORE_INSTITUTES } from '../data/indoreData';
@@ -435,65 +436,6 @@ export default function CollegeDetailPage({
               </button>
             </div>
 
-            {/* Section: Institutional Overview, Approvals & Campus Details */}
-            {hasOverviewDetails && (
-              <section id="sec-overview" className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-6">
-                <div>
-                  <h2 className="text-xl font-bold text-slate-900 text-center">
-                    About {institute.name}
-                  </h2>
-                </div>
-
-                {collegeDescription && (
-                  <p className="text-sm sm:text-base leading-relaxed text-slate-700">
-                    {collegeDescription}
-                  </p>
-                )}
-
-                {(approvalSummary || selectionCriteria || collegeAddress || nearestAirport) && (
-                  <dl className="grid gap-4 md:grid-cols-2">
-                    {approvalSummary && (
-                      <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
-                        <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Approvals &amp; Accreditation</dt>
-                        <dd className="mt-1.5 text-sm leading-relaxed text-slate-800">{approvalSummary}</dd>
-                      </div>
-                    )}
-                    {selectionCriteria && (
-                      <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
-                        <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Admission &amp; Selection Criteria</dt>
-                        <dd className="mt-1.5 text-sm leading-relaxed text-slate-800">{selectionCriteria}</dd>
-                      </div>
-                    )}
-                    {collegeAddress && (
-                      <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
-                        <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Campus Address</dt>
-                        <dd className="mt-1.5 text-sm leading-relaxed text-slate-800">{collegeAddress}</dd>
-                      </div>
-                    )}
-                    {nearestAirport && (
-                      <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
-                        <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Nearest Airport</dt>
-                        <dd className="mt-1.5 text-sm leading-relaxed text-slate-800">{nearestAirport}</dd>
-                      </div>
-                    )}
-                  </dl>
-                )}
-
-                {validUpdates.length > 0 && (
-                  <div className="border-t border-slate-100 pt-5 space-y-2.5">
-                    <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-700">
-                      Institutional &amp; Fee Notes
-                    </h3>
-                    <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700 marker:text-red-500">
-                      {validUpdates.map((update, idx) => (
-                        <li key={idx}>{update}</li>
-                      ))}
-                    </ul>
-                  </div>
-                )}
-              </section>
-            )}
-
             {/* Section: Academic Courses & Fee Structure */}
             {institute.coursesList && institute.coursesList.length > 0 && (
               <section id="sec-courses" className="bg-white rounded-2xl border border-slate-200/80 p-6 sm:p-8 shadow-xs space-y-6">
@@ -724,14 +666,22 @@ export default function CollegeDetailPage({
                       <span className="inline-block h-2 w-2 rounded-full bg-slate-700" />
                       <span>Recruiters</span>
                     </h3>
-                    <ul className="flex flex-wrap gap-2">
+                    <ul className="flex flex-wrap gap-2.5">
                       {validRecruiters.map((recruiter) => (
-                        <li
+                        <motion.li
                           key={recruiter}
-                          className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-1.5 text-xs sm:text-sm font-medium text-slate-700"
+                          initial={false}
+                          whileHover={{ y: -4, scale: 1.03 }}
+                          whileTap={{ scale: 0.98 }}
+                          transition={{ duration: 0.2 }}
+                          className="group relative overflow-hidden rounded-xl border border-slate-200 bg-white px-3.5 py-2 text-xs sm:text-sm font-semibold text-slate-800 shadow-xs transition-shadow duration-300 hover:border-red-200 hover:shadow-md hover:shadow-slate-200/70"
                         >
+                          <span
+                            aria-hidden="true"
+                            className="absolute inset-x-0 top-0 h-0.5 bg-gradient-to-r from-red-500 via-orange-400 to-amber-300 opacity-70 transition-opacity duration-300 group-hover:opacity-100"
+                          />
                           {recruiter}
-                        </li>
+                        </motion.li>
                       ))}
                     </ul>
                   </div>
@@ -751,11 +701,15 @@ export default function CollegeDetailPage({
                 </div>
                 <div className="grid gap-4 md:grid-cols-2">
                   {validScholarships.map((scholarship, idx) => (
-                    <div
+                    <motion.div
                       key={`${scholarship.name}-${idx}`}
-                      className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4 space-y-2"
+                      initial={false}
+                      whileHover={{ y: -6, scale: 1.01 }}
+                      transition={{ duration: 0.25 }}
+                      className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white p-5 sm:p-6 shadow-sm transition-shadow duration-300 hover:border-red-200 hover:shadow-xl hover:shadow-slate-200/70 space-y-2"
                     >
-                      <h3 className="text-base font-bold text-slate-900">{scholarship.name.trim()}</h3>
+                      <div className="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-red-500 via-orange-400 to-amber-300 opacity-70 transition-opacity duration-300 group-hover:opacity-100" />
+                      <h3 className="text-base sm:text-lg font-extrabold text-slate-950">{scholarship.name.trim()}</h3>
                       {scholarship.criteria?.trim() && (
                         <p className="text-sm text-slate-700">
                           <span className="font-semibold text-slate-900">Eligibility / Criteria: </span>
@@ -768,7 +722,7 @@ export default function CollegeDetailPage({
                           {scholarship.benefits.trim()}
                         </p>
                       )}
-                    </div>
+                    </motion.div>
                   ))}
                 </div>
               </section>
@@ -1026,6 +980,74 @@ export default function CollegeDetailPage({
               )}
               </div>
             </motion.section>
+
+            {/* Section: Institutional Overview, Approvals & Campus Details (Bottom Collapsible Dropdown) */}
+            {hasOverviewDetails && (
+              <section id="sec-overview" className="bg-white rounded-2xl border border-slate-200/80 shadow-xs overflow-hidden">
+                <details className="group">
+                  <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 p-6 sm:p-8 text-left transition-colors hover:bg-orange-50/30 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-orange-500 [&::-webkit-details-marker]:hidden">
+                    <h2 className="text-lg sm:text-xl font-bold text-slate-900">
+                      About {institute.name}
+                    </h2>
+                    <span className="inline-flex shrink-0 items-center gap-1.5 rounded-xl border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-bold text-orange-700 transition-colors group-hover:border-orange-500 group-hover:bg-orange-500 group-hover:text-white">
+                      <span className="group-open:hidden">Read More</span>
+                      <span className="hidden group-open:inline">Hide Details</span>
+                      <ChevronDown className="h-4 w-4 transition-transform duration-200 group-open:rotate-180" aria-hidden="true" />
+                    </span>
+                  </summary>
+
+                  <div className="border-t border-slate-100 p-6 sm:p-8 pt-5 sm:pt-6 space-y-6">
+                    {collegeDescription && (
+                      <p className="text-sm sm:text-base leading-relaxed text-slate-700">
+                        {collegeDescription}
+                      </p>
+                    )}
+
+                    {(approvalSummary || selectionCriteria || collegeAddress || nearestAirport) && (
+                      <dl className="grid gap-4 md:grid-cols-2">
+                        {approvalSummary && (
+                          <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+                            <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Approvals &amp; Accreditation</dt>
+                            <dd className="mt-1.5 text-sm leading-relaxed text-slate-800">{approvalSummary}</dd>
+                          </div>
+                        )}
+                        {selectionCriteria && (
+                          <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+                            <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Admission &amp; Selection Criteria</dt>
+                            <dd className="mt-1.5 text-sm leading-relaxed text-slate-800">{selectionCriteria}</dd>
+                          </div>
+                        )}
+                        {collegeAddress && (
+                          <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+                            <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Campus Address</dt>
+                            <dd className="mt-1.5 text-sm leading-relaxed text-slate-800">{collegeAddress}</dd>
+                          </div>
+                        )}
+                        {nearestAirport && (
+                          <div className="rounded-xl border border-slate-200/80 bg-slate-50/70 p-4">
+                            <dt className="text-xs font-bold uppercase tracking-wider text-slate-500">Nearest Airport</dt>
+                            <dd className="mt-1.5 text-sm leading-relaxed text-slate-800">{nearestAirport}</dd>
+                          </div>
+                        )}
+                      </dl>
+                    )}
+
+                    {validUpdates.length > 0 && (
+                      <div className="border-t border-slate-100 pt-5 space-y-2.5">
+                        <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-700">
+                          Institutional &amp; Fee Notes
+                        </h3>
+                        <ul className="list-disc space-y-1.5 pl-5 text-sm leading-relaxed text-slate-700 marker:text-red-500">
+                          {validUpdates.map((update, idx) => (
+                            <li key={idx}>{update}</li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                </details>
+              </section>
+            )}
 
           </div>
 

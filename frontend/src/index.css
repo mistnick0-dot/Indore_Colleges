@@ -45,6 +45,7 @@
 
 details.engineering-faq-item[open] > .engineering-faq-answer,
 details.mba-faq-item[open] > .mba-faq-answer,
-details.bba-faq-item[open] > .bba-faq-answer {
+details.bba-faq-item[open] > .bba-faq-answer,
+details.bca-faq-item[open] > .bca-faq-answer {
   animation: engineeringFaqReveal 0.22s ease-out;
 }

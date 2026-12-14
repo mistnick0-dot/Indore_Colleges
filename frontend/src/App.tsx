@@ -62,8 +62,8 @@ const CATEGORY_SEO: Record<string, CategorySeo> = {
     description: 'Explore the best BBA colleges in Indore. Compare courses, available fees, eligibility, admission processes, specializations and placement information.'
   },
   bca: {
-    title: 'BCA Colleges in Indore | Courses, Fees & Admission',
-    description: 'Explore BCA colleges in Indore with course, fee and admission information. Compare BCA options and find colleges matching your goals.'
+    title: 'Best BCA Colleges in Indore 2026 | Fees & Admission',
+    description: 'Explore the best BCA colleges in Indore. Compare course fees, eligibility, admission processes, specializations and placement information.'
   },
   mca: {
     title: 'Best MCA Colleges in Indore 2026 | Fees & Admission',
@@ -191,6 +191,27 @@ export function getBbaCardFeeLabel(institute: Institute): string {
   return `BBA fee: ${withYear}${verificationNote}`;
 }
 
+export function getBcaCardFeeLabel(institute: Institute): string {
+  const bcaCourse = (institute.coursesList || []).find(course =>
+    /\bbca\b/i.test(course.name) && !/integrated|bca\s*\+\s*mca/i.test(course.name)
+  );
+  const rawFee = normalizeSeoText(bcaCourse?.fees);
+
+  if (!bcaCourse || !rawFee || /^(varies|fee verification pending|pending|contact|not\s|tbd|unknown)/i.test(rawFee)) {
+    return 'BCA fee verification pending';
+  }
+
+  const academicYear = normalizeSeoText(bcaCourse.academicYear);
+  const withYear = academicYear && !rawFee.includes(academicYear)
+    ? `${rawFee} (${academicYear})`
+    : rawFee;
+  const verificationNote = bcaCourse.sourceStatus === 'pending-direct-source' && !/pending|unverified/i.test(withYear)
+    ? ' (Pending Verification)'
+    : '';
+
+  return `BCA fee: ${withYear}${verificationNote}`;
+}
+
 const MCA_FEE_DISPLAY_BY_ID: Record<string, string> = {
   'sgsits': '₹1.24L Yr 1 (MCA All-In; Tuition ₹75k/yr)',
   'acropolis': '₹59k/year (MCA Tuition) | 5-Yr Int. ₹73k/yr',
@@ -259,6 +280,7 @@ export const ENGINEERING_JSON_LD_ID = 'engineering-category-seo-jsonld';
 export const BBA_JSON_LD_ID = 'bba-category-seo-jsonld';
 export const MBA_JSON_LD_ID = 'mba-category-seo-jsonld';
 export const MCA_JSON_LD_ID = 'mca-category-seo-jsonld';
+export const BCA_JSON_LD_ID = 'bca-category-seo-jsonld';
 
 export type PageSeo = {
   title: string;
@@ -399,7 +421,7 @@ export function getCollegeJsonLd(college: Institute, canonical: string, descript
 }
 
 function getCategoryJsonLd(
-  streamKey: 'engineering' | 'bba' | 'mba' | 'mca',
+  streamKey: 'engineering' | 'bba' | 'mba' | 'mca' | 'bca',
   pageName: string,
   breadcrumbName: string,
   institutes: Institute[],
@@ -492,6 +514,16 @@ export function getMcaCategoryJsonLd(institutes: Institute[], description: strin
   );
 }
 
+export function getBcaCategoryJsonLd(institutes: Institute[], description: string) {
+  return getCategoryJsonLd(
+    'bca',
+    'Best BCA Colleges in Indore',
+    'BCA',
+    institutes,
+    description,
+  );
+}
+
 function upsertJsonLdScript(id: string, data: Record<string, unknown>) {
   const existingScripts = Array.from(document.head.querySelectorAll<HTMLScriptElement>(`script#${id}`));
   let script = existingScripts[0];
@@ -509,7 +541,7 @@ function removeJsonLdScript(id: string) {
   document.head.querySelectorAll(`script#${id}`).forEach(script => script.remove());
 }
 
-const ROUTE_JSON_LD_IDS = [COLLEGE_JSON_LD_ID, ENGINEERING_JSON_LD_ID, BBA_JSON_LD_ID, MBA_JSON_LD_ID, MCA_JSON_LD_ID];
+const ROUTE_JSON_LD_IDS = [COLLEGE_JSON_LD_ID, ENGINEERING_JSON_LD_ID, BBA_JSON_LD_ID, MBA_JSON_LD_ID, MCA_JSON_LD_ID, BCA_JSON_LD_ID];
 
 function clearOtherRouteJsonLdScripts(activeId?: string) {
   ROUTE_JSON_LD_IDS.forEach(id => {
@@ -551,6 +583,9 @@ export function syncRouteJsonLd(pathname: string, institutes: Institute[], seo: 
   } else if (normalizedPath === '/explore/mca') {
     clearOtherRouteJsonLdScripts(MCA_JSON_LD_ID);
     upsertJsonLdScript(MCA_JSON_LD_ID, getMcaCategoryJsonLd(institutes, seo.description));
+  } else if (normalizedPath === '/explore/bca') {
+    clearOtherRouteJsonLdScripts(BCA_JSON_LD_ID);
+    upsertJsonLdScript(BCA_JSON_LD_ID, getBcaCategoryJsonLd(institutes, seo.description));
   } else {
     clearOtherRouteJsonLdScripts();
   }
@@ -1035,7 +1070,7 @@ function ExploreRoute({
               <StreamSelector onSelectStream={stream => setSelectedStream(stream)} />
             ) : (
               <div className="space-y-6">
-                {(selectedStream === 'engineering' || selectedStream === 'bba' || selectedStream === 'mba' || selectedStream === 'mca') && (
+                {(selectedStream === 'engineering' || selectedStream === 'bba' || selectedStream === 'mba' || selectedStream === 'mca' || selectedStream === 'bca') && (
                   <nav aria-label="Breadcrumb" className="text-xs sm:text-sm font-medium text-gray-500">
                     <ol className="flex flex-wrap items-center gap-1.5">
                       <li>
@@ -1063,7 +1098,7 @@ function ExploreRoute({
 
                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 bg-white p-6 rounded-2xl border border-gray-200/60 shadow-xs">
                   <div className="flex items-center space-x-4">
-                    {(selectedStream === 'bba' || selectedStream === 'mba' || selectedStream === 'mca') ? (
+                    {(selectedStream === 'bba' || selectedStream === 'mba' || selectedStream === 'mca' || selectedStream === 'bca') ? (
                       <Link
                         id="btn-back-to-streams"
                         to="/explore"
@@ -1097,11 +1132,13 @@ function ExploreRoute({
                             ? 'Best MBA Colleges in Indore'
                             : selectedStream === 'mca'
                               ? 'Best MCA Colleges in Indore'
-                              : `Top 10 ${STREAM_DISPLAY_NAMES[selectedStream] || selectedStream} Colleges in Indore`}
+                              : selectedStream === 'bca'
+                                ? 'Best BCA Colleges in Indore'
+                                : `Top 10 ${STREAM_DISPLAY_NAMES[selectedStream] || selectedStream} Colleges in Indore`}
                       </h1>
                     </div>
                   </div>
-                  {(selectedStream === 'engineering' || selectedStream === 'bba' || selectedStream === 'mba' || selectedStream === 'mca') ? (
+                  {(selectedStream === 'engineering' || selectedStream === 'bba' || selectedStream === 'mba' || selectedStream === 'mca' || selectedStream === 'bca') ? (
                     <Link
                       id="link-all-streams"
                       to="/explore"
@@ -1178,6 +1215,11 @@ function ExploreRoute({
                                       <>
                                         <span>•</span>
                                         <span>{getMcaCardFeeLabel(inst)}</span>
+                                      </>
+                                    ) : selectedStream === 'bca' ? (
+                                      <>
+                                        <span>•</span>
+                                        <span>{getBcaCardFeeLabel(inst)}</span>
                                       </>
                                     ) : inst.feePerAnnum ? (
                                       <>
@@ -1781,16 +1823,139 @@ function ExploreRoute({
                 )}
 
                 {selectedStream === 'bca' && (
-                  <div className="max-w-4xl mx-auto w-full rounded-2xl border border-gray-200/70 bg-white px-5 py-4 text-xs sm:text-sm text-gray-600 shadow-xs text-center">
-                    Planning postgraduate computer applications after BCA? Compare 2-year and 5-year pathways in our{' '}
-                    <Link
-                      to="/explore/mca"
-                      className="font-semibold text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                  <section
+                    id="bca-information-guide"
+                    aria-labelledby="bca-guide-heading"
+                    className="max-w-4xl mx-auto w-full rounded-2xl border border-gray-200/70 bg-white p-5 sm:p-6 shadow-xs space-y-4"
+                  >
+                    <h2
+                      id="bca-guide-heading"
+                      className="text-base sm:text-lg font-extrabold text-gray-900"
                     >
-                      Best MCA Colleges in Indore
-                    </Link>{' '}
-                    directory.
-                  </div>
+                      BCA Colleges in Indore – Information Guide
+                    </h2>
+
+                    <p className="text-xs sm:text-sm leading-relaxed text-gray-600">
+                      Explore top BCA colleges in Indore across government autonomous colleges, Devi Ahilya Vishwavidyalaya (DAVV)-affiliated institutes, and UGC-recognized private universities. When comparing BCA colleges in Indore, review each institution&apos;s standalone BCA availability (versus 5-year integrated computing tracks), course duration, admission route, course-specific fees, available specializations, and campus computing infrastructure.
+                    </p>
+
+                    <div className="divide-y divide-gray-200 overflow-hidden rounded-xl border border-gray-200/80 bg-white">
+                      {[
+                        {
+                          question: 'What is the BCA course overview and how should students compare colleges in Indore?',
+                          answer: (
+                            <p>
+                              Bachelor of Computer Applications (BCA) is an undergraduate computing degree focused on programming fundamentals, database management, web technologies, and software development. Featured campuses in this BCA colleges in Indore directory span Bhawarkua, Bypass Road (Manglia), Rau, World Cup Square, Bombay Hospital Road, HIG Main Road, and Sanwer Road. Compare each profile&apos;s awarding university or autonomous status, lab and library infrastructure, course-level fee disclosures, and whether the institution offers a standalone BCA programme—for example, Acropolis lists a 5-year BCA + MCA Integrated track rather than a 3-year standalone BCA, while SAGE University and GACC Indore do not list a standalone BCA course in their directory records.
+                            </p>
+                          ),
+                        },
+                        {
+                          question: 'What is the BCA course duration and eligibility in Indore?',
+                          answer: (
+                            <p>
+                              Listed standalone BCA durations in Indore are 3 years (at Medi-Caps University, Softvision College, Pioneer Institute, Christian Eminent College, and SVVV) and 3–4 years (at Government Holkar Science College and Dr. A.P.J. Abdul Kalam University). Eligibility typically requires passing Class 12 (10+2) from a recognized board and meeting the admitting college or university&apos;s qualifying percentage and subject rules. Always confirm current-session stream/Mathematics requirements and NEP 4-year honours exit options directly with each institution.
+                            </p>
+                          ),
+                        },
+                        {
+                          question: 'What are the BCA admission processes in Indore?',
+                          answer: (
+                            <div className="space-y-2.5">
+                              <p>
+                                Admission routes depend on whether the campus is a government college, DAVV-affiliated institute, or private university. Government Holkar Science College admits candidates through centralized MP Higher Education online e-Pravesh merit and counselling, while DAVV-affiliated colleges such as Softvision College, Pioneer Institute of Professional Studies, and Christian Eminent College follow qualifying 10+2 merit and DAVV/college admission norms. Private universities such as Medi-Caps University, Dr. A.P.J. Abdul Kalam University, and SVVV admit students through their respective university entrance tests or qualifying merit criteria.
+                              </p>
+                              <p>
+                                For broader post-12th entrance context, read the{' '}
+                                <Link
+                                  to="/useful-information#top-entrance-exams-after-12th"
+                                  className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                                >
+                                  Top Entrance Exams After 12th guide
+                                </Link>
+                                .
+                              </p>
+                            </div>
+                          ),
+                        },
+                        {
+                          question: 'Which BCA specializations and career opportunities are available?',
+                          answer: (
+                            <div className="space-y-2.5">
+                              <p>
+                                Alongside general Computer Applications tracks, listed BCA profiles in Indore record specializations including Artificial Intelligence and Cyber Security (Medi-Caps University), Artificial Intelligence &amp; Machine Learning (IBM) and Big Data Analytics (IBM) (SVVV), Cloud Computing, Web Technologies, and Software Development (Pioneer Institute and Christian Eminent College), and Software &amp; Web Development (Softvision College). Graduates commonly pursue entry-level software development, web engineering, database support, or cloud/IT operations roles, or continue to postgraduate computer applications.
+                              </p>
+                              <p>
+                                Explore complementary skill tracks in{' '}
+                                <Link
+                                  to="/useful-information#best-certifications-courses"
+                                  className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                                >
+                                  Best Certifications Courses
+                                </Link>{' '}
+                                or review campus perspectives in{' '}
+                                <Link
+                                  to="/reviews/professional-college"
+                                  className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                                >
+                                  Professional College Reviews
+                                </Link>
+                                .
+                              </p>
+                            </div>
+                          ),
+                        },
+                        {
+                          question: 'How should students compare BCA fees in Indore?',
+                          answer: (
+                            <p>
+                              Always compare BCA-specific course fees rather than general institute averages, and distinguish annual or 1st-year benchmarks from total 3-year programme fees. In this directory, Government Holkar Science College lists a ₹18,000 1st-year benchmark, Dr. A.P.J. Abdul Kalam University lists ₹15,000 annual tuition, Christian Eminent College lists a ₹42,000 1st-year benchmark (varies by session), Pioneer Institute lists ₹1,14,000–₹1,16,000 total benchmark (₹55,000 1st-year listing; varies), SVVV lists ₹1.88–₹2.03 Lakhs total fees, and Medi-Caps University lists ₹3.17–₹6.10 Lakhs total fees depending on specialization. Profiles without standalone BCA fee data or marked as varying display &quot;BCA fee verification pending&quot; so institute-wide fees from other degrees are never substituted.
+                            </p>
+                          ),
+                        },
+                        {
+                          question: 'How do BCA placements compare and what comes after BCA?',
+                          answer: (
+                            <div className="space-y-2.5">
+                              <p>
+                                Because multi-stream colleges and private universities often publish institute-wide placement highlights spanning B.Tech, MBA, or MCA batches rather than BCA-only outcomes, applicants should ask each college directly for BCA-specific recruiter lists, internship support, and reporting years instead of assuming institute-wide packages represent BCA results. Many BCA graduates also pursue an MCA to build deeper software engineering and specialization depth.
+                              </p>
+                              <p>
+                                Planning your next step? Compare 2-year and 5-year computing tracks in{' '}
+                                <Link
+                                  to="/explore/mca"
+                                  className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                                >
+                                  Best MCA Colleges in Indore
+                                </Link>
+                                , or browse{' '}
+                                <Link to="/" className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700">Indore Colleges home</Link>,{' '}
+                                <Link to="/explore" className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700">Explore Streams</Link>,{' '}
+                                <Link to="/explore/engineering" className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700">Engineering colleges</Link>,{' '}
+                                <Link to="/explore/bba" className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700">BBA colleges</Link>,{' '}
+                                <Link to="/explore/mba" className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700">MBA colleges</Link>, and{' '}
+                                <Link to="/useful-information#mca-career-specializations-admissions" className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700">MCA career &amp; admission paths</Link>.
+                              </p>
+                            </div>
+                          ),
+                        },
+                      ].map(item => (
+                        <details key={item.question} className="bca-faq-item group">
+                          <summary className="flex w-full cursor-pointer list-none items-center justify-between gap-4 px-4 py-3.5 sm:px-5 sm:py-4 text-left transition-colors hover:bg-orange-50/40 focus-visible:outline-2 focus-visible:outline-offset-[-2px] focus-visible:outline-orange-500 [&::-webkit-details-marker]:hidden">
+                            <h3 className="text-xs sm:text-sm font-bold text-gray-900 group-open:text-orange-600 transition-colors">
+                              {item.question}
+                            </h3>
+                            <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-lg border border-orange-200 bg-orange-50 text-orange-600 transition-colors group-hover:border-orange-500 group-hover:bg-orange-500 group-hover:text-white">
+                              <Plus className="h-4 w-4 group-open:hidden" aria-hidden="true" />
+                              <Minus className="hidden h-4 w-4 group-open:block" aria-hidden="true" />
+                            </span>
+                          </summary>
+                          <div className="bca-faq-answer border-t border-gray-100 px-4 pb-4 pt-3 sm:px-5 text-xs sm:text-sm leading-relaxed text-gray-600">
+                            {item.answer}
+                          </div>
+                        </details>
+                      ))}
+                    </div>
+                  </section>
                 )}
               </div>
             )}

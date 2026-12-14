@@ -8,6 +8,8 @@ import path from 'node:path';
 import {
   getBbaCardFeeLabel,
   getBbaCategoryJsonLd,
+  getBcaCardFeeLabel,
+  getBcaCategoryJsonLd,
   getMbaCardFeeLabel,
   getMbaCategoryJsonLd,
   getMcaCardFeeLabel,
@@ -15,6 +17,7 @@ import {
   getPageSeo,
   normalizeRoutePathname,
   BBA_JSON_LD_ID,
+  BCA_JSON_LD_ID,
   MBA_JSON_LD_ID,
   MCA_JSON_LD_ID,
   updateRobotsMeta,
@@ -1220,4 +1223,159 @@ test('MCA category SEO, structured data, breadcrumbs, guide content, internal li
       `Homepage MCA tab institute ${id} must list an MCA course`,
     );
   }
+});
+
+test('BCA category SEO, structured data, fee safety, content, links, and fixed listing order', async () => {
+  const bcaHtml = await readPrerenderedHtml('/explore/bca');
+  const seo = getHtmlSeo(bcaHtml, '/explore/bca');
+  assert.equal(seo.title, 'Best BCA Colleges in Indore 2026 | Fees & Admission');
+  assert.equal(
+    seo.description,
+    'Explore the best BCA colleges in Indore. Compare course fees, eligibility, admission processes, specializations and placement information.',
+  );
+  assert.equal(seo.canonical, 'https://indorecolleges.in/explore/bca');
+  assert.equal(seo.robots, 'index, follow');
+  assert.equal(seo.ogTitle, seo.title);
+  assert.equal(seo.ogDescription, seo.description);
+  assert.equal(seo.ogUrl, seo.canonical);
+  assert.equal(seo.twitterTitle, seo.title);
+  assert.equal(seo.twitterDescription, seo.description);
+  assert.equal(seo.twitterUrl, seo.canonical);
+  assert.ok(getSitemapPaths().includes('/explore/bca'));
+
+  const h1Matches = [...bcaHtml.matchAll(/<h1\b[^>]*>([\s\S]*?)<\/h1>/gi)];
+  assert.equal(h1Matches.length, 1, 'BCA page must have exactly one H1');
+  assert.equal(h1Matches[0][1].replace(/<[^>]+>/g, '').trim(), 'Best BCA Colleges in Indore');
+
+  const expectedBcaIds = [
+    'holkar-science',
+    'acropolis',
+    'medi-caps-university',
+    'softvision-college',
+    'sage-university',
+    'pioneer-institute',
+    'christian-eminent',
+    'gacc-indore',
+    'apj-kalam-univ',
+    'svvv-indore',
+  ];
+  const visibleProfileHrefs = [...bcaHtml.matchAll(/<a\b([^>]*)href="([^"]*)"([^>]*)>([\s\S]*?)<\/a>/gi)]
+    .filter(([, beforeHref, , afterHref]) => `${beforeHref}${afterHref}`.includes('text-left font-extrabold'))
+    .map(([, , href]) => href);
+  assert.deepEqual(visibleProfileHrefs, expectedBcaIds.map(id => `/college/${id}`));
+
+  // Fee safety: never leak generic institute-wide feePerAnnum onto BCA cards
+  const stripComments = html => html.replace(/<!--[\s\S]*?-->/g, '');
+  const cleanBcaHtml = stripComments(bcaHtml);
+  for (const staleInstituteFee of ['₹76k/year', '₹234k/year', '₹65k/year', '₹125k/year', '₹62k/year', '₹45k/year', '₹115k/year']) {
+    assert.ok(!cleanBcaHtml.includes(staleInstituteFee), `BCA list must not display generic institute-wide fee ${staleInstituteFee}`);
+  }
+  assert.ok(cleanBcaHtml.includes('BCA fee: ₹18,000 (1st Year Benchmark; confirm current fees)'));
+  assert.ok(cleanBcaHtml.includes('BCA fee: ₹3.17 Lakhs - ₹6.10 Lakhs (Total Fees)'));
+  assert.ok(cleanBcaHtml.includes('BCA fee verification pending'));
+  assert.equal(getBcaCardFeeLabel({
+    ...partnerFixture('mock-no-bca'),
+    feePerAnnum: 777000,
+  }), 'BCA fee verification pending');
+  assert.equal(getBcaCardFeeLabel({
+    ...partnerFixture('mock-pending-bca'),
+    coursesList: [{
+      name: 'Bachelor of Computer Applications [BCA]',
+      fees: '₹50,000/year',
+      sourceStatus: 'pending-direct-source',
+    }],
+  }), 'BCA fee: ₹50,000/year (Pending Verification)');
+
+  // Visible Breadcrumb & crawlable stream links
+  const breadcrumbMatch = bcaHtml.match(/<nav\b[^>]*aria-label="Breadcrumb"[^>]*>([\s\S]*?)<\/nav>/i);
+  assert.ok(breadcrumbMatch, 'BCA page must render visible Breadcrumb nav');
+  assert.ok(breadcrumbMatch[1].includes('href="/"'));
+  assert.ok(breadcrumbMatch[1].includes('href="/explore"'));
+  assert.match(breadcrumbMatch[1], /BCA/);
+  assert.match(bcaHtml, /<a\b[^>]*id="btn-back-to-streams"[^>]*href="\/explore"/i);
+  assert.match(bcaHtml, /<a\b[^>]*id="link-all-streams"[^>]*href="\/explore"/i);
+
+  // Category JSON-LD validation (CollectionPage + BreadcrumbList + ItemList, no FAQPage, no duplicates)
+  const schemaScripts = [...bcaHtml.matchAll(/<script\b([^>]*)type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/gi)];
+  for (const [, , json] of schemaScripts) {
+    assert.doesNotThrow(() => JSON.parse(json), 'Every BCA page JSON-LD script must contain valid JSON');
+  }
+  const bcaCategoryScripts = schemaScripts.filter(([, attrs]) => attrs.includes(`id="${BCA_JSON_LD_ID}"`));
+  assert.equal(bcaCategoryScripts.length, 1, 'BCA page must contain exactly one bca-category-seo-jsonld script');
+  assert.equal(schemaScripts.length, 2, 'BCA page must contain only sitewide JSON-LD and BCA category JSON-LD');
+
+  const bcaJsonLd = JSON.parse(bcaCategoryScripts[0][2]);
+  const bcaGraph = bcaJsonLd['@graph'];
+  assert.equal(bcaGraph.filter(entity => entity['@type'] === 'FAQPage').length, 0);
+  const collectionPage = bcaGraph.find(entity => entity['@type'] === 'CollectionPage');
+  const breadcrumbList = bcaGraph.find(entity => entity['@type'] === 'BreadcrumbList');
+  const itemList = bcaGraph.find(entity => entity['@type'] === 'ItemList');
+  assert.ok(collectionPage && breadcrumbList && itemList);
+  assert.equal(collectionPage.url, 'https://indorecolleges.in/explore/bca');
+  assert.equal(breadcrumbList.itemListElement.length, 3);
+  assert.equal(itemList.numberOfItems, 10);
+  assert.deepEqual(
+    itemList.itemListElement.map(item => [item.position, item.name, item.url]),
+    expectedBcaIds.map((id, index) => [
+      index + 1,
+      INDORE_INSTITUTES.find(institute => institute.id === id).name,
+      `https://indorecolleges.in/college/${id}`,
+    ]),
+  );
+  assert.deepEqual(getBcaCategoryJsonLd(INDORE_INSTITUTES, seo.description), bcaJsonLd);
+
+  // No BCA schema leakage to unrelated routes
+  for (const otherRoute of ['/', '/explore/engineering', '/explore/bba', '/explore/mba', '/explore/mca']) {
+    const otherHtml = await readPrerenderedHtml(otherRoute);
+    assert.ok(!otherHtml.includes(BCA_JSON_LD_ID), `No BCA schema leakage on ${otherRoute}`);
+  }
+
+  // On-page guide content & internal links
+  assert.ok(
+    bcaHtml.indexOf('text-left font-extrabold') < bcaHtml.indexOf('BCA Colleges in Indore – Information Guide'),
+    'BCA guidance must appear after the college listing',
+  );
+  assert.match(bcaHtml, /<h2\b[^>]*id="bca-guide-heading"[^>]*>BCA Colleges in Indore – Information Guide<\/h2>/i);
+  const bcaFaqMatches = [...bcaHtml.matchAll(/<details\b([^>]*)class="bca-faq-item group"[^>]*>/gi)];
+  assert.equal(bcaFaqMatches.length, 6, 'BCA guide must have 6 <details> sections');
+  for (const match of bcaFaqMatches) {
+    assert.doesNotMatch(match[1], /\bopen\b/i, 'BCA FAQ sections must be collapsed by default');
+  }
+
+  const bcaHrefs = getInternalAnchorHrefs(bcaHtml);
+  for (const target of [
+    '/',
+    '/explore',
+    '/explore/engineering',
+    '/explore/bba',
+    '/explore/mba',
+    '/explore/mca',
+    '/useful-information#top-entrance-exams-after-12th',
+    '/useful-information#best-certifications-courses',
+    '/useful-information#mca-career-specializations-admissions',
+    '/reviews/professional-college',
+    ...expectedBcaIds.map(id => `/college/${id}`),
+  ]) {
+    assert.ok(bcaHrefs.includes(target), `BCA page must link to ${target}`);
+  }
+
+  // Trailing-slash normalization on /explore/bca/
+  assert.equal(normalizeRoutePathname('/explore/bca/'), '/explore/bca');
+  assert.deepEqual(
+    getPageSeo('/explore/bca/', INDORE_INSTITUTES),
+    getPageSeo('/explore/bca', INDORE_INSTITUTES),
+  );
+  const bcaTrailingSsr = renderPage('/explore/bca/');
+  assert.deepEqual(bcaTrailingSsr.seo, getPageSeo('/explore/bca', INDORE_INSTITUTES));
+  assert.equal(bcaTrailingSsr.jsonLdId, BCA_JSON_LD_ID);
+  assert.deepEqual(JSON.parse(bcaTrailingSsr.jsonLd), bcaJsonLd);
+
+  const directBcaResponse = await fetch(`${baseUrl}/explore/bca`, {redirect: 'manual'});
+  assert.equal(directBcaResponse.status, 200);
+  const trailingBcaResponse = await fetch(`${baseUrl}/explore/bca/?utm=audit`, {redirect: 'manual'});
+  assert.equal(trailingBcaResponse.status, 308);
+  assert.equal(trailingBcaResponse.headers.get('location'), '/explore/bca?utm=audit');
+
+  // Homepage BCA tab lists preserved untouched
+  assert.equal(GOOGLE_LISTS_BY_TAB.BCA.length, 10);
 });
