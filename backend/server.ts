@@ -1,6 +1,5 @@
 import express from 'express';
 import path from 'path';
-import { GoogleGenAI } from '@google/genai';
 import dotenv from 'dotenv';
 import fs from 'fs';
 import nodemailer from 'nodemailer';
@@ -996,19 +995,111 @@ async function sendCollegeUpdateApprovedEmail(email: string, collegeName: string
   }
 }
 
-// Initialize Gemini Client
-let ai: GoogleGenAI | null = null;
-if (process.env.GEMINI_API_KEY) {
-  ai = new GoogleGenAI({
-    apiKey: process.env.GEMINI_API_KEY,
-    httpOptions: {
-      headers: {
-        'User-Agent': 'aistudio-build',
-      }
+function escapeEmailHtml(value: string): string {
+  return String(value)
+    .replaceAll('&', '&amp;')
+    .replaceAll('<', '&lt;')
+    .replaceAll('>', '&gt;')
+    .replaceAll('"', '&quot;')
+    .replaceAll("'", '&#39;');
+}
+
+async function sendVisitorThankYouEmail(email: string, studentName: string): Promise<{ success: boolean; error?: string }> {
+  const safeName = escapeEmailHtml(studentName || 'Student');
+  const subject = 'Thank You for Visiting Indore Colleges!';
+
+  const buildHtml = (logoHeaderHtml: string) => `
+    <div style="font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; max-width: 600px; margin: 0 auto; padding: 30px; border: 1px solid #e5e7eb; border-radius: 16px; background-color: #ffffff; box-shadow: 0 4px 12px rgba(0,0,0,0.05);">
+      ${logoHeaderHtml}
+      <div style="text-align: center; margin-bottom: 20px;">
+        <h2 style="color: #0F244C; font-size: 24px; margin: 0; font-weight: 800;">Thank You for Visiting Indore Colleges</h2>
+        <p style="color: #6b7280; font-size: 13px; margin: 6px 0 0 0;">IndoreColleges.in &bull; Admissions &amp; Campus Guidance</p>
+      </div>
+      <hr style="border: 0; border-top: 1px solid #f3f4f6; margin-bottom: 22px;" />
+      <p style="font-size: 15px; color: #111827; line-height: 1.6; margin-top: 0;">Dear <strong>${safeName}</strong>,</p>
+      <p style="font-size: 15px; color: #374151; line-height: 1.6;">
+        Thank you for visiting <strong>Indore Colleges</strong> and sharing your contact details with us. We appreciate your interest in exploring colleges and universities in Indore.
+      </p>
+      <div style="background-color: #fff7ed; border-left: 4px solid #FA6E00; border-radius: 8px; padding: 14px 18px; margin: 22px 0;">
+        <p style="margin: 0; font-size: 14px; color: #9a3412; font-weight: bold;">We're here to help</p>
+        <p style="margin: 5px 0 0 0; font-size: 13px; color: #7c2d12; line-height: 1.5;">
+          Our team has received your details and will assist you with courses, fees, admissions, and campus comparisons in Indore.
+        </p>
+      </div>
+      <p style="font-size: 14px; color: #4b5563; line-height: 1.6;">
+        Visit us anytime at <a href="${EMAIL_PUBLIC_SITE_URL}" style="color: #dc2626; font-weight: bold; text-decoration: none;">indorecolleges.in</a> or reach our helpline at <a href="tel:+919811247700" style="color: #dc2626; font-weight: bold; text-decoration: none;">+91 9811247700</a>.
+      </p>
+      <hr style="border: 0; border-top: 1px solid #f3f4f6; margin: 26px 0;" />
+      <p style="font-size: 12px; color: #9ca3af; text-align: center; margin-bottom: 0;">Warm regards,<br>The Indore Colleges Team</p>
+    </div>
+  `;
+
+  if (isSmtpConfigured()) {
+    const host = process.env.SMTP_HOST;
+    const port = process.env.SMTP_PORT;
+    const user = process.env.SMTP_USER;
+    const pass = process.env.SMTP_PASS;
+    const sender = process.env.SMTP_SENDER || 'no-reply@indorecolleges.org';
+
+    try {
+      const transporter = nodemailer.createTransport({
+        host,
+        port: Number(port) || 587,
+        secure: Number(port) === 465,
+        auth: { user, pass }
+      });
+      const { headerHtml: logoHeaderHtml, attachments: logoAttachments } = getNodemailerEmailLogoContext();
+
+      await transporter.sendMail({
+        from: `"Indore Colleges" <${sender}>`,
+        to: email,
+        subject,
+        attachments: logoAttachments,
+        html: buildHtml(logoHeaderHtml),
+      });
+
+      return { success: true };
+    } catch {
+      console.error('[Email] Visitor thank-you SMTP delivery failed.');
     }
-  });
-} else {
-  console.warn("Warning: GEMINI_API_KEY is not defined in the environment. Chat assistant will run in simulator mode.");
+  }
+
+  const apiKey = process.env.BREVO_API_KEY;
+  const senderEmail = process.env.BREVO_SENDER_EMAIL;
+  const senderName = process.env.BREVO_SENDER_NAME || 'Indore Colleges';
+
+  if (apiKey && senderEmail) {
+    try {
+      const logoHeaderHtml = getEmailLogoHeaderHtml(`${EMAIL_PUBLIC_SITE_URL}/logo.png`);
+      const response = await fetch('https://api.brevo.com/v3/smtp/email', {
+        method: 'POST',
+        headers: {
+          accept: 'application/json',
+          'api-key': apiKey,
+          'content-type': 'application/json'
+        },
+        body: JSON.stringify({
+          sender: { email: senderEmail, name: senderName },
+          to: [{ email }],
+          subject,
+          htmlContent: buildHtml(logoHeaderHtml),
+        })
+      });
+
+      if (!response.ok) {
+        const providerError = await response.text();
+        throw new Error(`Brevo API ${response.status}: ${providerError}`);
+      }
+
+      return { success: true };
+    } catch {
+      console.error('[Email] Visitor thank-you Brevo delivery failed.');
+      return { success: false, error: 'Unable to send thank-you email.' };
+    }
+  }
+
+  console.error('[Email] Visitor thank-you delivery is not configured.');
+  return { success: false, error: 'Email delivery is not configured.' };
 }
 
 async function startServer() {
@@ -1097,9 +1188,6 @@ async function startServer() {
           : ['Smart Classrooms', 'Computer Center', 'Central Library', 'Auditorium', 'Placement Cell', 'Wi-Fi Campus'],
         establishedYear: Number(cp.establishedYear) || new Date().getFullYear(),
         coordinates: { lat: 22.7196, lng: 75.8577 }, // Default central Indore
-        contactEmail: cp.contactEmail,
-        contactPhone: cp.contactPhone,
-        website: cp.website || '',
         address: cp.address || `${cp.location}, Indore`,
         coursesList: Array.isArray(cp.courses) && cp.courses.length > 0
           ? cp.courses.map((c: string) => ({
@@ -1127,7 +1215,6 @@ async function startServer() {
         brochureUrl: cp.brochureUrl || '',
         brochureFileName: cp.brochureFileName || '',
         achievements: cp.achievements || '',
-        instagram: cp.instagram || '',
         isPartnerRegistered: true
       }));
 
@@ -1328,7 +1415,7 @@ async function startServer() {
       alternatePhone: alternatePhone || '',
       instituteId,
       email: res.locals.verifiedUserEmail || (email ? email.trim().toLowerCase() : ''),
-      query: query || 'General Home Consultation',
+      query: query || 'General Callback Request',
       createdAt: new Date().toISOString()
     };
 
@@ -1349,7 +1436,7 @@ async function startServer() {
           phone: newCallback.phone,
           alternatePhone: newCallback.alternatePhone || 'None Provided',
           email: newCallback.email || 'None Provided',
-          targetedInstitute: newCallback.instituteId || 'General Inquiry / Home Page Consultation',
+          targetedInstitute: newCallback.instituteId || 'General Callback Inquiry',
           userMessage: newCallback.query || 'Wants a callback for academic consultation.'
         }
       ).catch(() => console.error('Callback email notifications failed.'));
@@ -2545,72 +2632,38 @@ async function startServer() {
     }
   });
 
-  // API Route: AI Counselor Chatbot ORB
-  app.post('/api/orb-chat', async (req, res) => {
-    const { messages } = req.body; // Array of ChatMessage
-    
-    if (!messages || !Array.isArray(messages) || messages.length === 0) {
-      return res.status(400).json({ error: 'Messages are required.' });
+  // API Route: Quick Visitor Enquiry (Orb Form)
+  app.post('/api/visitor-enquiry', async (req, res) => {
+    const rawName = typeof req.body?.name === 'string' ? req.body.name.trim() : '';
+    const rawPhone = typeof req.body?.phone === 'string' ? req.body.phone.replace(/\D/g, '') : '';
+    const rawEmail = typeof req.body?.email === 'string' ? req.body.email.trim().toLowerCase() : '';
+
+    if (!rawName || rawPhone.length !== 10 || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(rawEmail)) {
+      return res.status(400).json({ error: 'Student name, a valid 10-digit phone number, and email are required.' });
     }
 
-    const latestUserMessage = messages[messages.length - 1].text;
-
-    // Build static educational context for Indore to guide Gemini
-    const context = `
-You are "ORB", the official EduPath Academic Counselor and Advisor for Indore. Your primary duty is helping parents, students, and educators search, analyze, and select the finest schools and colleges *strictly located within Indore, Madhya Pradesh*.
-
-Indore Educational Directory Context:
-${JSON.stringify(INDORE_INSTITUTES, null, 2)}
-
-Instructions:
-1. Always maintain a warm, highly encouraging, empathetic, and professional counselor tone.
-2. Provide precise, actionable advice on the institutions listed above based on user interests (e.g. fees, boarding vs day, engineering vs medical vs management).
-3. Ground your counseling STRICTLY to schools/colleges in Indore. If the user asks about other cities, politely explain: "As the official EduPath Counselor, my expertise is focused exclusively on help and admissions for schools and colleges located inside Indore. I will gladly guide you to the excellent options we have right here in Indore!"
-4. Talk about actual locations like Bypass Road, Vijay Nagar, Simrol, Manik Bagh, or Sanwer Road when making suggestions.
-5. If parents ask about scheduling, kindly prompt them to use the "Schedule Counselling" sidebar or form available on our homepage to talk to a human expert.
-`;
-
-    // Simulate response if Gemini is not configured, to keep app fully robust and delightful
-    if (!ai) {
-      let mockReply = '';
-      const queryLower = latestUserMessage.toLowerCase();
-      if (queryLower.includes('daly') || queryLower.includes('boarding')) {
-        mockReply = `**The Daly College** is an outstanding CBSE boarding school located in the Residency Area of Indore. It was established in 1870 and offers excellent equestrian, swimming, and academic facilities. The approximate fee is ₹4,50,000 per annum. Would you like me to guide you on scheduling a counselling meeting for Daly College?`;
-      } else if (queryLower.includes('iit') || queryLower.includes('engineering') || queryLower.includes('sgsits')) {
-        mockReply = `Indore is home to world-class engineering institutions! For premier national-level education, we have **IIT Indore** in Simrol. If you are looking for state-level options, **SGSITS** in Vallabh Nagar is highly coveted. Private options like **Acropolis Institute** on Bypass Road are also excellent. What specific branch of engineering are you interested in?`;
-      } else if (queryLower.includes('school') || queryLower.includes('shishukunj') || queryLower.includes('emerald')) {
-        mockReply = `Indore has premium schools. For co-ed day schooling, **The Shishukunj International School** in Jhalaria and **Choithram School** in Manik Bagh are stellar options. For boarding, **The Emerald Heights International School** and **Daly College** are globally ranked. Let me know your preference regarding Day School or Boarding!`;
-      } else if (queryLower.includes('college') || queryLower.includes('mba') || queryLower.includes('iim')) {
-        mockReply = `For management, **IIM Indore** in Rau is a triple-accredited masterpiece offering the Integrated Program in Management (IPM). For versatile courses, **DAVV (Devi Ahilya Vishwavidyalaya)** at Takshashila Campus is a superb state university. Let me know what specific degree you are seeking!`;
-      } else {
-        mockReply = `Hello! I am **ORB**, your EduPath counseling assistant for Indore. I am here to help you navigate schools like *Daly College*, *Shishukunj*, and *Emerald Heights*, or elite colleges like *IIT Indore*, *IIM Indore*, and *SGSITS*. What level of study (schooling or college) are you planning for?`;
-      }
-
-      // Small network delay simulation
-      await new Promise(resolve => setTimeout(resolve, 600));
-      return res.json({ text: mockReply });
-    }
+    const newEnquiry: CallbackRequest & { email: string; query: string } = {
+      id: `cb-${Date.now()}`,
+      name: rawName,
+      phone: rawPhone,
+      alternatePhone: '',
+      instituteId: 'Quick Visit Orb Form',
+      email: rawEmail,
+      query: 'Submitted via floating quick visit form',
+      createdAt: new Date().toISOString()
+    };
 
     try {
-      // Map chat history to Gemini SDK format
-      const contents = messages.map((msg: any) => ({
-        role: msg.sender === 'user' ? 'user' : 'model',
-        parts: [{ text: msg.text }]
-      }));
+      const db = await getMongoDb();
+      await db.collection('callback_requests').insertOne(newEnquiry);
 
-      const response = await ai.models.generateContent({
-        model: 'gemini-3.5-flash',
-        contents: contents,
-        config: {
-          systemInstruction: context,
-          temperature: 0.7,
-        }
-      });
+      sendVisitorThankYouEmail(rawEmail, rawName)
+        .catch(() => console.error('Visitor thank-you email failed.'));
 
-      res.json({ text: response.text || "I apologize, but I could not formulate a response. Please try again." });
-    } catch (err: any) {
-      console.error("Gemini API Error in Server: ", err);
-      res.status(500).json({ error: "Gemini server error: " + err.message });
+      return res.status(201).json({ success: true });
+    } catch {
+      console.error('MongoDB visitor enquiry submission failed.');
+      return res.status(500).json({ error: 'Unable to submit your details.' });
     }
   });
 

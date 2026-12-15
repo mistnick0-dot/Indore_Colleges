@@ -399,9 +399,6 @@ export function getCollegeJsonLd(college: Institute, canonical: string, descript
       ...(college.location ? { addressLocality: college.location } : {})
     };
   }
-  if (college.contactPhone) collegeSchema.telephone = college.contactPhone;
-  if (college.contactEmail) collegeSchema.email = college.contactEmail;
-  if (college.website) collegeSchema.sameAs = [college.website];
 
   return {
     '@context': 'https://schema.org',
@@ -2972,10 +2969,27 @@ export default function App({ initialInstitutes = [] }: { initialInstitutes?: In
       {/* Floating ENQUIRE NOW Toggle Badge */}
       <div className="fixed left-0 top-1/2 -translate-y-1/2 z-40 hidden sm:block">
         <motion.button
-          whileHover={{ scale: 1.05, x: 4 }}
-          whileTap={{ scale: 0.95 }}
+          type="button"
           onClick={() => setIsAdvisorOpen(true)}
-          className="bg-red-600 hover:bg-red-700 text-white font-extrabold text-[11px] px-3.5 py-3 rounded-r-md shadow-2xl flex flex-col items-center cursor-pointer tracking-widest uppercase [writing-mode:vertical-lr]"
+          initial={{ scale: 1 }}
+          animate={{
+            scale: [1, 1.09, 1],
+            boxShadow: [
+              '0 10px 25px -5px rgba(220, 38, 38, 0.45)',
+              '0 18px 36px -4px rgba(220, 38, 38, 0.72)',
+              '0 10px 25px -5px rgba(220, 38, 38, 0.45)',
+            ],
+          }}
+          transition={{
+            duration: 1.05,
+            repeat: Infinity,
+            repeatType: 'loop',
+            ease: 'easeInOut',
+          }}
+          whileHover={{ scale: 1.12, x: 4 }}
+          whileTap={{ scale: 0.95 }}
+          style={{ transformOrigin: 'left center' }}
+          className="bg-red-600 hover:bg-red-500 text-white font-extrabold text-[11px] px-3.5 py-3 rounded-r-md flex flex-col items-center cursor-pointer tracking-widest uppercase [writing-mode:vertical-lr] ring-2 ring-red-400/50"
         >
           <span>ENQUIRE NOW</span>
         </motion.button>
@@ -2993,7 +3007,7 @@ export default function App({ initialInstitutes = [] }: { initialInstitutes?: In
         )}
       </AnimatePresence>
 
-      {/* Floating AI counselor bot bubble */}
+      {/* Floating quick student enquiry orb */}
       <OrbChatbot />
 
       {/* User Authentication & Profile Modals */}

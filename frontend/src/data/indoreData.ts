@@ -37,7 +37,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     selectionCriteria: '10+2 (or equivalent) with Physics, Chemistry, and Mathematics (PCM) from a recognized board. B.Tech admissions via DTE MP counseling (JEE Main) and institutional/management merit norms.',
     updates: [
       'Malwa Group of Institutes (MIST, MISM & MIPS) offers UG, PG, Diploma, and Pharmacy programs alongside integrated vocational/skill courses.',
-      'Featured campus placement highlights on mgiindore.com include offers up to 15.2 LPA–15.5 LPA across recruiters such as Ellucian US, Thoughtworks, and Jaro Education.'
+      'Featured campus placement highlights include offers up to 15.2 LPA–15.5 LPA across recruiters such as Ellucian US, Thoughtworks, and Jaro Education.'
     ],
     coursesList: [
       {
@@ -1827,7 +1827,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'Private University (UGC Recognized; AICTE / PCI / NCTE / BCI program approvals as applicable)',
     selectionCriteria: 'Entrance-based and merit-based admission as per university norms and applicable regulatory eligibility for each program.',
     updates: [
-      'Published annual tuition fee details on aku.ac.in list B.E. at ₹25,000/year, M.Tech at ₹30,000/year (Structural: ₹50,000/year), B.Pharm & D.Pharm at ₹60,000/year, M.Pharm at ₹70,000/year, MBA at ₹25,000/year, and MCA at ₹20,000/year.',
+      'Published annual tuition fee details list B.E. at ₹25,000/year, M.Tech at ₹30,000/year (Structural: ₹50,000/year), B.Pharm & D.Pharm at ₹60,000/year, M.Pharm at ₹70,000/year, MBA at ₹25,000/year, and MCA at ₹20,000/year.',
       'Optional university charges published for 2026–27 include bus fee (₹20,000/year), boys hostel excluding meals (₹30,000), and enrollment fee (₹500).'
     ],
     coursesList: [
@@ -2003,7 +2003,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'UGC Recognized Private University (Section 2(f)); AICTE / PCI / BCI / NCTE program approvals as applicable',
     selectionCriteria: 'Entrance-based and merit-based admission via national/state tests (JEE Main, CAT, MAT, XAT, CMAT, CLAT, GPAT, as applicable) or qualifying exam merit (mandatory Sem 1 bridge course for non-CS/non-Math B.Sc./B.Com./B.A. MCA entrants).',
     updates: [
-      'Admissions 2026–27 are open across UG, PG, diploma, and doctoral programs (admission helpline: 0731-3565036 / 93436-96063 to 67).',
+      'Admissions 2026–27 are open across UG, PG, diploma, and doctoral programs.',
       'Published 2026–27 tuition benchmarks list B.Tech at ₹1.20–4.00 Lakhs total tuition (₹1,00,000/year for B.Tech CSE), MBA at ₹90,000–1.80 Lakhs total tuition, MCA at ₹60,000/year tentative tuition (₹1,20,000 2-year sum excl. ₹2,500 reg. & exam fees), and B.Pharm at ₹2.30–3.60 Lakhs total tuition.'
     ],
     coursesList: [
@@ -2254,7 +2254,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     regulatoryApprovals: ['UGC', 'AICTE', 'PCI'],
     selectionCriteria: 'B.Tech: Passed 10+2 with Physics & Mathematics compulsory plus Chemistry/CS/Electronics/IT/Biology/IP/Biotechnology/Technical Vocational/Agriculture/Engineering Graphics/Business Studies/Entrepreneurship; minimum 45% aggregate (General) / 40% (SC/ST/OBC of MP). Admission via JEE Main, MU-SAT / MLAT, or 10+2 merit. MCA: Graduation degree (e.g., B.E./B.Tech./B.Sc./B.Com./B.A./B.Voc.) preferably with Mathematics at 10+2 or graduation level.',
     updates: [
-      'Official contact channels on medicaps.ac.in list admission@medicaps.ac.in, info@medicaps.ac.in, 0731-3111500 / 0731-3111501, and admission line +91 7969024444.',
       '2026 published fee schedules list B.Tech CSE at ~₹9.37 Lakhs total (₹2,34,250/year), MBA at ₹3.97–6.67 Lakhs total for core/specialized tracks, B.Pharm at ₹7.37 Lakhs total, and BCA at ₹3.17 Lakhs total.'
     ],
     coursesList: [
@@ -2464,7 +2463,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'UGC Recognized Private University, AIU Member',
     selectionCriteria: 'Entrance-based and merit-based admission via national/state tests (CAT, XAT, MAT, CMAT, ATMA, CUET, as applicable) or qualifying exam eligibility and interaction rounds.',
     updates: [
-      'Official contact channels on prestigeuniversity.edu.in list admissions@prestigeuniversity.edu.in, +91 7869526994, 9849975781, and administration lines +91 731-3129103 to 110.',
       'Published 2026 fee schedules list MBA at ₹5,50,000/year (₹11.00 Lakhs total tuition), Executive MBA at ₹3,40,000/year (₹6.80 Lakhs total tuition; ₹4.99 Lakhs listed for 2-year Executive track), and 5-year integrated programs at ₹4,30,000/year (₹21.50 Lakhs total tuition).'
     ],
     coursesList: [
@@ -2602,7 +2600,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'UGC Recognized (Section 2(f) & 12(B)); affiliated with DAVV as per institutional listings',
     selectionCriteria: 'Merit-based and screening admission as per applicable university/college guidelines.',
     updates: [
-      'Official contact channels on rccmindore.com list info@rccmindore.edu.in, 0731-4262100 / 0731-4262101, and +91 8818802236 / +91 8818802286 at 45, Anurag Nagar, Behind Press Complex, Indore - 452001.',
       'Undergraduate offerings include B.Com., B.B.A., B.A. / B.A. (Honours) in Mass Communication, B.C.A., and B.Sc.'
     ],
     coursesList: [
@@ -2726,7 +2723,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'UGC Recognized Deemed-to-be-University, AICTE & BCI Approved Programs, NAAC Grade A++ Accredited',
     selectionCriteria: 'Entrance-based and merit-based admission as per program norms (national/state management/law tests or qualifying exam merit and selection rounds).',
     updates: [
-      'Official contact channels on pimrindore.ac.in list PG Campus (Scheme No. 54: 0731-4012222 / 0731-4012201 / 7869999297, admission_pg@pimrindore.ac.in) and UG Campus & Department of Law (Scheme No. 74C, Vijay Nagar: 7869913304 / 7869915072, admission_ug@pimrindore.ac.in, admission_law@pimrindore.ac.in).',
       'Published fee figures vary by program, campus, and fee-regulatory schedule; confirm current session fee breakups directly with the respective admissions office.'
     ],
     coursesList: [
@@ -2879,7 +2875,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'UGC Recognized Deemed-to-be-University, AICTE Approved & NAAC Accredited',
     selectionCriteria: 'Entrance-based and merit-based admission via NMIMS-CET (or applicable non-NMIMS-CET / lateral entry routes as announced on the portal).',
     updates: [
-      'Official contact channels on indore.nmims.edu list admission.indore@nmims.edu, +91 0731-2581500/05, and +91-9303191421.',
       'Published annual fee benchmarks list B.Tech at ₹2,25,000/year and MBA Tech at ₹2,85,000–3,00,000/year.'
     ],
     coursesList: [
@@ -2958,7 +2953,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'AICTE Approved; affiliated with RGPV (engineering/diploma) as listed in institutional records',
     selectionCriteria: 'Entrance-based and merit-based admission via JEE Main / MPPET / CMAT / GATE or qualifying exam merit and MP counseling norms.',
     updates: [
-      'Official contact channels on bmcollege.ac.in list info@bmcollege.ac.in, 0731-2572131, +91-9926055906, and City Office at Orbit Mall No. 401–402, 4th Floor, A.B. Road, Indore.',
       'Published fee figures vary by program and source (such as ~₹45,600/year or ~₹91,200 total tuition for B.Tech tracks, ~₹49,500–55,000 for MBA, and ~₹38,250–76,500 for Diploma); confirm current session fees with the admissions office.'
     ],
     coursesList: [
@@ -3075,7 +3069,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     accreditations: ['NAAC Grade A+ (CGPA 3.39)', 'NBA (applicable programs)'],
     selectionCriteria: 'B.Tech: Passed 10+2 (Class XII) with Physics, Chemistry & Mathematics (PCM) and minimum 45% marks (General) / 40% (SC/ST/OBC of MP); admission via JEE Main rank through MP DTE Online Off-Campus Counseling (plus Diploma/B.Sc. lateral entry). MCA: 100% MP DTE Counseling (no management quota) with BCA/B.Sc.(CS/IT)/B.E./B.Tech.(CSE/IT) or graduation with Mathematics at 10+2 or UG. MBA/Pharmacy via CMAT / GPAT & counseling norms.',
     updates: [
-      'Official contact channels on cdgi.edu.in list info@cdgi.edu.in, admission@cdgi.edu.in, +91 731 4243600, and +91 9981651000 / 9981621000.',
       'CDGI holds NAAC A+ accreditation (CGPA 3.39) and offers UG, PG, and diploma programs across engineering, pharmacy, management, commerce, computer applications, and law.'
     ],
     coursesList: [
@@ -3346,7 +3339,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'UGC Recognized University Teaching Institute (DAVV), AICTE Approved Programs',
     selectionCriteria: 'Entrance-based and merit-based admission via JEE Main / MP DTE counseling (B.Tech), GATE (M.Tech), CAT/CMAT/MAT & selection rounds (MBA Tech Mgmt), or DAVV admission schedules.',
     updates: [
-      'Official contact channels on ietdavv.edu.in list 0731-2361116 / 2361117 at Khandwa Road, Indore - 452017, with Dr. Pratosh Bansal as Director and Dr. Paresh Atri as Administrative Officer.',
       '2026–27 B.Tech schedule lists ₹47,750 (odd semester) and ₹42,750 (even semester) — ₹90,500/year (~₹3.62 Lakhs over 4 years, plus separate exam/caution/hostel charges as applicable); 2026–27 placement reports note early offers up to INR 34 LPA alongside ~INR 7.51–7.72 LPA average CTC.'
     ],
     coursesList: [
@@ -3480,7 +3472,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'AICTE Approved, NBA & NAAC Accredited; affiliated with RGPV as listed in institutional records',
     selectionCriteria: 'Entrance-based and merit-based admission via JEE Main / MP DTE counseling (B.Tech), GATE / DTE (M.Tech), or applicable working-professional / qualifying eligibility norms.',
     updates: [
-      'Official contact channels on ies.ipsacademy.org list admission.ies@ipsacademy.org, principal.ies@ipsacademy.org, +91-731-4014601 / 4014600, and IPS Academy central inquiry lines.',
       'Published 2026 fee listings indicate ~₹1,25,000/year for B.Tech tracks and ~₹85,000/year for M.E./M.Tech tracks; confirm exact branch-wise current fees with the admissions office.'
     ],
     coursesList: [
@@ -3595,7 +3586,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     accreditations: ['NAAC Accredited', 'NBA (CSE, ECE, EEE, ME, AI & ML)'],
     selectionCriteria: 'B.Tech: Passed 10+2 with Physics & Mathematics compulsory plus Chemistry/Biotechnology/CS/Biology, minimum 45% aggregate in PCM (40% SC/ST of MP), minimum age 17 years as of Dec 31; admission via JEE Main / MP DTE online counselling (Lateral entry via LEET). M.Tech via GATE / MP DTE; MBA via CAT/MAT/CMAT/MP MET.',
     updates: [
-      'Official contact channels on lnctindore.edu.in list admissions@lnctindore.com, info@lnctindore.com, +91 9752410850, and +91 9752410847 at Bhawrasala, Reoti Range, Sanwer Road, Indore - 453555.',
       'Published 2025–26 placement summaries list highest offers up to INR 32 LPA and average packages around INR 8.5 LPA across 350+ recruiters.'
     ],
     coursesList: [
@@ -3695,7 +3685,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'AICTE Approved; confirm campus-specific affiliation and program details with the institute',
     selectionCriteria: 'Entrance-based and merit-based admission as per applicable counseling and institutional guidelines.',
     updates: [
-      'LNCT Group contact directory lists 7440777666 and indorelnct@lnct.ac.in for LNCT (Bhopal) Indore Campus; confirm campus-specific course offerings and current fees directly with the institute.',
       'Published fee figures vary by program and source (such as ~₹80,000/year for B.Tech and ~₹68,000/year for MBA in prior listings); verify current session fees before applying.'
     ],
     coursesList: [
@@ -3801,7 +3790,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'AICTE Approved; affiliated with RGPV as listed in institutional records',
     selectionCriteria: 'Entrance-based and merit-based admission via JEE Main / MP DTE counseling or qualifying exam eligibility norms.',
     updates: [
-      'Official contact channels on patelcollege.com list admissionindore@patelcollege.com, Mr. Deepak Bhonde (8518888441), and Indore campus lines.',
       'Published fee figures vary by program and source (such as ~₹68,000/year or ~₹1.08–2.16 Lakhs total tuition for B.Tech tracks, ~₹62,000–1.20 Lakhs for M.Tech, ~₹45,600–91,200 for MBA, ~₹40,000 for MCA, and ~₹28,000–90,000 for Diploma); confirm current session fees with the admissions office.'
     ],
     coursesList: [
@@ -3939,8 +3927,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     accreditations: ['NBA (CSE, ECE, EE, ME)'],
     selectionCriteria: 'B.Tech: Passed 10+2 with Physics & Mathematics compulsory plus Chemistry/Biotechnology/Technical Vocational subjects, minimum 45% (General) / 40% (Reserved per MP DTE); admission via JEE Main / MP DTE counseling and direct/institutional quota (plus Diploma lateral entry). M.Tech via GATE / DTE; B.Des via 10+2 & design norms.',
     updates: [
-      'Official contact channels on piemr.edu.in list admission@piemr.edu.in, info@piemr.edu.in, director@piemr.edu.in, 0731-4013333 / 0731-4013329, and 78699 99299 / 78699 99297 at Prestige Vihar, Scheme No. 74C, Vijay Nagar, Indore - 452010.',
-      'Published fee schedules on piemr.edu.in list B.Tech annual fees around ₹1,07,500–₹1,16,000/year (with ₹68,600–₹77,900 also shown in fee tables), M.Tech at ₹60,000–₹71,000/year, and B.Design at ₹1,98,000/year; confirm exact current branch fees with admissions.'
+      'Published fee schedules list B.Tech annual fees around ₹1,07,500–₹1,16,000/year (with ₹68,600–₹77,900 also shown in fee tables), M.Tech at ₹60,000–₹71,000/year, and B.Design at ₹1,98,000/year; confirm exact current branch fees with admissions.'
     ],
     coursesList: [
       {
@@ -4045,7 +4032,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'UGC Autonomous Institute, AICTE Approved, Affiliated to DAVV, NAAC Grade A++ Accredited',
     selectionCriteria: 'Entrance-based and merit-based admission via CMAT / MP DTE centralized counseling (or College Level Counselling on graduation marks for MBA), and 10+2 merit for UG programs.',
     updates: [
-      'Official contact channels on ibmr.ipsacademy.org list office.ibmr@ipsacademy.org, director.ibmr@ipsacademy.org, 0731-4014784 / 0731-4014776, and admission helplines 9111009161 / 9926676161 at IPS Academy Knowledge Village, Rajendra Nagar, A.B. Road, Indore - 452012.',
       '2026–27 AFRC regulated fee for MBA (Core) is ₹69,000/semester (₹1,38,000/year; ₹2,76,000 total for 4 semesters), while BBA and B.A. (Economics) total 3-year fees are listed around ₹2.73 Lakhs (~₹91,000/year).'
     ],
     coursesList: [
@@ -4160,7 +4146,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'UGC Recognized University Teaching Department (DAVV), AICTE Approved Programs, NAAC A+ Accredited University',
     selectionCriteria: 'Entrance-based admission via CUET-PG (for 2-year MBA) and CUET-UG (for 5-year Integrated MBA) followed by DAVV centralized counseling/selection norms.',
     updates: [
-      'Official contact channels on dauniv.ac.in/ims and ims.dauniv.ac.in list 0731-2439300, directorimsdavv@gmail.com, and Dr. Deepak Shrivastava as Professor & Director (ds.ims@dauniv.ac.in, +91 9425480905).',
       '2026–27 DAVV CUET-PG brochure lists 2-year MBA programme fee around ₹81,004/year (₹1,62,008 total across 2 years, plus semester service/alumni/caution/hostel charges where applicable); placement summaries report average packages around INR 5.10–6.50 LPA and highest offers up to INR 10.00–18.50 LPA.'
     ],
     coursesList: [
@@ -4301,7 +4286,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'UGC Autonomous Institute, AICTE Approved, NAAC Grade A Accredited, Affiliated to DAVV Indore & RGPV Bhopal',
     selectionCriteria: 'Entrance-based and merit-based admission via CMAT / MP DTE centralized counseling (for MBA), MP DTE centralized online off-campus counseling based on qualifying graduation merit / NIMCET norms as applicable (CMAT not applicable; for MCA), and MP Higher Education / qualifying 10+2 merit (for BBA, BCA & B.Sc.).',
     updates: [
-      'Official contact channels on svimi.org list svimi@svimi.org, admission@svimi.org, director@svimi.org, toll-free 18002332601, phone +91-731-2780011 / 2789925, and admission inquiry numbers 9329912587 (UG), 9329912582 (MBA), and 9329912586 (MCA).',
       'Mandatory disclosure & 2026–27 AFRC/SVIMS fee schedules list annual tuition around ₹60,000–₹86,000/year for MBA (Dual Specialization: ₹86,000/yr; Financial Admin: ₹72,500–₹81,000/yr; Marketing Mgmt: ₹60,000/yr), ₹55,000/year (₹27,500/sem; ₹1,10,000 total + ₹1,500 refundable caution) for 2-year MCA, ₹60,000–₹75,000/year for BBA, and ₹40,000–₹40,500/year for BCA, B.Sc., and M.Sc. (CS); 5-year Integrated MCA (60 seats) fee is pending verification.'
     ],
     coursesList: [
@@ -4445,8 +4429,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'AICTE Approved, Affiliated to Devi Ahilya Vishwavidyalaya (DAVV)',
     selectionCriteria: 'Entrance-based and merit-based admission via CMAT / MP DTE centralized counseling (or qualifying bachelor\'s degree with minimum 50% marks as per state norms).',
     updates: [
-      'Official contact channels on gsimr.co.in list web.gsimr@gmail.com, +91-9644843709, +91-9893389909, and +91-9630041579 / 8602148118 at MR-10, Scheme No. 54, Vijay Nagar, Indore - 452010.',
-      'Published MBA fee schedule on gsimr.co.in lists ₹36,750 per semester (₹73,500/year; ₹1,47,000 total tuition across 4 semesters, plus ₹1,000 registration, ₹1,500 refundable caution money, and ₹1,000/sem placement fee in 3rd & 4th semesters).'
+      'Published MBA fee schedule lists ₹36,750 per semester (₹73,500/year; ₹1,47,000 total tuition across 4 semesters, plus ₹1,000 registration, ₹1,500 refundable caution money, and ₹1,000/sem placement fee in 3rd & 4th semesters).'
     ],
     coursesList: [
       {
@@ -4528,7 +4511,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'UGC Recognized University Teaching Department (DAVV), AICTE Approved Programs, NAAC A+ Accredited University',
     selectionCriteria: 'Entrance-based admission via CUET-UG (for Integrated MBA, 5-year Integrated MCA [Group C: English, Physics, Chemistry & Mathematics], Integrated M.Tech, and B.Com. Hons.) and CUET-PG (for 2-year MBA programs) followed by DAVV centralized counseling.',
     updates: [
-      'Official contact channels on dauniv.ac.in/iips and iips.edu.in list director@iips.edu.in, 0731-2527532, Dr. Yamini Karmarkar as Director (yamini.karmarkar@iips.edu.in, +91 9826022674), and Mr. Y. S. Bawal as Administrative Officer (+91-9285000362).',
       'Published DAVV CUET brochures list programme tuition fees around ₹68,200/year (₹1,36,400 total for 2-year MBA tracks), ₹86,500/year for 2026–27 5-year Integrated MCA (90 seats; no 2-year standalone MCA; Yr 1 all-in ₹98,450 Boys / ₹98,010 Girls incl. services, caution & alumni), ₹44,550/semester (₹89,100/year) for Integrated M.Tech / Integrated MBA, and ₹28,050/semester (₹56,100/year) for B.Com. (Hons.), plus semester service/exam/caution/alumni charges.'
     ],
     coursesList: [
@@ -4652,8 +4634,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'AICTE Approved, Recognized by AIU (Association of Indian Universities — MBA Equivalent), NBA Accredited',
     selectionCriteria: 'Entrance-based admission via CAT / XAT / CMAT / MAT / GMAT score followed by Case Analysis / Group Discussion and Personal Interview.',
     updates: [
-      'Official contact channels on jaipuria.ac.in/indore list indore@jaipuria.ac.in, 0731-3069300 / 3069309, and admission lines +91 97525 93334 / 93335 / 93337 at Dakachya, Indore-Dewas Highway, Near Shipra Naka, Indore - 453771.',
-      'Published PGDM fee schedule on jaipuria.ac.in/indore/fees lists Year 1 at ₹6,80,000 and Year 2 at ₹6,70,000 (₹13,50,000 total programme fee payable in 6 installments, plus ₹15,000 refundable security deposit and ₹1,15,000/year optional AC double hostel); 2026 placements reported 97% placement rate with highest CTC of INR 24.11 LPA (INR 36.64 LPA international in 2025) and top-50% average of INR 11.08 LPA.'
+      'Published PGDM fee schedule lists Year 1 at ₹6,80,000 and Year 2 at ₹6,70,000 (₹13,50,000 total programme fee payable in 6 installments, plus ₹15,000 refundable security deposit and ₹1,15,000/year optional AC double hostel); 2026 placements reported 97% placement rate with highest CTC of INR 24.11 LPA (INR 36.64 LPA international in 2025) and top-50% average of INR 11.08 LPA.'
     ],
     coursesList: [
       {
@@ -4760,7 +4741,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'Approved by Bar Council of India (BCI), constituent of SVKM\'s NMIMS (Deemed-to-be-University)',
     selectionCriteria: 'Entrance-based admission via CLAT / NLAT (as applicable per NMIMS admission cycle) and qualifying 10+2 eligibility norms.',
     updates: [
-      'Official contact channels on indore.nmims.edu list admission.indore@nmims.edu, +91 0731-2581500/05, and +91-9303191421 at Off Super Corridor, Bada Bangarda, Tehsil: Hatod, Indore - 453112.',
       'Published fee benchmarks for NMIMS Indore Law programs list around ₹2,00,000/year (~₹10.00 Lakhs total for 5 years, excluding hostel/transport/caution charges); placement summaries report SOL packages around INR 5.86–7.20 LPA with recruiters including Khaitan & Co., Trilegal, EXL Service, Tech Mahindra, Piramal, and Tata.'
     ],
     coursesList: [
@@ -4849,7 +4829,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'Recognized by National Medical Commission (NMC), Affiliated to Malwanchal University',
     selectionCriteria: 'Entrance-based admission via NEET-UG (for MBBS) and NEET-PG (for MD/MS) followed by applicable counseling and regulatory eligibility norms.',
     updates: [
-      'Official contact channels on indexmedicalcollege.in list medical@indexgroup.co.in, deanmed@indexgroup.co.in, 0731-4013600 / 4013604, and admission contacts Dr. Pawan Bhambani (+91 97525-38454) and Bharat Bharti (+91 98932-77382) at Index City, Near Khudel, Nemawar Road, NH-59A, Indore - 452016.',
       'Published fee benchmarks vary by programme, clinical vs. non-clinical branch, and counseling year; confirm exact current session tuition, hostel, and caution fees directly with admissions.'
     ],
     coursesList: [
@@ -4978,7 +4957,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'Recognized by National Medical Commission (NMC), Affiliated to MPMSU (Madhya Pradesh Medical Science University), Jabalpur',
     selectionCriteria: 'Entrance-based admission via NEET-UG followed by MCC (All India Quota 15%) & MP DME (State Quota 85%) counseling, and NEET-PG for MD/MS.',
     updates: [
-      'Official contact channels on mgmmcindore.in list dean.ind@mp.gov.in, 0731-2527383 / 2527679, and anti-ragging helpline 18001805522.',
       'MBBS annual tuition is ₹1,00,000/year (+ ₹4,000/year student union fund = ₹1,04,000 annual recurring fee, plus one-time refundable deposits at admission and separate hostel charges); 2026 Round 2 closing ranks reported ~5,316 (AIQ Open) and ~12,006 (MP State UR).'
     ],
     coursesList: [
@@ -5090,8 +5068,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'Approved by NCISM (National Commission for Indian System of Medicine), Ministry of AYUSH; Affiliated to MPMSU Jabalpur',
     selectionCriteria: 'Entrance-based admission via NEET-UG (for BAMS) and AIAPGET / applicable PG entrance norms followed by MP AYUSH centralized counseling.',
     updates: [
-      'Official contact channels on shubhdeep.com list info@shubhdeep.com, samch.indore@yahoo.com, mobile 9893703838, and City Office at 303, Starlit Tower, Y.N. Road, Indore - 452003.',
-      'Published fee schedules on shubhdeep.com list BAMS tuition at ₹2,47,200/year (+ ₹15,000/year bus fee and ₹5,000 one-time caution money) and M.D. (Ayurveda) across 5 subjects (25 seats) at ₹2,06,000/year (+ ₹12,000/year bus fee and ₹5,000 one-time caution money); confirm current session counseling fees directly with the college.'
+      'Published fee schedules list BAMS tuition at ₹2,47,200/year (+ ₹15,000/year bus fee and ₹5,000 one-time caution money) and M.D. (Ayurveda) across 5 subjects (25 seats) at ₹2,06,000/year (+ ₹12,000/year bus fee and ₹5,000 one-time caution money); confirm current session counseling fees directly with the college.'
     ],
     coursesList: [
       {
@@ -5177,7 +5154,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'Recognized by National Medical Commission (NMC), Affiliated with Sri Aurobindo University (SAU)',
     selectionCriteria: 'Entrance-based admission via NEET-UG (for MBBS/BDS), NEET-PG (for MD/MS), and NEET-SS (for DM/M.Ch.) followed by applicable counseling.',
     updates: [
-      'Official contact channels on saimsonline.com and sriaurobindouniversity.edu.in list help@saimsonline.com, admission@sriaurobindouniversity.edu.in, 0731-4231000 / 4231100 / 4788900, and helpline +91 9993 102 102.',
       'Published fee benchmarks vary by quota, specialization, and counseling year; confirm current session tuition, hostel, and caution fees directly with the admissions cell.'
     ],
     coursesList: [
@@ -5308,7 +5284,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'Private Design Training & Student-Support Centre (confirm university-linked registration & degree/diploma terms prior to enrollment)',
     selectionCriteria: 'Application, portfolio/aptitude review, and personal interaction as applicable per program.',
     updates: [
-      'Official contact channels on cindrebay.com/indore list indore@cindrebay.com, +91 896 241 2826, +91 781 882 0820, and +91 989 577 6441 (Mon–Sat, 9 AM to 6 PM) at 201, 2nd Floor, 340-F, AD, A.B. Road, Scheme No. 74C, Vijay Nagar, Indore - 452010.',
       'Published Indore portal guidance notes that Cindrebay Indore operates as a private design training and student-support centre; confirm current session fee schedules, university-linked registration details, and placement assistance terms directly with the centre.'
     ],
     coursesList: [
@@ -5396,7 +5371,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'AICTE Approved; Affiliated to RGPV Bhopal and DAVV Indore',
     selectionCriteria: 'Entrance-based and merit-based admission via JEE Main / MP DTE counseling (B.Tech), GATE / MPPET (M.Tech), or CAT / CMAT / counseling norms (MBA).',
     updates: [
-      'Official contact channels on mitindore.co.in list Indore-Dewas Bypass Road, Gram Nipaniya, Indore - 452016 with phones 0731-2810001-8, +91 95227 22722, and +91 81090 10965; admissions are open for Batch 2026–27.',
+      'Admissions are open for Batch 2026–27.',
       'Confirm current session fee schedules directly with the MIT Indore admissions office as published branch-wise fee tables vary across portals.'
     ],
     coursesList: [
@@ -5491,7 +5466,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'UGC Recognized, Affiliated to Devi Ahilya Vishwavidyalaya (DAVV)',
     selectionCriteria: 'Merit-based and qualifying exam eligibility admission as per DAVV university and college admission norms.',
     updates: [
-      'Official contact channels on softvision.co.in/contact list info@softvision.co.in, general enquiries +91 9009571860, Management/Commerce/Arts (+91 9109175107 / 9109175108), Computer Science (+91 9109175109), and Biosciences (+91 9109175110) at Ring Road, World Cup Square, Pipliyahana, Indore - 452001.',
       'Published fee benchmarks vary across portals and academic sessions; confirm exact current session tuition, transport, and scholarship terms directly with the admissions office.'
     ],
     coursesList: [
@@ -5608,7 +5582,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'UGC Recognized, Affiliated to Devi Ahilya Vishwavidyalaya (DAVV)',
     selectionCriteria: 'Merit-based and qualifying exam eligibility admission as per DAVV university and college admission norms.',
     updates: [
-      'Official contact details on alexiacollege.com list Prabhat Kiran Parisar, 25, Press Complex, A.B. Road, Indore, phone 0731-4047400, mobile 88890 35888, and email alexiacollege@yahoo.com.',
       'Published total fee benchmarks vary by course and portal (such as ~₹75,000–1,05,000 total for 3-year B.Com, ~₹1,05,000 total for 3-year BBA, ~₹60,000 total for 2-year MSW, and ~₹56,000 total for 1-year PGDCA); confirm exact current session fees directly with the college.'
     ],
     coursesList: [
@@ -5704,7 +5677,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'Government College, UGC Recognized (Section 2(f) & 12(B)), Affiliated to Devi Ahilya Vishwavidyalaya (DAVV)',
     selectionCriteria: 'MP Higher Education online centralized e-Pravesh merit/counseling (or applicable CMAT/MP-MAT/entrance norms for MBA) as per DAVV and MP government guidelines.',
     updates: [
-      'Official contact details on sabvgacc.in/contact.aspx list A.B. Road, Near Bhawarkua Square, Indore - 452017, phone 0731-2460579, and email principalgaccindore@rediffmail.com.',
       'Government-regulated UG/PG/diploma fee structures under MP Higher Education / DAVV vary by course and self-finance vs. regular quota (such as ~₹7,066–₹15,066 total for BA/B.Com tracks, ~₹47,066 total for BBA, and ~₹83,142 total for 2-year MBA); confirm exact current session fees via e-Pravesh / college office.'
     ],
     coursesList: [
@@ -5830,7 +5802,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'Affiliated to Devi Ahilya Vishwavidyalaya (DAVV); confirm current regulatory approvals directly with the institute',
     selectionCriteria: 'Merit-based and entrance/screening admission as applicable per course and DAVV / state guidelines.',
     updates: [
-      'Directory listings for RIMS Indore (website radiantindore.com; email info@radiantindore.com; phones 9755534000 / 9111531234) show Nipania (Indore–Dewas Bypass Road, near Phoenix Citadel Mall) as well as earlier Sector-A, Bakhtawar Ram Nagar records; verify current campus address and session fees directly with the institute.',
+      'Directory listings for RIMS Indore show Nipania (Indore–Dewas Bypass Road, near Phoenix Citadel Mall) as well as earlier Sector-A, Bakhtawar Ram Nagar records; verify current campus address and session fees directly with the institute.',
       'Published fee figures vary widely by programme, track, and source (such as ~₹39,000–₹5,37,000 across UG/PG/MBA/BBA/B.Com/BCA/MSW/BA listings); confirm exact current session tuition and additional charges before applying.'
     ],
     coursesList: [
@@ -5942,7 +5914,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'AICTE Approved (for applicable programs), Affiliated to Devi Ahilya Vishwavidyalaya (DAVV)',
     selectionCriteria: 'Merit-based and entrance-based admission (such as CMAT / CAT / XAT / MAT / DTE counseling for MBA/PGDM and qualifying 10+2 merit for UG programs).',
     updates: [
-      'Official contact channels on pioneerinstitute.net list pioneer@pioneerinstitute.net, phones 0731-2570645 / 0731-2550866, and campus address at Sector-R, Near Bombay Hospital, Ring Road, Mahalaxmi Nagar, Indore - 452010.',
       'Published fee benchmarks vary by course, duration, and source (such as ~₹1.12–2.54 Lakhs total for MBA/PGDM tracks, ~₹1.32–1.34 Lakhs total for BBA, ~₹1.14–1.16 Lakhs total for BCA, and ~₹49,500–72,000 total for B.Com); confirm exact current session tuition and additional charges directly with the institute.'
     ],
     coursesList: [
@@ -6058,7 +6029,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'Affiliated to Devi Ahilya Vishwavidyalaya (DAVV); confirm current regulatory approvals & autonomy status directly with the college',
     selectionCriteria: 'Merit-based and applicable entrance/counseling admission as per DAVV university and college admission guidelines.',
     updates: [
-      'Official contact details on christianeminent.com/public-information list F-7, Ravi Shankar Shukla Nagar, HIG Main Road, Indore - 452011, phone +91-9826974678, and email director@christianeminent.com.',
       'Published fee figures vary widely across portals and courses (such as ~₹25,000/year to ₹81,500/year or ~₹55,500–₹2,42,000 total depending on program/duration); confirm exact current session tuition and additional charges directly with the college.'
     ],
     coursesList: [
@@ -6178,7 +6148,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'Government Autonomous College, NAAC Accredited, Affiliated to Devi Ahilya Vishwavidyalaya (DAVV)',
     selectionCriteria: 'Centralized MP Higher Education online e-Pravesh merit/counseling based on qualifying exam percentage and applicable university/government norms.',
     updates: [
-      'Official contact channels on collegeholkar.org list A.B. Road, Near Bhawarkua Square, Indore - 452001, phone 0731-2464074, and email principalhsc@rediffmail.com.',
       'Government-regulated UG/PG/PGDCA fees under MP Higher Education / DAVV vary by course and quota (such as ~₹14,000–₹18,000/year benchmarks for B.Sc. and BCA, and ~₹16,000/year for M.Sc.); confirm exact current session fees via e-Pravesh or the college office.'
     ],
     coursesList: [
@@ -6308,7 +6277,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'AICTE Approved; Affiliated to Devi Ahilya Vishwavidyalaya (DAVV) and RGPV Bhopal (as applicable)',
     selectionCriteria: 'Merit-based and entrance/counseling admission (CMAT / MP DTE counseling for MBA, MP DTE online off-campus counseling based on qualifying graduation merit / NIMCET norms for MCA, and qualifying exam merit for UG programs) as per university and state norms.',
     updates: [
-      'Official contact details on srgpgpi.in/contact-us list Scheme No. 54, Near Bombay Hospital, A.B. Road, Indore - 452010, phone 0731-2556030, mobile 9630451460, and email srgpgpi@gmail.com; admissions are open for the 2026–27 session.',
+      'Admissions are open for the 2026–27 session.',
       'Published fee figures include AFRC MP 2025–26 & 2026–27 statutory MCA tuition of ₹40,000/year (₹20,000/semester; ₹80,000 2-year total excl. RGPV/exam charges), alongside portal figures around ~₹55,000/year or ~₹70,000 total for MBA tracks, ~₹1.17 Lakhs total or ₹48,000/year for BBA, ~₹84,420 total or ₹42,000/year for BCA, and ~₹45,000 total for B.Com.; confirm exact current session charges directly with the institute.'
     ],
     coursesList: [
@@ -6411,8 +6380,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'Bar Council of India (BCI) Approved, Affiliated to Devi Ahilya Vishwavidyalaya (DAVV)',
     selectionCriteria: 'Entrance-based and merit-based admission via IILET (Indore Institute of Law Entrance Test) / CLAT / LSAT / qualifying exam norms and personal interaction as applicable.',
     updates: [
-      'Official contact details on indoreinstituteoflaw.org/contact.php list Gendalal Bam Parisar, Opp. IIM, Rau Pithampur Road, Indore (City Office: Orbit Mall, 425–426, A.B. Road, Indore - 452010), phone +91 9977019777 (and +91 9425318618 / 9977032777), and email indoreinstituteoflaw@gmail.com.',
-      'Published fee structure on indoreinstituteoflaw.org/fee-structure.php lists annual tuition of ₹2,10,000 for 5-year B.A. LL.B. (Hons.) / B.B.A. LL.B. (Hons.) (₹10,50,000 total tuition; ₹3,60,000/year tuition for Global & Transnational Studies track), ₹48,000/year tuition for 3-year LL.B., and ₹57,000/year tuition for LL.M. (excluding one-time registration, application, exam, uniform, and optional bus/hostel fees).'
+      'Published fee structure lists annual tuition of ₹2,10,000 for 5-year B.A. LL.B. (Hons.) / B.B.A. LL.B. (Hons.) (₹10,50,000 total tuition; ₹3,60,000/year tuition for Global & Transnational Studies track), ₹48,000/year tuition for 3-year LL.B., and ₹57,000/year tuition for LL.M. (excluding one-time registration, application, exam, uniform, and optional bus/hostel fees).'
     ],
     coursesList: [
       {
@@ -6486,7 +6454,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'AICTE Approved (historical/directory listing); B.E./B.Tech associated with RGPV and MBA with DAVV — confirm current status directly',
     selectionCriteria: 'Entrance-based and merit-based admission (such as JEE Main / MP DTE counseling for B.E./B.Tech and CMAT / CAT / counseling norms for MBA) as per applicable guidelines.',
     updates: [
-      'Directory records for Rishi Raj Institute of Technology list Bhavrasla, Behind SAIMS Hospital, Sanwer Road, Indore - 453331, phones 0731-4254100 / 4254101, and email director@ritindore.org; no standalone active official college domain was confirmed in current search results.',
       'Published fee benchmarks across portals list total tuition around ₹1.74–2.32 Lakhs for 4-year B.E./B.Tech tracks (~₹58,000/year benchmark on a ₹2.32L/4-yr basis), ₹1.20 Lakhs total for 2-year M.E./M.Tech, and ₹75,000 total for 2-year MBA; verify current session availability and fees directly before applying.'
     ],
     coursesList: [
@@ -6565,7 +6532,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'Affiliated to Devi Ahilya Vishwavidyalaya (DAVV); confirm course-specific regulatory approvals directly with the college',
     selectionCriteria: 'Merit-based and entrance/selection admission (such as qualifying exam merit for UG programs and CAT / MAT / CMAT / qualifying selection norms for MBA) as per DAVV and college guidelines.',
     updates: [
-      'Official contact details on gsbl.in/contact list Nipania Bypass, Before Omaxe-1 Township, Next to Sheraton Hotel, Opposite Gurudwara, Indore - 452001, general enquiry +91 8120000470, department lines (+91 9109150511 / 7400552204 / 6232007726 / 9109185566), and email gsb.academia@gmail.com; admissions are open for 2026–27.',
+      'Admissions are open for 2026–27.',
       'Published fee benchmarks vary across portals and courses (such as ~₹95,500 total for 2-year MBA, ~₹4.07–4.82 Lakhs total for 3-year BBA tracks, ~₹2.24 Lakhs total for 3-year BCA, ~₹2.39–3.14 Lakhs total for B.Com tracks, and ~₹1.10–6.23 Lakhs total across law tracks); confirm exact current session tuition and additional charges directly with the college.'
     ],
     coursesList: [
@@ -6671,7 +6638,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     accreditations: ['NAAC Grade A'],
     selectionCriteria: 'B.Tech: Passed 10+2 with Physics & Mathematics compulsory plus Chemistry/Biology/Biotechnology/CS, minimum 45% aggregate (General) / 40% (Reserved categories); admission via JEE Main / MP DTE counseling or Class 12 merit per state guidelines. MBA, BBA, B.Pharm & Law via applicable entrance/merit norms.',
     updates: [
-      'Official contact channels on skitm.in list Near Ralamandal Sanctuary, Tillore Khurd, Indore - 452020, phones +91 9770907100 / +91 9770907103 / 0731-2995584-86, and email info@skitm.in; admissions are open for the 2026–27 session.',
+      'Admissions are open for the 2026–27 session.',
       'Published fee benchmarks vary across portals and courses (such as ~₹1.80–3.20 Lakhs total for 4-year B.Tech, ~₹1.20 Lakhs total for 2-year MBA, ~₹1.90 Lakhs total for 3-year BBA, ~₹3.60 Lakhs total for 4-year B.Pharm, and ~₹1.20–3.25 Lakhs total across law programs); confirm exact current session tuition and additional charges directly with the institute.'
     ],
     coursesList: [
@@ -6788,7 +6755,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'AICTE & DTE Approved; Affiliated to Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal',
     selectionCriteria: 'Entrance-based and merit-based admission via JEE Main / MPPET / MP DTE counseling (B.E./B.Tech), GATE (M.E./M.Tech), CAT / CMAT / ATMA / MP counseling norms (MBA), or qualifying exam eligibility.',
     updates: [
-      'Official contact channels on astral.ac.in/contact list Kailod Kartal Bypass Road, Indore - 452020, phone +91-9229-20-5555, office lines 0731-6450155 / 6457555, and email info@astral.ac.in.',
       'Published fee benchmarks vary across portals and courses (such as ~₹91,200–₹1,82,000 total for 4-year B.E./B.Tech, ~₹40,100–₹1,60,000 total for 2-year MBA/PGDM, ~₹62,000–₹1,24,000 total for 2-year M.E./M.Tech, ~₹91,200 total for MCA, and ~₹36,000–₹72,000 total for Diploma); confirm exact current session tuition and additional charges directly with the institute.'
     ],
     coursesList: [
@@ -6886,7 +6852,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'AICTE Approved; Affiliated to Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV), Bhopal (and DAVV where applicable)',
     selectionCriteria: 'Entrance-based and merit-based admission via JEE Main / MP DTE counseling (B.Tech/B.E.), GATE (M.E./M.Tech), CMAT / counseling norms (MBA), or qualifying exam eligibility.',
     updates: [
-      'Official contact channels on svce.vivekanandgroup.com and vivekanandgroup.com list Vivekanand Knowledge City, Khandwa Road, Near Toll Naka, Indore - 452020, phone 07324-405000 (and 7879830112 / 7771011933 / +91 90909 90909), and email info@svceindore.ac.in; admissions are open for AY 2026–27.',
+      'Admissions are open for AY 2026–27.',
       'Published fee benchmarks vary across portals and courses (such as ~₹2.28 Lakhs total for 4-year B.E./B.Tech, ~₹1.38 Lakhs total for 2-year MBA, ~₹1.24 Lakhs total for 2-year M.E./M.Tech, and ~₹72,000 total for 3-year Diploma/Polytechnic); confirm exact current session tuition and additional charges directly with the institute.'
     ],
     coursesList: [
@@ -6980,7 +6946,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'AICTE & UGC Approved (as applicable by program); Affiliated to Devi Ahilya Vishwavidyalaya (DAVV)',
     selectionCriteria: 'Entrance-based and merit-based admission via CAT / CMAT / CET / counseling or qualifying exam eligibility norms as applicable per program.',
     updates: [
-      'Directory and portal listings for IMI Indore list Khandwa Road (Datoda), Opp. Chokhi Dhani, Indore - 452020, phone 9717265930 (and 0731-3005323), email info@imi.ac.in, and website imi.ac.in.',
       'Published fee figures vary widely across portals and courses (such as ~₹39,000–₹1,60,000 for MBA tracks, ~₹1,45,000–₹2,54,000 for PGDM, ~₹35,000–₹90,000 for BBA, ~₹30,000–₹48,000 for B.Com, and ~₹36,000–₹1,00,000 for law programs); confirm exact current session fees and approvals directly with the institute.'
     ],
     coursesList: [
@@ -7078,7 +7043,6 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'AICTE Approved (as listed in directory records); Affiliated to Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV / RGTU), Bhopal',
     selectionCriteria: 'Entrance-based and merit-based admission via JEE Main / GATE / MP counseling norms or qualifying exam eligibility as applicable per program.',
     updates: [
-      'Directory records for Vindhya Institute of Technology & Science (VITS Indore) list Gram Umrikheda, Khandwa Road, Indore, phone 0731-3046079, and email contact@vindhyaindore.ac.in; no standalone active official college domain was confirmed in current search results.',
       'Published fee figures vary across portals and courses (such as ~₹96,000–₹1,92,000 total for 4-year B.E./B.Tech, ~₹62,000–₹1,20,000 total for 2-year M.E./M.Tech, ~₹39,000–₹74,000 total for 2-year MBA, and ~₹36,000–₹72,000 total for 3-year Diploma); confirm exact current session availability, approvals, and fees directly with the institute.'
     ],
     coursesList: [
@@ -7164,7 +7128,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'Affiliated to Devi Ahilya Vishwavidyalaya (DAVV), Indore; Recognized by Department of Higher Education, M.P. (confirm AICTE / regulatory approvals directly with the college)',
     selectionCriteria: 'Merit-based and applicable university/state counseling admission (such as qualifying 10+2 / graduation merit and DAVV / MP Higher Education norms).',
     updates: [
-      'Official contact details on kkcolleges.in list Plot No. 37, Sector-E, Scheme No. 54, Vijay Nagar, Opp. Marriott Hotel & Apollo Hospital, Indore, phones 9770555599 / 9691111311 / 92019-79500 / 92019-79505, and email kkcollegeindore@gmail.com; admissions are open for Academic Session 2026–27.',
+      'Admissions are open for Academic Session 2026–27.',
       'Published fee figures vary across portals and courses (such as ~₹55,000 total for 3-year BCA, ~₹37,000 total for 3-year B.Com / B.Com Hons., ~₹31,000–₹46,000 total for 3-year B.Sc., and ~₹29,000 total for 2-year M.Com.); confirm exact current session tuition and additional charges directly with the college.'
     ],
     coursesList: [
@@ -7249,7 +7213,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'Affiliated to Devi Ahilya Vishwavidyalaya (DAVV); NCTE Approved (for teacher education programs) & NAAC Accredited (confirm current status directly)',
     selectionCriteria: 'Merit-based and applicable entrance/counseling admission (such as MP Pre-B.Ed / counseling norms for B.Ed and qualifying merit for UG/PG programs) as per DAVV and state guidelines.',
     updates: [
-      'Directory records for Shri Jain Diwakar College list website sjdcollege.org, email sjdmindore@gmail.com, phones 0731-4291111 / 0731-4063832 / 9826044555, and address at Scheme No. 55-C, Plot No. 665, New Palasia, Indore - 452001 alongside Sahu Khedi Main Road listings; confirm current campus address and session availability directly with the college.',
+      'Directory records for Shri Jain Diwakar College list Scheme No. 55-C, Plot No. 665, New Palasia, Indore - 452001 alongside Sahu Khedi Main Road listings; confirm current campus address and session availability directly with the college.',
       'Published fee figures vary across portals and courses (such as ~₹20,500–₹23,000/year for B.Sc. tracks, ~₹23,000/year or ~₹69,000 total for 3-year BBA, ~₹23,000/year or ~₹46,000 total for 2-year MBA, and ~₹40,000–₹80,000 for B.Ed); confirm exact current session tuition and additional charges directly with the college.'
     ],
     coursesList: [
@@ -7364,8 +7328,8 @@ export const INDORE_INSTITUTES: Institute[] = [
     approval: 'Affiliated to Devi Ahilya Vishwavidyalaya (DAVV), Indore; Approved by Department of Higher Education, M.P.',
     selectionCriteria: 'Merit-based and applicable university/state counseling admission (such as qualifying 10+2 merit and DAVV / MP Higher Education norms).',
     updates: [
-      'Official contact details on sicacollegeindore.com/contact-us list Nipania Main Road (Near ISKCON Temple and ahead of Advanced Academy School, Indore - 452010), phone 0731-2974255, mobiles 8871729595 / 9669808182, and email sicacollege@sicacollegeindore.com; admissions are open for Session 2026–27.',
-      'Published course pages on sicacollegeindore.com list B.B.A. (Plain) fee at ₹45,510 (+ refundable caution money) and B.Com. (Plain) fee at ₹34,400 (+ refundable caution money); confirm exact current session fee breakups and additional charges directly with the college.'
+      'Admissions are open for Session 2026–27.',
+      'Published course details list B.B.A. (Plain) fee at ₹45,510 (+ refundable caution money) and B.Com. (Plain) fee at ₹34,400 (+ refundable caution money); confirm exact current session fee breakups and additional charges directly with the college.'
     ],
     coursesList: [
       {
@@ -7453,8 +7417,7 @@ export const INDORE_INSTITUTES: Institute[] = [
     regulatoryApprovals: ['AICTE'],
     selectionCriteria: 'B.Tech: Passed 10+2 with Physics & Mathematics compulsory plus Chemistry/Biotechnology/CS, minimum 45% aggregate (General) / 40% (SC/ST/OBC of MP); admission via JEE Main / MP DTE online counseling or direct/management quota (Lateral entry via 3-year Diploma or B.Sc. with 45%/40%). M.Tech via GATE.',
     updates: [
-      'Official contact channels on aurogroup.ac/technology/contact.php list SAIMS Campus, Indore–Ujjain Highway, Near MR-10 Crossing, Indore, SAIT phone +91-96850 26688, group helpline +91-96850 26677, and email connect@aurogroup.ac (admissions@aurogroup.ac).',
-      'Group portal aurogroup.ac lists 2025 placement highlights up to 12 LPA highest and 4.5 LPA average across 45+ recruiters, with admissions open for upcoming cycles; confirm exact current session fees and affiliations directly with SAIT.'
+      'Published 2025 placement highlights list up to 12 LPA highest and 4.5 LPA average across 45+ recruiters, with admissions open for upcoming cycles; confirm exact current session fees and affiliations directly with SAIT.'
     ],
     coursesList: [
       { name: 'Bachelor of Technology (B.Tech) in Computer Science', duration: '4 years', fees: 'Contact institute for current fees' },

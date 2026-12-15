@@ -371,12 +371,6 @@ export default function InstituteCard({
                       <span className="font-bold text-gray-700 block">Location Area</span>
                       {institute.location}, Indore
                     </div>
-                    {institute.contactEmail && (
-                      <div className="col-span-2">
-                        <span className="font-bold text-gray-700 block">Official Contact Email</span>
-                        {institute.contactEmail}
-                      </div>
-                    )}
                   </div>
                 </div>
               )}

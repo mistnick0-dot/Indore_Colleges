@@ -3,8 +3,6 @@ import { Link } from 'react-router-dom';
 import { 
   MapPin, 
   Star, 
-  Check, 
-  Send, 
   ArrowUpRight, 
   Users, 
   PhoneCall, 
@@ -12,7 +10,6 @@ import {
   Compass, 
   CheckCircle2,
   GraduationCap,
-  Calendar,
   ChevronRight
 } from 'lucide-react';
 import { motion } from 'motion/react';
@@ -455,13 +452,6 @@ export default function Home({
     return () => clearInterval(timer);
   }, [heroBackgrounds.length]);
 
-  // Schedule a Meeting Form State
-  const [formName, setFormName] = useState('');
-  const [formPhone, setFormPhone] = useState('');
-  const [formEmail, setFormEmail] = useState('');
-  const [formQuery, setFormQuery] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSuccess, setIsSuccess] = useState(false);
   const [moreCollegesName, setMoreCollegesName] = useState('');
   const [moreCollegesPhone, setMoreCollegesPhone] = useState('');
   const [moreCollegesAlternatePhone, setMoreCollegesAlternatePhone] = useState('');
@@ -490,36 +480,6 @@ export default function Home({
     setTimeout(() => {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }, 100);
-  };
-
-  const handleFormSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!formName || !formPhone) return;
-    setIsSubmitting(true);
-    try {
-      const res = await fetch('/api/callback', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: formName,
-          phone: formPhone,
-          email: formEmail || '',
-          query: formQuery || 'General Home Consultation'
-        })
-      });
-      if (res.ok) {
-        setIsSuccess(true);
-        setFormName('');
-        setFormPhone('');
-        setFormEmail('');
-        setFormQuery('');
-        setTimeout(() => setIsSuccess(false), 5000);
-      }
-    } catch (err) {
-      console.error('Error scheduling consultation:', err);
-    } finally {
-      setIsSubmitting(false);
-    }
   };
 
   const handleMoreCollegesSubmit = async (e: React.FormEvent) => {
@@ -1522,154 +1482,13 @@ export default function Home({
         </div>
       </section>
 
-      {/* 5. SCHEDULE A MEETING - DETAILED INPUT FORM SECTION */}
-      <section className="py-10 sm:py-12 bg-white">
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <div className="grid lg:grid-cols-12 gap-8 sm:gap-12 items-center bg-[#0F244C] text-white rounded-[2rem] sm:rounded-[2.5rem] p-4 sm:p-10 relative overflow-hidden shadow-2xl border border-white/5">
-            
-            {/* Visual ambient circle */}
-            <div className="absolute bottom-[-10%] right-[-10%] h-96 w-96 bg-red-600/15 rounded-full blur-3xl pointer-events-none" />
-            <div className="absolute top-[-5%] left-[-5%] h-64 w-64 bg-red-600/10 rounded-full blur-2xl pointer-events-none" />
-
-            {/* Left Column: Process Information */}
-            <div className="lg:col-span-6 space-y-8 relative z-10">
-              <span className="self-center text-[11px] font-bold text-rose-300 uppercase tracking-widest bg-white/5 border border-white/10 px-4.5 py-1.5 rounded-full">
-                Admissions Desk
-              </span>
-              <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight font-outfit leading-tight text-center">
-                Schedule a Direct Counseling Meeting
-              </h2>
-              
-              <div className="space-y-4 text-sm font-light text-gray-300">
-                <div className="flex items-center space-x-4">
-                  <span className="h-6 w-6 rounded-lg bg-red-600/20 text-rose-300 font-bold text-xs flex items-center justify-center shrink-0 border border-red-600/30">
-                    1
-                  </span>
-                  <div>
-                    <h4 className="font-bold text-white text-sm tracking-wide font-outfit">Unbiased Advice</h4>
-                  </div>
-                </div>
-
-                <div className="flex items-center space-x-4">
-                  <span className="h-6 w-6 rounded-lg bg-red-600/20 text-rose-300 font-bold text-xs flex items-center justify-center shrink-0 border border-red-600/30">
-                    2
-                  </span>
-                  <div>
-                    <h4 className="font-bold text-white text-sm tracking-wide font-outfit">Cut through the noise</h4>
-                  </div>
-                </div>
-
-                <div className="flex items-center space-x-4">
-                  <span className="h-6 w-6 rounded-lg bg-red-600/20 text-rose-300 font-bold text-xs flex items-center justify-center shrink-0 border border-red-600/30">
-                    3
-                  </span>
-                  <div>
-                    <h4 className="font-bold text-white text-sm tracking-wide font-outfit">Direct Dean Intros</h4>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Right Column: Schedule Form Card */}
-            <div className="lg:col-span-6 relative z-10 w-full">
-              <div className="bg-white rounded-2xl sm:rounded-[2rem] p-4 sm:p-10 text-gray-950 shadow-2xl border border-gray-100">
-                <h3 className="text-lg font-bold tracking-tight mb-6 flex items-center gap-2.5 text-[#0F244C] font-outfit">
-                  <Calendar className="h-5.5 w-5.5 text-red-600" />
-                  <span>Choose Callback Time Slot</span>
-                </h3>
-
-                {isSuccess ? (
-                  <div className="text-center py-10 space-y-4">
-                    <div className="h-14 w-14 bg-emerald-50 border border-emerald-100 rounded-full flex items-center justify-center mx-auto text-emerald-600 shadow-sm">
-                      <Check className="h-6 w-6" />
-                    </div>
-                    <h4 className="text-base font-bold text-[#0F244C] font-outfit">Meeting Scheduled Successfully!</h4>
-                    <p className="text-xs text-gray-500 leading-relaxed max-w-xs mx-auto">
-                      An advisor has been assigned. We will reach out to you on your +91 mobile shortly with details.
-                    </p>
-                  </div>
-                ) : (
-                  <form onSubmit={handleFormSubmit} className="space-y-5 text-xs">
-                    
-                    {/* Student / Parent Name */}
-                    <div>
-                      <label className="block font-bold text-gray-500 uppercase tracking-wider mb-2">
-                        Student / Parent Name
-                      </label>
-                      <input
-                        type="text"
-                        required
-                        value={formName}
-                        onChange={(e) => setFormName(e.target.value)}
-                        placeholder="e.g. Rajesh Kumar"
-                        className="w-full rounded-xl border border-gray-200 px-4 py-3 bg-white text-gray-800 text-xs focus:outline-none focus:ring-1 focus:ring-red-600 focus:border-red-600 transition-all"
-                      />
-                    </div>
-
-                    {/* Mobile Number */}
-                    <div>
-                      <label className="block font-bold text-gray-500 uppercase tracking-wider mb-2">
-                        Mobile Number
-                      </label>
-                      <div className="flex rounded-xl overflow-hidden border border-gray-200 focus-within:ring-1 focus-within:ring-red-600 focus-within:border-red-600 transition-all">
-                        <span className="bg-slate-50 border-r border-slate-100 text-gray-500 px-4 flex items-center font-bold text-xs select-none">
-                          +91
-                        </span>
-                        <input
-                           type="tel"
-                           pattern="[0-9]{10}"
-                           required
-                           value={formPhone}
-                           onChange={(e) => setFormPhone(e.target.value)}
-                           placeholder="Enter 10-digit phone number"
-                           className="flex-1 px-4 py-3 bg-white text-xs text-gray-800 focus:outline-none"
-                        />
-                      </div>
-                    </div>
-
-                    {/* Query Message */}
-                    <div>
-                      <label className="block font-bold text-gray-500 uppercase tracking-wider mb-2">
-                        Preferred streams or target courses (Optional)
-                      </label>
-                      <textarea
-                        value={formQuery}
-                        onChange={(e) => setFormQuery(e.target.value)}
-                        placeholder="e.g. Looking for MBA / B.Tech courses near Vijay Nagar"
-                        rows={2}
-                        className="w-full rounded-xl border border-gray-200 px-4 py-3 bg-white text-gray-800 text-xs focus:outline-none focus:ring-1 focus:ring-red-600 focus:border-red-600 resize-none transition-all"
-                      />
-                    </div>
-
-                    {/* Submit Button */}
-                    <button
-                      type="submit"
-                      disabled={isSubmitting}
-                      className="w-full bg-red-600 hover:bg-red-700 active:scale-98 text-white rounded-xl py-4 text-xs font-bold transition shadow-lg disabled:opacity-50 flex items-center justify-center space-x-2 cursor-pointer"
-                    >
-                      <Send className="h-4 w-4" />
-                      <span>{isSubmitting ? 'Scheduling now...' : 'Get Free Counsel Call'}</span>
-                    </button>
-
-                  </form>
-                )}
-              </div>
-            </div>
-
-          </div>
-        </div>
-      </section>
-
       {/* 9. POPULAR LOCALITIES IN INDORE */}
       <section className="py-10 sm:py-12 bg-white">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="mb-8 text-center">
-            <div className="inline-flex items-center justify-center space-x-2 text-xs font-bold text-red-600 uppercase tracking-wider mb-2">
-              <MapPin className="h-5 w-5" />
-              <span>Campus Map Hubs</span>
-            </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F244C] font-outfit text-center">
-              Explore Colleges by Location in Indore
+            <h2 className="flex items-center justify-center gap-2.5 sm:gap-3 text-2xl sm:text-3xl font-extrabold tracking-tight text-[#0F244C] font-outfit text-center">
+              <MapPin className="h-7 w-7 sm:h-9 sm:w-9 text-red-600 shrink-0" aria-hidden="true" />
+              <span>Explore Colleges by Location in Indore</span>
             </h2>
           </div>
 

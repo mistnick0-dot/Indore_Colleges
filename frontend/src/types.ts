@@ -172,13 +172,6 @@ export interface SchoolRegistrationRequest {
   status: 'pending' | 'approved';
 }
 
-export interface ChatMessage {
-  id: string;
-  sender: 'user' | 'orb';
-  text: string;
-  createdAt: string;
-}
-
 export interface UserProfile {
   email: string;
   name: string;

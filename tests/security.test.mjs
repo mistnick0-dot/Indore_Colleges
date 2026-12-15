@@ -21,6 +21,7 @@ const mockBrevo = path.join(root, 'tests', 'mock-brevo.mjs');
 const testEmail = 'security-test@example.invalid';
 const configuredPassword = 'test-only-admin-secret';
 const issuedOtps = new Map();
+const thankYouEmails = [];
 let child;
 let baseUrl;
 let serverOutput = '';
@@ -57,6 +58,7 @@ async function startBackend(adminPassword, nodeEnv = 'test') {
   processChild.stderr.on('data', chunk => { output += chunk.toString(); });
   processChild.on('message', message => {
     if (message?.type === 'test-otp-issued') issuedOtps.set(message.email, message.otp);
+    if (message?.type === 'test-thank-you-email') thankYouEmails.push(message);
   });
 
   const url = `http://127.0.0.1:${port}`;
@@ -479,4 +481,45 @@ test('public enquiries and partner registration remain available without exposin
   });
   assert.equal(careerApplication.status, 201);
   assert.deepEqual(await careerApplication.json(), {success: true});
+});
+
+test('quick visitor orb enquiry stores lead for admin panel, sends thank-you mail, and removes orb-chat', async () => {
+  const removedOrb = await postJson('/api/orb-chat', {messages: [{sender: 'user', text: 'hi'}]});
+  assert.equal(removedOrb.status, 404);
+
+  const invalid = await postJson('/api/visitor-enquiry', {
+    name: 'Student One',
+    phone: '12345',
+    email: 'invalid-email',
+  });
+  assert.equal(invalid.status, 400);
+
+  const studentEmail = 'visitor.student@example.invalid';
+  const submitted = await postJson('/api/visitor-enquiry', {
+    name: 'Aarav Sharma',
+    phone: '9876543210',
+    email: studentEmail,
+  });
+  assert.equal(submitted.status, 201);
+  assert.deepEqual(await submitted.json(), {success: true});
+
+  const loginAdmin = await postJson('/api/admin/login', {email: testEmail, password: configuredPassword});
+  const {token} = await loginAdmin.json();
+  const callbacksRes = await request('/api/admin/callback-leads', {
+    headers: {Authorization: `Bearer ${token}`},
+  });
+  assert.equal(callbacksRes.status, 200);
+  const callbacks = await callbacksRes.json();
+  const matched = callbacks.find(item => item.email === studentEmail);
+  assert.ok(matched, 'Visitor enquiry must reflect in admin callback leads');
+  assert.equal(matched.name, 'Aarav Sharma');
+  assert.equal(matched.phone, '9876543210');
+
+  const deadline = Date.now() + 3000;
+  while (Date.now() < deadline && !thankYouEmails.some(item => item.email === studentEmail)) {
+    await new Promise(resolve => setTimeout(resolve, 50));
+  }
+  const sentMail = thankYouEmails.find(item => item.email === studentEmail);
+  assert.ok(sentMail, 'Thank-you email must be dispatched to the student email');
+  assert.match(sentMail.subject, /Thank You for Visiting Indore Colleges/i);
 });
