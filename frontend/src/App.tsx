@@ -54,8 +54,8 @@ type CategorySeo = {
 
 const CATEGORY_SEO: Record<string, CategorySeo> = {
   engineering: {
-    title: 'Best Engineering & B.Tech Colleges in Indore | Fees & Admission',
-    description: 'Compare top Engineering & B.Tech colleges in Indore by annual fees, JEE Main / MP DTE admission process, specializations, approvals & placements.'
+    title: 'Top 10 Engineering Colleges of Indore | Fees & Placements',
+    description: 'Explore the top 10 engineering colleges of Indore. Compare B.Tech fees, JEE Main and MP DTE admissions, placements and college details.'
   },
   bba: {
     title: 'Best BBA Colleges in Indore 2026 | Fees & Admission',
@@ -189,6 +189,35 @@ export function getBbaCardFeeLabel(institute: Institute): string {
     : '';
 
   return `BBA fee: ${withYear}${verificationNote}`;
+}
+
+export function getEngineeringCardFeeLabel(institute: Institute): string {
+  const btechCourses = (institute.coursesList || []).filter(course =>
+    /\b(?:b\.?\s*tech|bachelor of technology|b\.?\s*e\.)\b/i.test(course.name)
+    && !/\b(?:m\.?\s*tech|master of technology|m\.?\s*e\.|mba\s*tech|diploma|integrated)\b/i.test(course.name)
+  );
+  const btechCourse = btechCourses.find(course => {
+    const fee = normalizeSeoText(course.fees);
+    return Boolean(fee) && !/^(varies|fee verification pending|pending|contact|not\s|tbd|unknown)/i.test(fee);
+  }) || btechCourses[0];
+
+  const rawFee = normalizeSeoText(btechCourse?.fees);
+  if (!btechCourse || !rawFee || /^(varies|fee verification pending|pending|contact|not\s|tbd|unknown)/i.test(rawFee)) {
+    if (rawFee && /^contact\b/i.test(rawFee)) {
+      return 'B.Tech fee: Contact institute (verification pending)';
+    }
+    return 'B.Tech fee verification pending';
+  }
+
+  const academicYear = normalizeSeoText(btechCourse.academicYear);
+  const withYear = academicYear && !rawFee.includes(academicYear)
+    ? `${rawFee} (${academicYear})`
+    : rawFee;
+  const verificationNote = btechCourse.sourceStatus === 'pending-direct-source' && !/pending|unverified/i.test(withYear)
+    ? ' (Pending Verification)'
+    : '';
+
+  return `B.Tech fee: ${withYear}${verificationNote}`;
 }
 
 export function getBcaCardFeeLabel(institute: Institute): string {
@@ -474,7 +503,7 @@ function getCategoryJsonLd(
 export function getEngineeringCategoryJsonLd(institutes: Institute[], description: string) {
   return getCategoryJsonLd(
     'engineering',
-    'Best Engineering & B.Tech Colleges in Indore',
+    'Top 10 Engineering Colleges of Indore',
     'Engineering',
     institutes,
     description,
@@ -1122,7 +1151,7 @@ function ExploreRoute({
                       </span>
                       <h1 className="text-xl sm:text-2xl font-black text-gray-900 mt-1 flex items-center gap-2">
                         {selectedStream === 'engineering'
-                          ? 'Best Engineering & B.Tech Colleges in Indore'
+                          ? 'Top 10 Engineering Colleges of Indore'
                           : selectedStream === 'bba'
                             ? 'Best BBA Colleges in Indore'
                           : selectedStream === 'mba'
@@ -1198,7 +1227,12 @@ function ExploreRoute({
                                     <span>📍 {inst.location}</span>
                                     <span>•</span>
                                     <span>⭐ {inst.rating} Rating</span>
-                                    {selectedStream === 'mba' ? (
+                                    {selectedStream === 'engineering' ? (
+                                      <>
+                                        <span>•</span>
+                                        <span>{getEngineeringCardFeeLabel(inst)}</span>
+                                      </>
+                                    ) : selectedStream === 'mba' ? (
                                       <>
                                         <span>•</span>
                                         <span>{getMbaCardFeeLabel(inst)}</span>
@@ -1405,9 +1439,19 @@ function ExploreRoute({
                             <Minus className="hidden h-4 w-4 group-open:block" aria-hidden="true" />
                           </span>
                         </summary>
-                        <div className="engineering-faq-answer border-t border-gray-100 px-4 pb-4 pt-3 sm:px-5 text-xs sm:text-sm leading-relaxed text-gray-600">
+                        <div className="engineering-faq-answer border-t border-gray-100 px-4 pb-4 pt-3 sm:px-5 space-y-2.5 text-xs sm:text-sm leading-relaxed text-gray-600">
                           <p>
-                            Explore our featured directory of 10 Engineering and B.Tech colleges in Indore, spanning AICTE-approved institutes affiliated with Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV) and recognized private universities across Rau, Bypass Road, Sanwer Road, Super Corridor, Khandwa Road, Limbodi, Ralamandal, and Vijay Nagar. Whether you are evaluating options for the best B.Tech college in Indore or comparing private engineering campuses side by side, each college profile details annual B.Tech fees, computer science and core engineering specializations, university affiliations, NAAC or NBA accreditations, and admission pathways to support informed shortlisting.
+                            This featured directory highlights the Top 10 Engineering Colleges of Indore selected for our engineering spotlight, spanning AICTE-approved institutes affiliated with Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV) (with DAVV affiliation or UGC Autonomous status where applicable) and UGC-recognized private universities across Rau, Bypass Road, Sanwer Road, Super Corridor, Khandwa Road, Limbodi, Ralamandal, and Vijay Nagar. Each profile lists B.Tech courses, specializations, recorded fee structures, university affiliations, NAAC or NBA accreditations where applicable, and admission pathways to support side-by-side shortlisting.
+                          </p>
+                          <p>
+                            For students comparing government and national engineering institutions alongside these 10 featured campuses, IIT Indore, SGSITS, and IET-DAVV are also available in the broader{' '}
+                            <Link
+                              to="/explore"
+                              className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                            >
+                              Indore Colleges directory
+                            </Link>
+                            .
                           </p>
                         </div>
                       </details>
@@ -1424,7 +1468,7 @@ function ExploreRoute({
                         </summary>
                         <div className="engineering-faq-answer border-t border-gray-100 px-4 pb-4 pt-3 sm:px-5 space-y-2.5 text-xs sm:text-sm leading-relaxed text-gray-600">
                           <p>
-                            Across these 10 directory profiles, listed B.Tech programmes cover Computer Science and Engineering, Information Technology / Computer Science and Information Technology, Artificial Intelligence and Machine Learning, Data Science, Cyber Security and Internet of Things, Robotics and Automation, Electronics and Communication Engineering, Electrical Engineering, Mechanical Engineering, and Civil Engineering, alongside postgraduate engineering options on select campuses. Branch offerings differ by institute, and no single campus should be assumed to offer every listed specialization.
+                            Across these 10 directory profiles, listed B.Tech programmes cover Computer Science and Engineering, Information Technology / Computer Science and Information Technology, Artificial Intelligence and Machine Learning, Data Science, Cyber Security and Internet of Things, Blockchain Technology, Computer Science and Business Systems (CSBS), Robotics and Automation, Automobile Engineering (Electric Vehicle), Electronics and Communication Engineering, VLSI Design, Semiconductor Design, Electrical Engineering, Mechanical Engineering, and Civil Engineering, alongside postgraduate M.Tech and diploma options on select campuses. Branch offerings differ by institute and admission session, and no single campus offers every listed specialization.
                           </p>
                           <p>
                             Read more about{' '}
@@ -1456,9 +1500,19 @@ function ExploreRoute({
                             <Minus className="hidden h-4 w-4 group-open:block" aria-hidden="true" />
                           </span>
                         </summary>
-                        <div className="engineering-faq-answer border-t border-gray-100 px-4 pb-4 pt-3 sm:px-5 text-xs sm:text-sm leading-relaxed text-gray-600">
+                        <div className="engineering-faq-answer border-t border-gray-100 px-4 pb-4 pt-3 sm:px-5 space-y-2.5 text-xs sm:text-sm leading-relaxed text-gray-600">
                           <p>
-                            Directory profiles reference multiple admission routes across these institutions, including JEE Main and MP DTE counselling for RGPV-affiliated engineering colleges, Class 12 PCM merit where listed, GATE for certain postgraduate engineering programmes, and university-level tracks such as MU-SAT at Medi-Caps University or SUAS Entrance (SEET) and CUET UG alongside JEE Main at Symbiosis University of Applied Sciences. Eligibility criteria, minimum qualifying marks, applicable entrance tests, and admission schedules vary by institution and programme, so students should confirm each college&apos;s latest official admission notification before applying.
+                            B.Tech admissions across these institutions commonly involve JEE Main and MP DTE counselling for RGPV-affiliated and autonomous institutes, GATE for postgraduate M.Tech tracks where listed, and university-level routes such as MU-SAT / MLAT or Class 12 merit alongside JEE Main at Medi-Caps University, or SUAS Entrance (SEET), CUET UG, and JEE Main with Personal Interaction/Statement of Purpose at Symbiosis University of Applied Sciences (SUAS). Direct or institutional/management quota pathways are also recorded for Malwa Group of Institutes, PIEMR, and SAIT, while lateral-entry admissions via 3-year Diploma or B.Sc. (including MP LEET at LNCTS) are listed at LNCTS, SUAS, Chameli Devi, PIEMR, and SAIT.
+                          </p>
+                          <p>
+                            Where minimum Class 12 (10+2) PCM percentages are specified in repository records, Medi-Caps University, SKITM, LNCTS, Chameli Devi, PIEMR, and SAIT state 45% aggregate (40% for eligible SC/ST/OBC reserved categories of MP as listed), whereas SUAS specifies 50% marks (45%/40% for reserved categories); eligibility rules and admission schedules vary by institution and programme, so confirm each college&apos;s latest official admission notification before applying. For broader post-12th entrance context, read the{' '}
+                            <Link
+                              to="/useful-information#top-entrance-exams-after-12th"
+                              className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                            >
+                              Top Entrance Exams After 12th guide
+                            </Link>
+                            .
                           </p>
                         </div>
                       </details>
@@ -1480,33 +1534,61 @@ function ExploreRoute({
                           <p>
                             Explore campuses by corridor, including{' '}
                             <Link
+                              to="/locality/rau-and-pitampur"
+                              className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                            >
+                              Colleges in Rau and Pithampur
+                            </Link>{' '}
+                            (IIST and Medi-Caps University),{' '}
+                            <Link
                               to="/locality/bypass-road"
                               className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
                             >
                               Colleges on Bypass Road
-                            </Link>
-                            ,{' '}
+                            </Link>{' '}
+                            (Acropolis and SKITM),{' '}
                             <Link
                               to="/locality/sanwer-ujjain-road"
                               className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
                             >
                               Colleges on Sanwer and Ujjain Road
-                            </Link>
-                            ,{' '}
+                            </Link>{' '}
+                            (LNCTS, Malwa Group of Institutes, and SAIT),{' '}
                             <Link
                               to="/locality/khandwa-road"
                               className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
                             >
                               Colleges on Khandwa Road
-                            </Link>
-                            , and{' '}
+                            </Link>{' '}
+                            (Chameli Devi, IIT Indore, and IET-DAVV),{' '}
+                            <Link
+                              to="/locality/super-corridor"
+                              className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                            >
+                              Colleges on Super Corridor
+                            </Link>{' '}
+                            (SUAS),{' '}
+                            <Link
+                              to="/locality/vijay-nagar"
+                              className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                            >
+                              Colleges in Vijay Nagar
+                            </Link>{' '}
+                            (PIEMR),{' '}
+                            <Link
+                              to="/locality/ab-road"
+                              className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
+                            >
+                              Colleges on AB Road
+                            </Link>{' '}
+                            (IPS Academy Engineering), and{' '}
                             <Link
                               to="/locality/indore-city"
                               className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
                             >
                               Colleges in Indore City
-                            </Link>
-                            .
+                            </Link>{' '}
+                            (SGSITS).
                           </p>
                         </div>
                       </details>
@@ -1523,7 +1605,10 @@ function ExploreRoute({
                         </summary>
                         <div className="engineering-faq-answer border-t border-gray-100 px-4 pb-4 pt-3 sm:px-5 space-y-2.5 text-xs sm:text-sm leading-relaxed text-gray-600">
                           <p>
-                            Each featured engineering college profile details AICTE approvals, Rajiv Gandhi Proudyogiki Vishwavidyalaya (RGPV) affiliation or recognized private university status, NAAC or NBA accreditations where recorded, annual B.Tech fees, and reported placement package highlights. You can also browse{' '}
+                            Recorded approvals and accreditations vary across the 10 listed campuses: AICTE approval applies to engineering programmes where applicable, with university affiliation to RGPV Bhopal (and DAVV where applicable, as at SKITM and LNCTS) for affiliated institutes or UGC-recognized private university status for Medi-Caps University and Symbiosis University of Applied Sciences (SUAS), while SKITM (UGC Autonomous) and PIEMR hold autonomous status. Verified accreditations include NAAC Grade A+ at IIST Indore and Chameli Devi Group of Institutions (CGPA 3.39), NAAC Grade A at SKITM, NAAC accreditation (without a stated letter grade) at LNCTS and SUAS (also NIRF 2025 Rank 2 in the Skills University category), and NBA accreditation for specific programmes at Acropolis (CSE, ME, ECE), LNCTS (CSE, ECE, EEE, ME, AI &amp; ML), PIEMR (CSE, ECE, EE, ME), and Chameli Devi (applicable programmes); PIEMR&apos;s mandatory disclosure lists NAAC as Not Applicable, and formal NAAC or NBA grades are not verified for Medi-Caps University, Malwa Group of Institutes, or SAIT.
+                          </p>
+                          <p>
+                            Reported highest placement packages in verified institutional or official-website disclosures include up to ₹52.00 LPA at Medi-Caps University, up to ₹42.00 LPA at Chameli Devi Group of Institutions, up to ₹32.00 LPA at LNCTS Indore, up to ₹20.00 LPA at SUAS and PIEMR Indore (2024–25 cycle at PIEMR), up to ₹15.50 LPA at Malwa Group of Institutes, ₹12.00–₹18.00 LPA at SKITM Indore, and up to ₹12.00 LPA at Acropolis and SAIT (while IIST Indore shows an unresolved discrepancy across directory records and requires direct confirmation). Across these campuses, published placement figures generally reflect institutional or multi-stream highlights without isolated B.Tech-only scope or consistent reporting years, so students should verify their exact B.Tech branch, graduating batch, average/median packages, and placement denominators directly with each college—and browse{' '}
                             <Link
                               to="/reviews/technical-college"
                               className="font-medium text-red-600 underline decoration-red-500/30 underline-offset-2 hover:text-red-700"
@@ -1545,9 +1630,12 @@ function ExploreRoute({
                             <Minus className="hidden h-4 w-4 group-open:block" aria-hidden="true" />
                           </span>
                         </summary>
-                        <div className="engineering-faq-answer border-t border-gray-100 px-4 pb-4 pt-3 sm:px-5 text-xs sm:text-sm leading-relaxed text-gray-600">
+                        <div className="engineering-faq-answer border-t border-gray-100 px-4 pb-4 pt-3 sm:px-5 space-y-2.5 text-xs sm:text-sm leading-relaxed text-gray-600">
                           <p>
-                            Listed specializations, annual tuition fees, approvals, and programme details reflect information recorded in our verified directory profiles and do not guarantee current-year admission availability; current-year branch availability, seat intake, eligibility criteria, admission schedules, and reporting details should always be confirmed directly with the respective institution before applying.
+                            B.Tech fee disclosures across Indore colleges are published on different bases and should not be treated as directly interchangeable: annual per-year tuition or institutional schedules (such as ₹1,86,000/year at LNCTS including ₹65,000/semester tuition and institutional fees under AFRC norms, ₹68,600–₹1,16,000/year varying by branch at PIEMR, and ₹2.75–₹2.90 Lakhs/year at SUAS), first-year branch-dependent benchmarks (₹78,000 1st-year fees at Chameli Devi and ₹62,000 annual benchmark / ₹1.42–₹2.48 Lakhs total at IIST), and multi-year total course or tuition figures (such as ₹5.77–₹12.77 Lakhs total fees at Medi-Caps University, ₹3.04 Lakhs total tuition 2026 estimate at Acropolis, ₹3 Lakhs total fees at Malwa Group of Institutes, and ₹1.80–₹3.20 Lakhs total benchmark at SKITM). Because several listings are portal benchmarks or estimates and Sri Aurobindo Institute of Technology (SAIT) requires direct fee confirmation, students should avoid dividing total-programme figures into annual rates.
+                          </p>
+                          <p>
+                            Separate tuition-only or academic fee schedules from additional charges such as university/RGPV examination fees, caution deposits, and optional bus transport or hostel fees where applicable, and verify current-session branch-wise fees, seat intake, and eligibility rules directly with the admitting institution before applying.
                           </p>
                         </div>
                       </details>

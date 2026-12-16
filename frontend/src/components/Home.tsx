@@ -258,7 +258,7 @@ const HOME_FAQS: ReadonlyArray<{ question: string; answer: string; link?: { to: 
     answer: 'IIT Indore is the top-ranked national engineering institute (via JEE Advanced). For admission through JEE Main and MP DTE counseling, SGSITS Indore and IET-DAVV are the leading government/autonomous choices, while Acropolis Institute of Technology & Research, Medi-Caps University, IPS Academy, and SVVV are top private options.',
     link: {
       to: '/explore/engineering',
-      label: 'Explore the Top Engineering Colleges in Indore'
+      label: 'Explore the Top 10 Engineering Colleges of Indore'
     }
   },
   {
@@ -1288,8 +1288,11 @@ export default function Home({
                         </span>
                       </div>
                       <h3 className="text-[1.7rem] sm:text-[2rem] lg:text-[2.4rem] font-black text-[#0F244C] font-outfit leading-tight tracking-tight min-h-[2.4em] flex items-center justify-center">
-                        {googleHeading}
-                        <span className="inline-block w-[3px] h-[1em] ml-1 rounded-sm bg-[#0F244C] animate-pulse" />
+                        <span className="sr-only">{ratingHeadingOptions.google}</span>
+                        <span aria-hidden="true">
+                          {googleHeading}
+                          <span className="inline-block w-[3px] h-[1em] ml-1 rounded-sm bg-[#0F244C] animate-pulse" />
+                        </span>
                       </h3>
                       <p className="text-sm sm:text-base text-gray-600 font-medium">
                        [ Based on the SEO work of individual institute ]
@@ -1322,8 +1325,11 @@ export default function Home({
                         </span>
                       </div>
                       <h3 className="text-[1.7rem] sm:text-[2rem] lg:text-[2.4rem] font-black text-[#0F244C] font-outfit leading-tight tracking-tight min-h-[2.4em] flex items-center justify-center">
-                        {indoreHeading}
-                        <span className="inline-block w-[3px] h-[1em] ml-1 rounded-sm bg-[#0F244C] animate-pulse" />
+                        <span className="sr-only">{ratingHeadingOptions.indore}</span>
+                        <span aria-hidden="true">
+                          {indoreHeading}
+                          <span className="inline-block w-[3px] h-[1em] ml-1 rounded-sm bg-[#0F244C] animate-pulse" />
+                        </span>
                       </h3>
                       <p className="text-sm sm:text-base text-gray-600 font-medium">
                        [ Based on placements, academics, facilities, and amenities ]
@@ -1335,6 +1341,18 @@ export default function Home({
                     </div>
                   </div>
                 </motion.div>
+
+                {activeSearchedTab === 'Engineering' && (
+                  <div className="mt-6 text-center">
+                    <Link
+                      to="/explore/engineering"
+                      className="inline-flex items-center gap-2 rounded-xl border border-blue-200 bg-blue-50/70 px-5 py-2.5 text-xs sm:text-sm font-extrabold text-blue-900 transition hover:bg-blue-600 hover:text-white"
+                    >
+                      <span>Explore Top 10 Engineering Colleges of Indore</span>
+                      <ArrowUpRight className="h-4 w-4" />
+                    </Link>
+                  </div>
+                )}
 
                 {activeSearchedTab === 'MCA' && (
                   <div className="mt-6 text-center">

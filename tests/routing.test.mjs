@@ -10,6 +10,7 @@ import {
   getBbaCategoryJsonLd,
   getBcaCardFeeLabel,
   getBcaCategoryJsonLd,
+  getEngineeringCardFeeLabel,
   getMbaCardFeeLabel,
   getMbaCategoryJsonLd,
   getMcaCardFeeLabel,
@@ -912,7 +913,24 @@ test('MCA fee helper and prerendered /explore/mca cards display isolated verifie
 
   // Engineering, MBA and BBA regression checks (strip React SSR hydration comments)
   const engHtml = stripComments(await readPrerenderedHtml('/explore/engineering'));
-  assert.ok(engHtml.includes('₹62k/year') && engHtml.includes('₹76k/year') && engHtml.includes('₹234k/year'));
+  assert.ok(engHtml.includes('B.Tech fee: ₹62,000 (Annual Benchmark; ₹1.42L–2.48L total)'));
+  assert.ok(engHtml.includes('B.Tech fee: ₹3.04 Lakhs Total Tuition (2026 estimate)'));
+  assert.ok(engHtml.includes('B.Tech fee: ₹5.77 Lakhs - ₹12.77 Lakhs (Total Fees)'));
+  assert.ok(engHtml.includes('B.Tech fee: ₹68,600 - ₹1,16,000/year (Listed Schedule; varies by branch)'));
+  assert.ok(engHtml.includes('B.Tech fee: Contact institute (verification pending)'));
+  assert.ok(!engHtml.includes('₹62k/year') && !engHtml.includes('₹76k/year') && !engHtml.includes('₹234k/year') && !engHtml.includes('₹75k/year'));
+  assert.equal(getEngineeringCardFeeLabel({
+    ...partnerFixture('mock-no-btech'),
+    feePerAnnum: 777000,
+  }), 'B.Tech fee verification pending');
+  assert.equal(getEngineeringCardFeeLabel({
+    ...partnerFixture('mock-contact-btech'),
+    feePerAnnum: 75000,
+    coursesList: [{
+      name: 'Bachelor of Technology (B.Tech) in Computer Science',
+      fees: 'Contact institute for current fees',
+    }],
+  }), 'B.Tech fee: Contact institute (verification pending)');
 
   const bbaHtml = stripComments(await readPrerenderedHtml('/explore/bba'));
   assert.ok(bbaHtml.includes('BBA fee verification pending'));
