@@ -1057,7 +1057,7 @@ function ExploreRoute({
               </motion.div>
             ))}
           </div>
-          {['bypass-road', 'sanwer-ujjain-road', 'khandwa-road', 'indore-city'].includes(localitySlug || '') && (
+          {['bypass-road', 'sanwer-ujjain-road', 'khandwa-road', 'indore-city', 'rau-and-pitampur', 'vijay-nagar', 'super-corridor', 'ab-road'].includes(localitySlug || '') && (
             <p className="text-center text-sm text-gray-600">
               Comparing B.Tech campuses across Indore?{' '}
               <Link
@@ -1425,7 +1425,7 @@ function ExploreRoute({
                       id="engineering-guide-heading"
                       className="text-base sm:text-lg font-extrabold text-gray-900"
                     >
-                      Engineering Colleges in Indore – Information Guide
+                      Top 10 Engineering Colleges in Indore – Admission &amp; Information Guide
                     </h2>
 
                     <div className="divide-y divide-gray-200 overflow-hidden rounded-xl border border-gray-200/80 bg-white">
