@@ -19,6 +19,7 @@ import {
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import { INDORE_INSTITUTES } from '../data/indoreData';
+import GoogleReviewsCard from './GoogleReviewsCard';
 
 interface CollegeDetailPageProps {
   key?: string;
@@ -215,7 +216,7 @@ export default function CollegeDetailPage({
     encodeURI(liveFacilityImageOverrides[institute.id]?.[facility] || institute.facilityImages?.[facility] || defaultFacilityImage);
   const repositoryInstitute = INDORE_INSTITUTES.find(item => item.id === institute.id);
   const collegeVideoUrl = institute.videoUrl || institute.backgroundVideoUrl || repositoryInstitute?.videoUrl || repositoryInstitute?.backgroundVideoUrl;
-  const expertReviewVideoUrl = institute.expertReviewVideoUrl || repositoryInstitute?.expertReviewVideoUrl;
+  const expertReviewVideoUrl = institute.expertReviewVideoUrl || repositoryInstitute?.expertReviewVideoUrl || collegeVideoUrl;
   const categoryInstitutes = INDORE_INSTITUTES.filter(item => item.category === institute.category);
   const googleRank = [...categoryInstitutes]
     .sort((a, b) => (b.googleRating ?? b.rating) - (a.googleRating ?? a.rating))
@@ -791,7 +792,6 @@ export default function CollegeDetailPage({
                   {
                     title: 'Review by College Authority',
                     thumbnail: '/Review by College Authority.webp',
-                    videoUrl: collegeVideoUrl,
                     featured: false
                   },
                   {
@@ -848,7 +848,7 @@ export default function CollegeDetailPage({
                           poster={reviewCard.thumbnail}
                           className="h-full w-full object-cover"
                         >
-                          <source src={reviewCard.videoUrl} type="video/mp4" />
+                          <source src={encodeURI(reviewCard.videoUrl)} type="video/mp4" />
                         </video>
                       ) : (
                         <>
@@ -980,6 +980,9 @@ export default function CollegeDetailPage({
               )}
               </div>
             </motion.section>
+
+            {/* Section: Google Reviews Summary */}
+            <GoogleReviewsCard institute={institute} />
 
             {/* Section: Institutional Overview, Approvals & Campus Details (Bottom Collapsible Dropdown) */}
             {hasOverviewDetails && (
