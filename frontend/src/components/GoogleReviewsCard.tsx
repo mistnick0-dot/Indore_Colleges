@@ -74,7 +74,7 @@ export default function GoogleReviewsCard({ institute }: GoogleReviewsCardProps)
   const [loadingReviews, setLoadingReviews] = useState(false);
   const [authorName, setAuthorName] = useState('');
   const [authorEmail, setAuthorEmail] = useState('');
-  const [rating, setRating] = useState(5);
+  const [rating, setRating] = useState<number>(0);
   const [hoveredRating, setHoveredRating] = useState<number | null>(null);
   const [comment, setComment] = useState('');
   const [submitting, setSubmitting] = useState(false);
@@ -111,6 +111,10 @@ export default function GoogleReviewsCard({ institute }: GoogleReviewsCardProps)
     const cleanName = authorName.trim();
     const cleanEmail = authorEmail.trim().toLowerCase();
     const cleanComment = comment.trim();
+    if (rating < 1 || rating > 5) {
+      setSubmitError('Please select a star rating (1 to 5 stars).');
+      return;
+    }
     if (!cleanName || !cleanEmail || !cleanComment) {
       setSubmitError('Please enter your name, email, and review.');
       return;
@@ -142,7 +146,7 @@ export default function GoogleReviewsCard({ institute }: GoogleReviewsCardProps)
       setAuthorName('');
       setAuthorEmail('');
       setComment('');
-      setRating(5);
+      setRating(0);
       setSubmitSuccess(true);
       setTimeout(() => setSubmitSuccess(false), 5000);
     } catch (err) {
@@ -264,7 +268,10 @@ export default function GoogleReviewsCard({ institute }: GoogleReviewsCardProps)
                       role="radio"
                       aria-checked={rating === starValue}
                       aria-label={`${starValue} ${starValue === 1 ? 'star' : 'stars'}`}
-                      onClick={() => setRating(starValue)}
+                      onClick={() => {
+                        setRating(starValue);
+                        if (submitError) setSubmitError('');
+                      }}
                       onMouseEnter={() => setHoveredRating(starValue)}
                       onMouseLeave={() => setHoveredRating(null)}
                       className="rounded-lg p-1 transition hover:scale-110 focus-visible:outline-2 focus-visible:outline-orange-500 cursor-pointer"
@@ -279,7 +286,9 @@ export default function GoogleReviewsCard({ institute }: GoogleReviewsCardProps)
                 })}
               </div>
               <span className="text-xs font-bold text-slate-600">
-                {activeStarPreview} / 5 Stars
+                {activeStarPreview > 0
+                  ? `${activeStarPreview} / 5 ${activeStarPreview === 1 ? 'Star' : 'Stars'}`
+                  : 'Select rating'}
               </span>
             </div>
           </div>
