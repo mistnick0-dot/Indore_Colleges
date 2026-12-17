@@ -543,14 +543,24 @@ test('students can submit personal college reviews and admin can read, update, a
   const invalidReview = await postJson('/api/reviews', {
     instituteId: 'sgsits',
     authorName: 'Student Tester',
+    authorEmail: 'student.tester@example.invalid',
     rating: 7,
     comment: 'Out of range rating',
   });
   assert.equal(invalidReview.status, 400);
 
+  const missingEmailReview = await postJson('/api/reviews', {
+    instituteId: 'sgsits',
+    authorName: 'Student Tester',
+    rating: 4,
+    comment: 'Missing email should fail',
+  });
+  assert.equal(missingEmailReview.status, 400);
+
   const createdRes = await postJson('/api/reviews', {
     instituteId: 'sgsits',
     authorName: 'Rohan Verma',
+    authorEmail: 'rohan.verma@example.invalid',
     rating: 4,
     comment: 'Strong labs and supportive faculty in CSE.',
   });
@@ -558,12 +568,15 @@ test('students can submit personal college reviews and admin can read, update, a
   const created = await createdRes.json();
   assert.equal(created.instituteId, 'sgsits');
   assert.equal(created.authorName, 'Rohan Verma');
+  assert.equal(created.authorEmail, undefined);
   assert.equal(created.rating, 4);
 
   const publicBeforeRes = await request('/api/reviews/sgsits');
   assert.equal(publicBeforeRes.status, 200);
   const publicBefore = await publicBeforeRes.json();
-  assert.ok(publicBefore.some(item => item.id === created.id));
+  const publicCreated = publicBefore.find(item => item.id === created.id);
+  assert.ok(publicCreated);
+  assert.equal(publicCreated.authorEmail, undefined);
 
   const loginAdmin = await postJson('/api/admin/login', {email: testEmail, password: configuredPassword});
   assert.equal(loginAdmin.status, 200);
@@ -574,7 +587,9 @@ test('students can submit personal college reviews and admin can read, update, a
   });
   assert.equal(adminListRes.status, 200);
   const adminList = await adminListRes.json();
-  assert.ok(adminList.some(item => item.id === created.id));
+  const adminCreated = adminList.find(item => item.id === created.id);
+  assert.ok(adminCreated);
+  assert.equal(adminCreated.authorEmail, 'rohan.verma@example.invalid');
 
   const updateRes = await request(`/api/admin/reviews/${encodeURIComponent(created.id)}`, {
     method: 'PUT',
@@ -584,6 +599,7 @@ test('students can submit personal college reviews and admin can read, update, a
     },
     body: JSON.stringify({
       authorName: 'Rohan V.',
+      authorEmail: 'rohan.updated@example.invalid',
       rating: 5,
       comment: 'Updated: Great placement support and campus labs.',
     }),
@@ -593,6 +609,7 @@ test('students can submit personal college reviews and admin can read, update, a
   assert.equal(updatedPayload.success, true);
   assert.equal(updatedPayload.review.rating, 5);
   assert.equal(updatedPayload.review.authorName, 'Rohan V.');
+  assert.equal(updatedPayload.review.authorEmail, 'rohan.updated@example.invalid');
 
   const publicAfterUpdate = await (await request('/api/reviews/sgsits')).json();
   const updatedItem = publicAfterUpdate.find(item => item.id === created.id);

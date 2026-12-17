@@ -70,6 +70,7 @@ export default function AdminPortal() {
   // Student review edit modal state
   const [editingReview, setEditingReview] = useState<Review | null>(null);
   const [editReviewAuthor, setEditReviewAuthor] = useState('');
+  const [editReviewEmail, setEditReviewEmail] = useState('');
   const [editReviewRating, setEditReviewRating] = useState(5);
   const [editReviewComment, setEditReviewComment] = useState('');
   const [savingReview, setSavingReview] = useState(false);
@@ -231,6 +232,7 @@ export default function AdminPortal() {
   const openEditReviewModal = (review: Review) => {
     setEditingReview(review);
     setEditReviewAuthor(review.authorName);
+    setEditReviewEmail(review.authorEmail || '');
     setEditReviewRating(review.rating);
     setEditReviewComment(review.comment);
   };
@@ -240,6 +242,7 @@ export default function AdminPortal() {
     if (!editingReview) return;
 
     const cleanAuthor = editReviewAuthor.trim();
+    const cleanEmail = editReviewEmail.trim().toLowerCase();
     const cleanComment = editReviewComment.trim();
     if (!cleanAuthor || !cleanComment) {
       setErrorMsg('Student name and review text are required.');
@@ -250,14 +253,17 @@ export default function AdminPortal() {
     setErrorMsg('');
     setSuccessMsg('');
     try {
+      const payload: { authorName: string; rating: number; comment: string; authorEmail?: string } = {
+        authorName: cleanAuthor,
+        rating: editReviewRating,
+        comment: cleanComment
+      };
+      if (cleanEmail) payload.authorEmail = cleanEmail;
+
       const res = await adminApiFetch(`/api/admin/reviews/${encodeURIComponent(editingReview.id)}`, {
         method: 'PUT',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          authorName: cleanAuthor,
-          rating: editReviewRating,
-          comment: cleanComment
-        })
+        body: JSON.stringify(payload)
       });
       const data = await res.json();
       if (!res.ok) {
@@ -483,6 +489,7 @@ export default function AdminPortal() {
     const collegeName = getInstituteNameById(rev.instituteId).toLowerCase();
     return (
       rev.authorName.toLowerCase().includes(q) ||
+      (rev.authorEmail || '').toLowerCase().includes(q) ||
       rev.comment.toLowerCase().includes(q) ||
       rev.instituteId.toLowerCase().includes(q) ||
       collegeName.includes(q)
@@ -1924,7 +1931,10 @@ export default function AdminPortal() {
                                     <p className="text-[10px] text-slate-400 font-mono">{review.instituteId}</p>
                                   </td>
                                   <td className="p-4 font-semibold text-slate-800 text-xs">
-                                    {review.authorName}
+                                    <p>{review.authorName}</p>
+                                    {review.authorEmail && (
+                                      <p className="text-[10px] font-normal text-slate-500 font-mono mt-0.5">{review.authorEmail}</p>
+                                    )}
                                   </td>
                                   <td className="p-4 whitespace-nowrap">
                                     <div className="inline-flex items-center gap-1 rounded-lg bg-amber-50 border border-amber-200 px-2 py-1 text-[11px] font-bold text-amber-800">
@@ -1970,6 +1980,9 @@ export default function AdminPortal() {
                                 <div>
                                   <h3 className="font-bold text-slate-900 text-xs">{getInstituteNameById(review.instituteId)}</h3>
                                   <p className="text-[11px] font-semibold text-slate-700 mt-0.5">{review.authorName}</p>
+                                  {review.authorEmail && (
+                                    <p className="text-[10px] text-slate-500 font-mono mt-0.5">{review.authorEmail}</p>
+                                  )}
                                 </div>
                                 <span className="inline-flex items-center gap-1 rounded-lg bg-amber-50 border border-amber-200 px-2 py-1 text-[10px] font-bold text-amber-800 shrink-0">
                                   <Star className="h-3 w-3 fill-[#FBBC04] text-[#FBBC04]" />
@@ -2042,6 +2055,19 @@ export default function AdminPortal() {
                         required
                         value={editReviewAuthor}
                         onChange={(e) => setEditReviewAuthor(e.target.value)}
+                        className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-red-600"
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">
+                        Student Email
+                      </label>
+                      <input
+                        type="email"
+                        value={editReviewEmail}
+                        onChange={(e) => setEditReviewEmail(e.target.value)}
+                        placeholder="student@example.com"
                         className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-red-600"
                       />
                     </div>

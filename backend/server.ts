@@ -1261,6 +1261,16 @@ async function startServer() {
     }
   });
 
+  const sanitizePublicReview = (review: any) => ({
+    id: review.id,
+    instituteId: review.instituteId,
+    authorName: review.authorName,
+    rating: review.rating,
+    comment: review.comment,
+    createdAt: review.createdAt,
+    ...(review.updatedAt ? { updatedAt: review.updatedAt } : {})
+  });
+
   // API Route: Get reviews for a specific institute
   app.get('/api/reviews/:instituteId', async (req, res) => {
     const instituteId = String(req.params.instituteId || '').trim();
@@ -1270,7 +1280,7 @@ async function startServer() {
     try {
       const db = await getMongoDb();
       const filtered = await db.collection('reviews').find({ instituteId }).sort({ createdAt: -1 }).toArray();
-      res.json(stripCredentials(filtered));
+      res.json(filtered.map(sanitizePublicReview));
     } catch (err: any) {
       console.error("Error in fetching reviews:", err);
       res.status(500).json({ error: err.message || "Database connection error" });
@@ -1281,17 +1291,20 @@ async function startServer() {
   app.post('/api/reviews', async (req, res) => {
     const instituteId = typeof req.body?.instituteId === 'string' ? req.body.instituteId.trim() : '';
     const authorName = typeof req.body?.authorName === 'string' ? req.body.authorName.trim() : '';
+    const authorEmail = typeof req.body?.authorEmail === 'string' ? req.body.authorEmail.trim().toLowerCase() : '';
     const comment = typeof req.body?.comment === 'string' ? req.body.comment.trim() : '';
     const parsedRating = Number(req.body?.rating);
+    const isValidEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(authorEmail);
 
-    if (!instituteId || !authorName || !comment || !Number.isFinite(parsedRating) || parsedRating < 1 || parsedRating > 5) {
-      return res.status(400).json({ error: 'Valid college, name, 1-5 rating, and review text are required.' });
+    if (!instituteId || !authorName || !isValidEmail || !comment || !Number.isFinite(parsedRating) || parsedRating < 1 || parsedRating > 5) {
+      return res.status(400).json({ error: 'Valid college, name, email, 1-5 rating, and review text are required.' });
     }
 
     const newReview: Review = {
       id: `rev-${Date.now()}`,
       instituteId,
       authorName: authorName.slice(0, 120),
+      authorEmail: authorEmail.slice(0, 180),
       rating: Math.round(parsedRating),
       comment: comment.slice(0, 2000),
       createdAt: new Date().toISOString()
@@ -1300,7 +1313,7 @@ async function startServer() {
     try {
       const db = await getMongoDb();
       await db.collection('reviews').insertOne(newReview);
-      res.status(201).json(newReview);
+      res.status(201).json(sanitizePublicReview(newReview));
     } catch (err: any) {
       console.error("Error posting review:", err);
       res.status(500).json({ error: err.message || "Database connection error" });
@@ -2653,6 +2666,7 @@ async function startServer() {
   app.put('/api/admin/reviews/:id', async (req, res) => {
     const reviewId = String(req.params.id || '').trim();
     const authorName = typeof req.body?.authorName === 'string' ? req.body.authorName.trim() : undefined;
+    const authorEmail = typeof req.body?.authorEmail === 'string' ? req.body.authorEmail.trim().toLowerCase() : undefined;
     const comment = typeof req.body?.comment === 'string' ? req.body.comment.trim() : undefined;
     const hasRating = req.body?.rating !== undefined;
     const parsedRating = hasRating ? Number(req.body.rating) : undefined;
@@ -2662,6 +2676,9 @@ async function startServer() {
     }
     if (authorName !== undefined && !authorName) {
       return res.status(400).json({ error: 'Author name cannot be empty.' });
+    }
+    if (authorEmail !== undefined && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(authorEmail)) {
+      return res.status(400).json({ error: 'Please enter a valid student email address.' });
     }
     if (comment !== undefined && !comment) {
       return res.status(400).json({ error: 'Review comment cannot be empty.' });
@@ -2682,6 +2699,7 @@ async function startServer() {
         updatedAt: new Date().toISOString()
       };
       if (authorName !== undefined) updates.authorName = authorName.slice(0, 120);
+      if (authorEmail !== undefined) updates.authorEmail = authorEmail.slice(0, 180);
       if (comment !== undefined) updates.comment = comment.slice(0, 2000);
       if (parsedRating !== undefined) updates.rating = Math.round(parsedRating);
 

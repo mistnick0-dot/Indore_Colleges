@@ -145,6 +145,7 @@ export interface Review {
   id: string;
   instituteId: string;
   authorName: string;
+  authorEmail?: string;
   rating: number;
   comment: string;
   createdAt: string;

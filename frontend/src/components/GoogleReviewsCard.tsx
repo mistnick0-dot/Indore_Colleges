@@ -73,6 +73,7 @@ export default function GoogleReviewsCard({ institute }: GoogleReviewsCardProps)
   const [studentReviews, setStudentReviews] = useState<Review[]>([]);
   const [loadingReviews, setLoadingReviews] = useState(false);
   const [authorName, setAuthorName] = useState('');
+  const [authorEmail, setAuthorEmail] = useState('');
   const [rating, setRating] = useState(5);
   const [hoveredRating, setHoveredRating] = useState<number | null>(null);
   const [comment, setComment] = useState('');
@@ -108,9 +109,10 @@ export default function GoogleReviewsCard({ institute }: GoogleReviewsCardProps)
   const handleSubmitReview = async (e: React.FormEvent) => {
     e.preventDefault();
     const cleanName = authorName.trim();
+    const cleanEmail = authorEmail.trim().toLowerCase();
     const cleanComment = comment.trim();
-    if (!cleanName || !cleanComment) {
-      setSubmitError('Please enter your name and review.');
+    if (!cleanName || !cleanEmail || !cleanComment) {
+      setSubmitError('Please enter your name, email, and review.');
       return;
     }
 
@@ -125,6 +127,7 @@ export default function GoogleReviewsCard({ institute }: GoogleReviewsCardProps)
         body: JSON.stringify({
           instituteId: institute.id,
           authorName: cleanName,
+          authorEmail: cleanEmail,
           rating,
           comment: cleanComment
         })
@@ -137,6 +140,7 @@ export default function GoogleReviewsCard({ institute }: GoogleReviewsCardProps)
 
       setStudentReviews((prev) => [data as Review, ...prev]);
       setAuthorName('');
+      setAuthorEmail('');
       setComment('');
       setRating(5);
       setSubmitSuccess(true);
@@ -280,23 +284,44 @@ export default function GoogleReviewsCard({ institute }: GoogleReviewsCardProps)
             </div>
           </div>
 
-          <div>
-            <label
-              htmlFor="student-review-name"
-              className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-600"
-            >
-              Your Name *
-            </label>
-            <input
-              id="student-review-name"
-              type="text"
-              required
-              maxLength={120}
-              value={authorName}
-              onChange={(e) => setAuthorName(e.target.value)}
-              placeholder="Enter your name"
-              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
-            />
+          <div className="grid gap-3 sm:grid-cols-2">
+            <div>
+              <label
+                htmlFor="student-review-name"
+                className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-600"
+              >
+                Your Name *
+              </label>
+              <input
+                id="student-review-name"
+                type="text"
+                required
+                maxLength={120}
+                value={authorName}
+                onChange={(e) => setAuthorName(e.target.value)}
+                placeholder="Enter your name"
+                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="student-review-email"
+                className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-600"
+              >
+                Your Email *
+              </label>
+              <input
+                id="student-review-email"
+                type="email"
+                required
+                maxLength={180}
+                value={authorEmail}
+                onChange={(e) => setAuthorEmail(e.target.value)}
+                placeholder="Enter your email address"
+                className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
+              />
+            </div>
           </div>
 
           <div>
