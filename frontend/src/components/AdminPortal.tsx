@@ -20,10 +20,13 @@ import {
   ArrowRight,
   Edit3,
   AlertCircle,
-  Sparkles
+  Sparkles,
+  Star,
+  MessageSquare
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'motion/react';
-import { CollegeUpdateRequest, SchoolRegistrationRequest } from '../types';
+import { CollegeUpdateRequest, Review, SchoolRegistrationRequest } from '../types';
+import { INDORE_INSTITUTES } from '../data/indoreData';
 
 interface PartnerRequest {
   id: string;
@@ -53,7 +56,7 @@ export default function AdminPortal() {
   const [successMsg, setSuccessMsg] = useState('');
 
   // Dashboard Sub-tabs
-  const [activeSubTab, setActiveSubTab] = useState<'requests' | 'updates' | 'direct-apply' | 'counseling' | 'callbacks' | 'users'>('updates');
+  const [activeSubTab, setActiveSubTab] = useState<'requests' | 'updates' | 'direct-apply' | 'counseling' | 'callbacks' | 'users' | 'reviews'>('updates');
 
   // Dashboard Lists
   const [partners, setPartners] = useState<PartnerRequest[]>([]);
@@ -62,6 +65,14 @@ export default function AdminPortal() {
   const [counselingLeads, setCounselingLeads] = useState<any[]>([]);
   const [callbackLeads, setCallbackLeads] = useState<any[]>([]);
   const [userProfiles, setUserProfiles] = useState<any[]>([]);
+  const [studentReviews, setStudentReviews] = useState<Review[]>([]);
+
+  // Student review edit modal state
+  const [editingReview, setEditingReview] = useState<Review | null>(null);
+  const [editReviewAuthor, setEditReviewAuthor] = useState('');
+  const [editReviewRating, setEditReviewRating] = useState(5);
+  const [editReviewComment, setEditReviewComment] = useState('');
+  const [savingReview, setSavingReview] = useState(false);
 
   // Update requests filters & modal state
   const [updateFilter, setUpdateFilter] = useState<'all' | 'pending' | 'approved' | 'rejected'>('all');
@@ -105,16 +116,17 @@ export default function AdminPortal() {
   const fetchAdminData = async () => {
     setLoading(true);
     try {
-      const [resPartners, resUpdates, resDirectApply, resCounseling, resCallbacks, resUsers] = await Promise.all([
+      const [resPartners, resUpdates, resDirectApply, resCounseling, resCallbacks, resUsers, resReviews] = await Promise.all([
         adminApiFetch('/api/admin/all-registrations'),
         adminApiFetch('/api/admin/update-requests'),
         adminApiFetch('/api/admin/direct-applications'),
         adminApiFetch('/api/admin/counseling-leads'),
         adminApiFetch('/api/admin/callback-leads'),
-        adminApiFetch('/api/admin/user-profiles')
+        adminApiFetch('/api/admin/user-profiles'),
+        adminApiFetch('/api/admin/reviews')
       ]);
 
-      const responses = [resPartners, resUpdates, resDirectApply, resCounseling, resCallbacks, resUsers];
+      const responses = [resPartners, resUpdates, resDirectApply, resCounseling, resCallbacks, resUsers, resReviews];
       const data = await Promise.all(responses.map(async (response) => {
         if (!response.ok) throw new Error(`Admin data request failed (${response.status}).`);
         const records: unknown = await response.json();
@@ -128,6 +140,7 @@ export default function AdminPortal() {
       setCounselingLeads(data[3]);
       setCallbackLeads(data[4]);
       setUserProfiles(data[5]);
+      setStudentReviews(data[6]);
 
     } catch (err) {
       console.error("Failed to fetch admin dashboard records:", err);
@@ -176,7 +189,7 @@ export default function AdminPortal() {
   };
 
   const handleDeleteRecord = async (
-    resource: 'registrations' | 'direct-applications' | 'counseling-leads' | 'callback-leads' | 'user-profiles',
+    resource: 'registrations' | 'direct-applications' | 'counseling-leads' | 'callback-leads' | 'user-profiles' | 'reviews',
     id: string,
     label: string
   ) => {
@@ -206,6 +219,7 @@ export default function AdminPortal() {
       if (resource === 'counseling-leads') setCounselingLeads(prev => prev.filter(item => item.id !== id));
       if (resource === 'callback-leads') setCallbackLeads(prev => prev.filter(item => item.id !== id));
       if (resource === 'user-profiles') setUserProfiles(prev => prev.filter(item => item.email !== id));
+      if (resource === 'reviews') setStudentReviews(prev => prev.filter(item => item.id !== id));
 
       setSuccessMsg(`${label} deleted successfully.`);
       setTimeout(() => setSuccessMsg(''), 5000);
@@ -214,8 +228,61 @@ export default function AdminPortal() {
     }
   };
 
+  const openEditReviewModal = (review: Review) => {
+    setEditingReview(review);
+    setEditReviewAuthor(review.authorName);
+    setEditReviewRating(review.rating);
+    setEditReviewComment(review.comment);
+  };
+
+  const handleSaveReviewUpdate = async (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!editingReview) return;
+
+    const cleanAuthor = editReviewAuthor.trim();
+    const cleanComment = editReviewComment.trim();
+    if (!cleanAuthor || !cleanComment) {
+      setErrorMsg('Student name and review text are required.');
+      return;
+    }
+
+    setSavingReview(true);
+    setErrorMsg('');
+    setSuccessMsg('');
+    try {
+      const res = await adminApiFetch(`/api/admin/reviews/${encodeURIComponent(editingReview.id)}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          authorName: cleanAuthor,
+          rating: editReviewRating,
+          comment: cleanComment
+        })
+      });
+      const data = await res.json();
+      if (!res.ok) {
+        if (res.status === 401) {
+          localStorage.removeItem('admin_token');
+          setIsAdminLoggedIn(false);
+        }
+        throw new Error(data.error || 'Failed to update student review.');
+      }
+
+      setStudentReviews(prev =>
+        prev.map(item => (item.id === editingReview.id ? (data.review as Review) : item))
+      );
+      setEditingReview(null);
+      setSuccessMsg('Student rating & review updated successfully.');
+      setTimeout(() => setSuccessMsg(''), 5000);
+    } catch (err) {
+      setErrorMsg(err instanceof Error ? err.message : 'Unable to update student review.');
+    } finally {
+      setSavingReview(false);
+    }
+  };
+
   const renderDeleteButton = (
-    resource: 'registrations' | 'direct-applications' | 'counseling-leads' | 'callback-leads' | 'user-profiles',
+    resource: 'registrations' | 'direct-applications' | 'counseling-leads' | 'callback-leads' | 'user-profiles' | 'reviews',
     id: string,
     label: string
   ) => (
@@ -406,6 +473,22 @@ export default function AdminPortal() {
     );
   });
 
+  const getInstituteNameById = (instituteId: string) =>
+    INDORE_INSTITUTES.find(item => item.id === instituteId)?.name ||
+    partners.find(item => item.id === instituteId)?.name ||
+    instituteId;
+
+  const filteredStudentReviews = studentReviews.filter(rev => {
+    const q = searchQuery.toLowerCase();
+    const collegeName = getInstituteNameById(rev.instituteId).toLowerCase();
+    return (
+      rev.authorName.toLowerCase().includes(q) ||
+      rev.comment.toLowerCase().includes(q) ||
+      rev.instituteId.toLowerCase().includes(q) ||
+      collegeName.includes(q)
+    );
+  });
+
   return (
     <div className="mx-auto max-w-7xl px-4 py-8">
       {/* Login State */}
@@ -534,7 +617,7 @@ export default function AdminPortal() {
           </AnimatePresence>
 
           {/* SUMMARY STATISTICS BENTO GRID */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-4">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 xl:grid-cols-7 gap-4">
             {/* Stat 1: Partner Registrations */}
             <div className="bg-white p-4 border border-slate-100 rounded-2xl flex items-center gap-3">
               <div className="p-2.5 bg-red-50 rounded-xl text-red-600">
@@ -608,6 +691,18 @@ export default function AdminPortal() {
                 <p className="text-[9px] text-slate-500 font-medium">Active Students</p>
               </div>
             </div>
+
+            {/* Stat 7: Student Reviews */}
+            <div className="bg-white p-4 border border-slate-100 rounded-2xl flex items-center gap-3">
+              <div className="p-2.5 bg-amber-50 rounded-xl text-amber-600">
+                <MessageSquare className="h-5 w-5 shrink-0" />
+              </div>
+              <div>
+                <p className="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Student Reviews</p>
+                <p className="text-lg font-black text-slate-900">{studentReviews.length}</p>
+                <p className="text-[9px] text-amber-600 font-bold">Moderated Ratings</p>
+              </div>
+            </div>
           </div>
 
           {/* Navigation Sub-Tabs & SEARCH BAR */}
@@ -666,6 +761,18 @@ export default function AdminPortal() {
                 <Users className="h-4 w-4" />
                 <span>Users Directory</span>
               </button>
+              <button
+                onClick={() => { setActiveSubTab('reviews'); setSearchQuery(''); }}
+                className={`px-4 py-2 text-xs font-bold rounded-lg transition whitespace-nowrap cursor-pointer flex items-center gap-1.5 ${activeSubTab === 'reviews' ? 'bg-white text-red-600 shadow-sm' : 'text-slate-600 hover:text-slate-900'}`}
+              >
+                <MessageSquare className="h-4 w-4" />
+                <span>Student Reviews</span>
+                {studentReviews.length > 0 && (
+                  <span className="px-1.5 py-0.2 bg-amber-500 text-white rounded-full text-[10px] font-black">
+                    {studentReviews.length}
+                  </span>
+                )}
+              </button>
             </div>
 
             {/* Search Bar */}
@@ -675,7 +782,7 @@ export default function AdminPortal() {
                 type="text"
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                placeholder={`Search ${activeSubTab === 'updates' ? 'update requests...' : activeSubTab === 'direct-apply' ? 'applications...' : activeSubTab === 'requests' ? 'colleges...' : activeSubTab === 'counseling' ? 'leads...' : activeSubTab === 'callbacks' ? 'callbacks...' : 'users...'}`}
+                placeholder={`Search ${activeSubTab === 'updates' ? 'update requests...' : activeSubTab === 'direct-apply' ? 'applications...' : activeSubTab === 'requests' ? 'colleges...' : activeSubTab === 'counseling' ? 'leads...' : activeSubTab === 'callbacks' ? 'callbacks...' : activeSubTab === 'reviews' ? 'student reviews...' : 'users...'}`}
                 className="w-full bg-white border border-slate-200 rounded-xl pl-10 pr-4 py-2.5 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-red-600"
               />
             </div>
@@ -1789,9 +1896,215 @@ export default function AdminPortal() {
                   </div>
                 )}
 
+                {/* 5. STUDENT REVIEWS MODERATION (READ / UPDATE / DELETE) */}
+                {activeSubTab === 'reviews' && (
+                  <div>
+                    {filteredStudentReviews.length === 0 ? (
+                      <p className="p-8 text-center text-slate-400 italic text-xs">No student reviews match search.</p>
+                    ) : (
+                      <>
+                        {/* Desktop Table */}
+                        <div className="hidden md:block overflow-x-auto">
+                          <table className="w-full text-left border-collapse">
+                            <thead>
+                              <tr className="border-b border-slate-100 bg-slate-50/70 text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                                <th className="p-4">College</th>
+                                <th className="p-4">Student Name</th>
+                                <th className="p-4">Rating</th>
+                                <th className="p-4">Review</th>
+                                <th className="p-4">Date</th>
+                                <th className="p-4 text-right">Actions</th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              {filteredStudentReviews.map((review) => (
+                                <tr key={review.id} className="border-b border-slate-50 hover:bg-slate-50/40 align-top">
+                                  <td className="p-4 max-w-[200px]">
+                                    <p className="font-semibold text-slate-900 text-xs">{getInstituteNameById(review.instituteId)}</p>
+                                    <p className="text-[10px] text-slate-400 font-mono">{review.instituteId}</p>
+                                  </td>
+                                  <td className="p-4 font-semibold text-slate-800 text-xs">
+                                    {review.authorName}
+                                  </td>
+                                  <td className="p-4 whitespace-nowrap">
+                                    <div className="inline-flex items-center gap-1 rounded-lg bg-amber-50 border border-amber-200 px-2 py-1 text-[11px] font-bold text-amber-800">
+                                      <Star className="h-3.5 w-3.5 fill-[#FBBC04] text-[#FBBC04]" />
+                                      <span>{review.rating}/5</span>
+                                    </div>
+                                  </td>
+                                  <td className="p-4 max-w-md text-xs text-slate-700 leading-relaxed">
+                                    <p className="whitespace-pre-line">{review.comment}</p>
+                                    {review.updatedAt && (
+                                      <p className="mt-1 text-[10px] text-slate-400">
+                                        Edited {new Date(review.updatedAt).toLocaleDateString()}
+                                      </p>
+                                    )}
+                                  </td>
+                                  <td className="p-4 text-[10px] text-slate-400 whitespace-nowrap">
+                                    {new Date(review.createdAt).toLocaleDateString()}
+                                  </td>
+                                  <td className="p-4 text-right">
+                                    <div className="flex items-center justify-end gap-1.5">
+                                      <button
+                                        type="button"
+                                        onClick={() => openEditReviewModal(review)}
+                                        className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[10px] font-bold text-slate-700 transition hover:bg-slate-50 cursor-pointer"
+                                      >
+                                        <Edit3 className="h-3 w-3" />
+                                        <span>Edit</span>
+                                      </button>
+                                      {renderDeleteButton('reviews', review.id, `review by ${review.authorName}`)}
+                                    </div>
+                                  </td>
+                                </tr>
+                              ))}
+                            </tbody>
+                          </table>
+                        </div>
+
+                        {/* Mobile Cards View */}
+                        <div className="block md:hidden space-y-4 p-4 bg-slate-50/50">
+                          {filteredStudentReviews.map((review) => (
+                            <div key={review.id} className="bg-white rounded-2xl border border-slate-100 p-4 shadow-2xs space-y-3">
+                              <div className="flex justify-between items-start gap-2">
+                                <div>
+                                  <h3 className="font-bold text-slate-900 text-xs">{getInstituteNameById(review.instituteId)}</h3>
+                                  <p className="text-[11px] font-semibold text-slate-700 mt-0.5">{review.authorName}</p>
+                                </div>
+                                <span className="inline-flex items-center gap-1 rounded-lg bg-amber-50 border border-amber-200 px-2 py-1 text-[10px] font-bold text-amber-800 shrink-0">
+                                  <Star className="h-3 w-3 fill-[#FBBC04] text-[#FBBC04]" />
+                                  <span>{review.rating}/5</span>
+                                </span>
+                              </div>
+                              <p className="text-xs text-slate-700 whitespace-pre-line leading-relaxed">{review.comment}</p>
+                              <div className="text-[10px] text-slate-400 pt-1.5 border-t border-slate-50 flex justify-between items-center">
+                                <span>{new Date(review.createdAt).toLocaleDateString()}</span>
+                                <div className="flex items-center gap-1.5">
+                                  <button
+                                    type="button"
+                                    onClick={() => openEditReviewModal(review)}
+                                    className="inline-flex items-center gap-1 rounded-lg border border-slate-200 bg-white px-2.5 py-1.5 text-[10px] font-bold text-slate-700 transition hover:bg-slate-50 cursor-pointer"
+                                  >
+                                    <Edit3 className="h-3 w-3" />
+                                    <span>Edit</span>
+                                  </button>
+                                  {renderDeleteButton('reviews', review.id, `review by ${review.authorName}`)}
+                                </div>
+                              </div>
+                            </div>
+                          ))}
+                        </div>
+                      </>
+                    )}
+                  </div>
+                )}
+
               </div>
             )}
           </div>
+
+          {/* EDIT STUDENT REVIEW MODAL DIALOG */}
+          <AnimatePresence>
+            {editingReview && (
+              <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4">
+                <motion.div
+                  initial={{ opacity: 0, scale: 0.95 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.95 }}
+                  className="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100"
+                >
+                  <div className="flex justify-between items-center mb-4">
+                    <div className="flex items-center gap-2 text-slate-900">
+                      <div className="p-2 bg-amber-50 rounded-xl text-amber-600">
+                        <Edit3 className="h-5 w-5" />
+                      </div>
+                      <div>
+                        <h3 className="font-extrabold text-slate-900 text-sm">Edit Student Review</h3>
+                        <p className="text-[10px] text-slate-500">{getInstituteNameById(editingReview.instituteId)}</p>
+                      </div>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => setEditingReview(null)}
+                      className="text-slate-400 hover:text-slate-600 p-1 cursor-pointer"
+                    >
+                      <X className="h-5 w-5" />
+                    </button>
+                  </div>
+
+                  <form onSubmit={handleSaveReviewUpdate} className="space-y-4">
+                    <div>
+                      <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">
+                        Student Name *
+                      </label>
+                      <input
+                        type="text"
+                        required
+                        value={editReviewAuthor}
+                        onChange={(e) => setEditReviewAuthor(e.target.value)}
+                        className="w-full rounded-xl border border-slate-200 px-3 py-2 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-red-600"
+                      />
+                    </div>
+
+                    <div>
+                      <span className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">
+                        Rating ({editReviewRating} / 5)
+                      </span>
+                      <div className="flex items-center gap-1">
+                        {[1, 2, 3, 4, 5].map((starValue) => (
+                          <button
+                            key={starValue}
+                            type="button"
+                            onClick={() => setEditReviewRating(starValue)}
+                            className="p-1 rounded hover:scale-110 transition cursor-pointer"
+                            aria-label={`Set rating to ${starValue} stars`}
+                          >
+                            <Star
+                              className={`h-5 w-5 ${
+                                starValue <= editReviewRating
+                                  ? 'fill-[#FBBC04] text-[#FBBC04]'
+                                  : 'fill-[#DADCE0] text-[#DADCE0]'
+                              }`}
+                            />
+                          </button>
+                        ))}
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-[10px] font-bold text-slate-500 uppercase tracking-wider mb-1">
+                        Review Comment *
+                      </label>
+                      <textarea
+                        rows={4}
+                        required
+                        value={editReviewComment}
+                        onChange={(e) => setEditReviewComment(e.target.value)}
+                        className="w-full rounded-xl border border-slate-200 p-3 text-xs text-slate-800 focus:outline-none focus:ring-1 focus:ring-red-600 bg-slate-50"
+                      />
+                    </div>
+
+                    <div className="flex justify-end gap-2 pt-2">
+                      <button
+                        type="button"
+                        onClick={() => setEditingReview(null)}
+                        className="px-4 py-2 rounded-xl text-xs font-bold text-slate-600 hover:bg-slate-100 transition cursor-pointer"
+                      >
+                        Cancel
+                      </button>
+                      <button
+                        type="submit"
+                        disabled={savingReview}
+                        className="px-5 py-2 rounded-xl text-xs font-bold bg-red-600 hover:bg-red-700 text-white transition cursor-pointer disabled:opacity-50"
+                      >
+                        {savingReview ? 'Saving...' : 'Save Changes'}
+                      </button>
+                    </div>
+                  </form>
+                </motion.div>
+              </div>
+            )}
+          </AnimatePresence>
 
           {/* REJECTION REMARKS MODAL DIALOG */}
           <AnimatePresence>

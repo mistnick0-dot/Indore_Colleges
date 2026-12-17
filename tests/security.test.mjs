@@ -523,3 +523,90 @@ test('quick visitor orb enquiry stores lead for admin panel, sends thank-you mai
   assert.ok(sentMail, 'Thank-you email must be dispatched to the student email');
   assert.match(sentMail.subject, /Thank You for Visiting Indore Colleges/i);
 });
+
+test('students can submit personal college reviews and admin can read, update, and delete them', async () => {
+  const unauthRead = await request('/api/admin/reviews');
+  assert.equal(unauthRead.status, 401);
+
+  const unauthUpdate = await request('/api/admin/reviews/rev-1', {
+    method: 'PUT',
+    headers: {'Content-Type': 'application/json'},
+    body: JSON.stringify({rating: 2, comment: 'Unauthorized edit'}),
+  });
+  assert.equal(unauthUpdate.status, 401);
+
+  const unauthDelete = await request('/api/admin/reviews/rev-1', {
+    method: 'DELETE',
+  });
+  assert.equal(unauthDelete.status, 401);
+
+  const invalidReview = await postJson('/api/reviews', {
+    instituteId: 'sgsits',
+    authorName: 'Student Tester',
+    rating: 7,
+    comment: 'Out of range rating',
+  });
+  assert.equal(invalidReview.status, 400);
+
+  const createdRes = await postJson('/api/reviews', {
+    instituteId: 'sgsits',
+    authorName: 'Rohan Verma',
+    rating: 4,
+    comment: 'Strong labs and supportive faculty in CSE.',
+  });
+  assert.equal(createdRes.status, 201);
+  const created = await createdRes.json();
+  assert.equal(created.instituteId, 'sgsits');
+  assert.equal(created.authorName, 'Rohan Verma');
+  assert.equal(created.rating, 4);
+
+  const publicBeforeRes = await request('/api/reviews/sgsits');
+  assert.equal(publicBeforeRes.status, 200);
+  const publicBefore = await publicBeforeRes.json();
+  assert.ok(publicBefore.some(item => item.id === created.id));
+
+  const loginAdmin = await postJson('/api/admin/login', {email: testEmail, password: configuredPassword});
+  assert.equal(loginAdmin.status, 200);
+  const {token} = await loginAdmin.json();
+
+  const adminListRes = await request('/api/admin/reviews', {
+    headers: {Authorization: `Bearer ${token}`},
+  });
+  assert.equal(adminListRes.status, 200);
+  const adminList = await adminListRes.json();
+  assert.ok(adminList.some(item => item.id === created.id));
+
+  const updateRes = await request(`/api/admin/reviews/${encodeURIComponent(created.id)}`, {
+    method: 'PUT',
+    headers: {
+      Authorization: `Bearer ${token}`,
+      'Content-Type': 'application/json',
+    },
+    body: JSON.stringify({
+      authorName: 'Rohan V.',
+      rating: 5,
+      comment: 'Updated: Great placement support and campus labs.',
+    }),
+  });
+  assert.equal(updateRes.status, 200);
+  const updatedPayload = await updateRes.json();
+  assert.equal(updatedPayload.success, true);
+  assert.equal(updatedPayload.review.rating, 5);
+  assert.equal(updatedPayload.review.authorName, 'Rohan V.');
+
+  const publicAfterUpdate = await (await request('/api/reviews/sgsits')).json();
+  const updatedItem = publicAfterUpdate.find(item => item.id === created.id);
+  assert.ok(updatedItem);
+  assert.equal(updatedItem.rating, 5);
+  assert.equal(updatedItem.comment, 'Updated: Great placement support and campus labs.');
+
+  const deleteRes = await request(`/api/admin/reviews/${encodeURIComponent(created.id)}`, {
+    method: 'DELETE',
+    headers: {Authorization: `Bearer ${token}`},
+  });
+  assert.equal(deleteRes.status, 200);
+  assert.deepEqual(await deleteRes.json(), {success: true});
+
+  const publicAfterDelete = await (await request('/api/reviews/sgsits')).json();
+  assert.ok(!publicAfterDelete.some(item => item.id === created.id));
+});

@@ -1,6 +1,6 @@
-import React, { useId } from 'react';
-import { ExternalLink } from 'lucide-react';
-import { Institute } from '../types';
+import React, { useEffect, useId, useState } from 'react';
+import { ExternalLink, MessageSquarePlus, Send, Star, User } from 'lucide-react';
+import { Institute, Review } from '../types';
 import { getInstituteGoogleSummary } from '../data/googleReviewsMeta';
 
 interface GoogleReviewsCardProps {
@@ -70,13 +70,99 @@ export default function GoogleReviewsCard({ institute }: GoogleReviewsCardProps)
   const starBaseId = useId().replace(/:/g, '');
   const summary = getInstituteGoogleSummary(institute);
 
+  const [studentReviews, setStudentReviews] = useState<Review[]>([]);
+  const [loadingReviews, setLoadingReviews] = useState(false);
+  const [authorName, setAuthorName] = useState('');
+  const [rating, setRating] = useState(5);
+  const [hoveredRating, setHoveredRating] = useState<number | null>(null);
+  const [comment, setComment] = useState('');
+  const [submitting, setSubmitting] = useState(false);
+  const [submitSuccess, setSubmitSuccess] = useState(false);
+  const [submitError, setSubmitError] = useState('');
+
+  useEffect(() => {
+    let active = true;
+
+    const loadReviews = async () => {
+      setLoadingReviews(true);
+      try {
+        const res = await fetch(`/api/reviews/${encodeURIComponent(institute.id)}`);
+        if (!res.ok) return;
+        const data: unknown = await res.json();
+        if (active && Array.isArray(data)) {
+          setStudentReviews(data);
+        }
+      } catch (err) {
+        console.error('Error loading student reviews:', err);
+      } finally {
+        if (active) setLoadingReviews(false);
+      }
+    };
+
+    loadReviews();
+    return () => {
+      active = false;
+    };
+  }, [institute.id]);
+
+  const handleSubmitReview = async (e: React.FormEvent) => {
+    e.preventDefault();
+    const cleanName = authorName.trim();
+    const cleanComment = comment.trim();
+    if (!cleanName || !cleanComment) {
+      setSubmitError('Please enter your name and review.');
+      return;
+    }
+
+    setSubmitting(true);
+    setSubmitError('');
+    setSubmitSuccess(false);
+
+    try {
+      const res = await fetch('/api/reviews', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          instituteId: institute.id,
+          authorName: cleanName,
+          rating,
+          comment: cleanComment
+        })
+      });
+
+      const data = await res.json();
+      if (!res.ok) {
+        throw new Error(data?.error || 'Unable to submit your review.');
+      }
+
+      setStudentReviews((prev) => [data as Review, ...prev]);
+      setAuthorName('');
+      setComment('');
+      setRating(5);
+      setSubmitSuccess(true);
+      setTimeout(() => setSubmitSuccess(false), 5000);
+    } catch (err) {
+      setSubmitError(err instanceof Error ? err.message : 'Unable to submit your review. Please try again.');
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
+  const averageStudentRating =
+    studentReviews.length > 0
+      ? (studentReviews.reduce((sum, item) => sum + Number(item.rating || 0), 0) / studentReviews.length).toFixed(1)
+      : null;
+
+  const activeStarPreview = hoveredRating ?? rating;
+
   return (
     <section
       id="sec-google-reviews"
       aria-labelledby="google-reviews-heading"
-      className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-8"
+      className="grid gap-6 lg:grid-cols-2 lg:items-start"
     >
-      <div className="mx-auto max-w-4xl">
+      {/* Column 1: Google Reviews Summary Card (as-is) */}
+      <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-8">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
           <div className="inline-flex items-center gap-2">
             <GoogleLogoIcon />
@@ -128,6 +214,182 @@ export default function GoogleReviewsCard({ institute }: GoogleReviewsCardProps)
               <span className="text-sm font-medium text-slate-500 sm:text-base">
                 Check live Google rating &amp; student reviews on Google Maps
               </span>
+            </div>
+          )}
+        </div>
+      </div>
+
+      {/* Column 2: Student Personal Review & Rating Section */}
+      <div className="rounded-2xl border border-slate-200/90 bg-white p-6 shadow-xs sm:p-8">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3 border-b border-slate-100 pb-4">
+          <div className="inline-flex items-center gap-2">
+            <MessageSquarePlus className="h-5 w-5 text-orange-500" aria-hidden="true" />
+            <h3 className="text-sm font-extrabold uppercase tracking-wider text-slate-800">
+              Write a Student Review
+            </h3>
+          </div>
+
+          {averageStudentRating && (
+            <span className="inline-flex items-center gap-1 rounded-xl border border-amber-200 bg-amber-50 px-3 py-1.5 text-xs font-bold text-amber-800">
+              <Star className="h-3.5 w-3.5 fill-amber-400 text-amber-500" aria-hidden="true" />
+              <span>{averageStudentRating}</span>
+              <span className="text-amber-700/80">
+                ({studentReviews.length} {studentReviews.length === 1 ? 'review' : 'reviews'})
+              </span>
+            </span>
+          )}
+        </div>
+
+        <form onSubmit={handleSubmitReview} className="space-y-4">
+          <div>
+            <span className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-600">
+              Your Rating *
+            </span>
+            <div className="flex flex-wrap items-center gap-2">
+              <div
+                className="flex items-center gap-1"
+                role="radiogroup"
+                aria-label="Rate this college from 1 to 5 stars"
+              >
+                {[1, 2, 3, 4, 5].map((starValue) => {
+                  const active = starValue <= activeStarPreview;
+                  return (
+                    <button
+                      key={starValue}
+                      type="button"
+                      role="radio"
+                      aria-checked={rating === starValue}
+                      aria-label={`${starValue} ${starValue === 1 ? 'star' : 'stars'}`}
+                      onClick={() => setRating(starValue)}
+                      onMouseEnter={() => setHoveredRating(starValue)}
+                      onMouseLeave={() => setHoveredRating(null)}
+                      className="rounded-lg p-1 transition hover:scale-110 focus-visible:outline-2 focus-visible:outline-orange-500 cursor-pointer"
+                    >
+                      <Star
+                        className={`h-6 w-6 transition-colors ${
+                          active ? 'fill-[#FBBC04] text-[#FBBC04]' : 'fill-[#DADCE0] text-[#DADCE0]'
+                        }`}
+                      />
+                    </button>
+                  );
+                })}
+              </div>
+              <span className="text-xs font-bold text-slate-600">
+                {activeStarPreview} / 5 Stars
+              </span>
+            </div>
+          </div>
+
+          <div>
+            <label
+              htmlFor="student-review-name"
+              className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-600"
+            >
+              Your Name *
+            </label>
+            <input
+              id="student-review-name"
+              type="text"
+              required
+              maxLength={120}
+              value={authorName}
+              onChange={(e) => setAuthorName(e.target.value)}
+              placeholder="Enter your name"
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
+            />
+          </div>
+
+          <div>
+            <label
+              htmlFor="student-review-comment"
+              className="mb-1.5 block text-xs font-bold uppercase tracking-wide text-slate-600"
+            >
+              Personal Review *
+            </label>
+            <textarea
+              id="student-review-comment"
+              required
+              rows={3}
+              maxLength={2000}
+              value={comment}
+              onChange={(e) => setComment(e.target.value)}
+              placeholder={`Share your experience at ${institute.name}...`}
+              className="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm text-slate-900 outline-none transition focus:border-orange-500 focus:ring-2 focus:ring-orange-100"
+            />
+          </div>
+
+          {submitError && (
+            <p className="text-xs font-semibold text-rose-600" role="alert">
+              {submitError}
+            </p>
+          )}
+
+          {submitSuccess && (
+            <p className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-xs font-semibold text-emerald-800" role="status">
+              Thank you! Your review has been published.
+            </p>
+          )}
+
+          <button
+            type="submit"
+            disabled={submitting}
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-orange-500 px-5 py-2.5 text-sm font-bold text-white shadow-xs transition hover:bg-orange-600 disabled:cursor-not-allowed disabled:opacity-60 cursor-pointer"
+          >
+            <Send className="h-4 w-4" aria-hidden="true" />
+            <span>{submitting ? 'Submitting Review...' : 'Submit Review'}</span>
+          </button>
+        </form>
+
+        {/* Published Student Reviews */}
+        <div className="mt-6 border-t border-slate-100 pt-5">
+          <h4 className="mb-3 text-xs font-extrabold uppercase tracking-wider text-slate-500">
+            Student Reviews ({studentReviews.length})
+          </h4>
+
+          {loadingReviews ? (
+            <p className="text-xs text-slate-400">Loading student reviews...</p>
+          ) : studentReviews.length === 0 ? (
+            <p className="rounded-xl border border-dashed border-slate-200 bg-slate-50/70 px-4 py-4 text-center text-xs text-slate-500">
+              No student reviews yet. Be the first to rate and review this college!
+            </p>
+          ) : (
+            <div className="max-h-72 space-y-3 overflow-y-auto pr-1">
+              {studentReviews.map((review) => (
+                <article
+                  key={review.id}
+                  className="rounded-xl border border-slate-200/80 bg-slate-50/60 p-3.5"
+                >
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <div className="flex items-center gap-2">
+                      <span className="flex h-7 w-7 items-center justify-center rounded-full bg-orange-100 text-orange-700">
+                        <User className="h-3.5 w-3.5" aria-hidden="true" />
+                      </span>
+                      <div>
+                        <p className="text-xs font-bold text-slate-900">{review.authorName}</p>
+                        <p className="text-[10px] text-slate-400">
+                          {review.createdAt ? new Date(review.createdAt).toLocaleDateString('en-IN') : ''}
+                        </p>
+                      </div>
+                    </div>
+
+                    <div className="flex items-center gap-0.5" aria-label={`${review.rating} out of 5 stars`}>
+                      {[1, 2, 3, 4, 5].map((starValue) => (
+                        <Star
+                          key={starValue}
+                          className={`h-3.5 w-3.5 ${
+                            starValue <= review.rating
+                              ? 'fill-[#FBBC04] text-[#FBBC04]'
+                              : 'fill-[#DADCE0] text-[#DADCE0]'
+                          }`}
+                        />
+                      ))}
+                    </div>
+                  </div>
+                  <p className="mt-2 whitespace-pre-line text-xs leading-relaxed text-slate-700">
+                    {review.comment}
+                  </p>
+                </article>
+              ))}
             </div>
           )}
         </div>

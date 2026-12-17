@@ -1263,11 +1263,14 @@ async function startServer() {
 
   // API Route: Get reviews for a specific institute
   app.get('/api/reviews/:instituteId', async (req, res) => {
-    const { instituteId } = req.params;
+    const instituteId = String(req.params.instituteId || '').trim();
+    if (!instituteId) {
+      return res.status(400).json({ error: 'Institute id is required.' });
+    }
     try {
       const db = await getMongoDb();
-      const filtered = await db.collection('reviews').find({ instituteId }).toArray();
-      res.json(filtered);
+      const filtered = await db.collection('reviews').find({ instituteId }).sort({ createdAt: -1 }).toArray();
+      res.json(stripCredentials(filtered));
     } catch (err: any) {
       console.error("Error in fetching reviews:", err);
       res.status(500).json({ error: err.message || "Database connection error" });
@@ -1276,18 +1279,21 @@ async function startServer() {
 
   // API Route: Post a review
   app.post('/api/reviews', async (req, res) => {
-    const { instituteId, authorName, rating, comment } = req.body;
-    
-    if (!instituteId || !authorName || !rating || !comment) {
-      return res.status(400).json({ error: 'All fields are required.' });
+    const instituteId = typeof req.body?.instituteId === 'string' ? req.body.instituteId.trim() : '';
+    const authorName = typeof req.body?.authorName === 'string' ? req.body.authorName.trim() : '';
+    const comment = typeof req.body?.comment === 'string' ? req.body.comment.trim() : '';
+    const parsedRating = Number(req.body?.rating);
+
+    if (!instituteId || !authorName || !comment || !Number.isFinite(parsedRating) || parsedRating < 1 || parsedRating > 5) {
+      return res.status(400).json({ error: 'Valid college, name, 1-5 rating, and review text are required.' });
     }
 
     const newReview: Review = {
       id: `rev-${Date.now()}`,
       instituteId,
-      authorName,
-      rating: Number(rating),
-      comment,
+      authorName: authorName.slice(0, 120),
+      rating: Math.round(parsedRating),
+      comment: comment.slice(0, 2000),
       createdAt: new Date().toISOString()
     };
 
@@ -2629,6 +2635,81 @@ async function startServer() {
     } catch (err: any) {
       console.error('Admin delete user profile failed.');
       res.status(500).json({ error: 'Unable to delete the user profile.' });
+    }
+  });
+
+  // 7. Admin Read, Update & Delete Student Reviews
+  app.get('/api/admin/reviews', async (_req, res) => {
+    try {
+      const db = await getMongoDb();
+      const list = await db.collection('reviews').find().sort({ createdAt: -1 }).toArray();
+      res.json(stripCredentials(list));
+    } catch {
+      console.error('Admin fetch reviews failed.');
+      res.status(500).json({ error: 'Unable to load student reviews.' });
+    }
+  });
+
+  app.put('/api/admin/reviews/:id', async (req, res) => {
+    const reviewId = String(req.params.id || '').trim();
+    const authorName = typeof req.body?.authorName === 'string' ? req.body.authorName.trim() : undefined;
+    const comment = typeof req.body?.comment === 'string' ? req.body.comment.trim() : undefined;
+    const hasRating = req.body?.rating !== undefined;
+    const parsedRating = hasRating ? Number(req.body.rating) : undefined;
+
+    if (!reviewId) {
+      return res.status(400).json({ error: 'Review id is required.' });
+    }
+    if (authorName !== undefined && !authorName) {
+      return res.status(400).json({ error: 'Author name cannot be empty.' });
+    }
+    if (comment !== undefined && !comment) {
+      return res.status(400).json({ error: 'Review comment cannot be empty.' });
+    }
+    if (parsedRating !== undefined && (!Number.isFinite(parsedRating) || parsedRating < 1 || parsedRating > 5)) {
+      return res.status(400).json({ error: 'Rating must be between 1 and 5.' });
+    }
+
+    try {
+      const db = await getMongoDb();
+      const reviewsCol = db.collection('reviews');
+      const existing = await reviewsCol.findOne({ id: reviewId });
+      if (!existing) {
+        return res.status(404).json({ error: 'Student review not found.' });
+      }
+
+      const updates: Partial<Review> = {
+        updatedAt: new Date().toISOString()
+      };
+      if (authorName !== undefined) updates.authorName = authorName.slice(0, 120);
+      if (comment !== undefined) updates.comment = comment.slice(0, 2000);
+      if (parsedRating !== undefined) updates.rating = Math.round(parsedRating);
+
+      await reviewsCol.updateOne({ id: reviewId }, { $set: updates });
+      res.json({ success: true, review: stripCredentials({ ...existing, ...updates }) });
+    } catch {
+      console.error('Admin update review failed.');
+      res.status(500).json({ error: 'Unable to update the student review.' });
+    }
+  });
+
+  app.delete('/api/admin/reviews/:id', async (req, res) => {
+    const reviewId = String(req.params.id || '').trim();
+    if (!reviewId) {
+      return res.status(400).json({ error: 'Review id is required.' });
+    }
+    try {
+      const db = await getMongoDb();
+      const reviewsCol = db.collection('reviews');
+      const existing = await reviewsCol.findOne({ id: reviewId });
+      if (!existing) {
+        return res.status(404).json({ error: 'Student review not found.' });
+      }
+      await reviewsCol.deleteOne({ id: reviewId });
+      res.json({ success: true });
+    } catch {
+      console.error('Admin delete review failed.');
+      res.status(500).json({ error: 'Unable to delete the student review.' });
     }
   });
 
